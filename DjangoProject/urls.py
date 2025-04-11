@@ -16,10 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from .views import nacido_vivo
+from .views import *
 
 urlpatterns = [
        path('admin/', admin.site.urls),
-    path('nacidovivo/', nacido_vivo, name='nacidovivo')
+    path('nacidovivo/', nacido_vivo, name='nacidovivo'),
+    path('form_hc_nino/',form_hc_nino , name='form_hc_nino'),
+
 
 ]
