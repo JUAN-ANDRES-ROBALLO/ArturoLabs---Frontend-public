@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario Neonatal</title>
+</head>
+<body>
+
+  <form id="form_neonatal">
+    <!-- Acompañamiento durante el parto -->
+    <section>
+      <h2>Acompañamiento durante el parto</h2>
+      <div class="field" id="field_acompaniamiento">
+        <label>Acompañamiento:</label>
+        <input type="radio" name="acompaniamiento" id="acomp_si" value="si">
+        <label for="acomp_si">Sí</label>
+        <input type="radio" name="acompaniamiento" id="acomp_no" value="no">
+        <label for="acomp_no">No</label>
+        <span>¿Quién?</span>
+        <input type="text" id="txt_acompaniamiento_quien">
+      </div>
+    </section>
+
+    <!-- Prácticas al nacimiento -->
+    <section>
+      <h2>Prácticas al nacimiento</h2>
+      <div id="field_piel_con_piel">
+        <label>Piel con piel:</label>
+        <input type="radio" name="piel_con_piel" id="piel_si" value="si">
+        <label for="piel_si">Sí</label>
+        <input type="radio" name="piel_con_piel" id="piel_no" value="no">
+        <label for="piel_no">No</label>
+      </div>
+      <div id="field_pecho_primera_hora">
+        <label>Pecho en la primera hora:</label>
+        <input type="radio" name="pecho_primera_hora" id="pecho_si" value="si">
+        <label for="pecho_si">Sí</label>
+        <input type="radio" name="pecho_primera_hora" id="pecho_no" value="no">
+        <label for="pecho_no">No</label>
+      </div>
+      <div id="field_ligadura_cordon">
+        <label>Ligadura tardía de cordón:</label>
+        <input type="radio" name="ligadura_cordon" id="ligadura_si" value="si">
+        <label for="ligadura_si">Sí</label>
+        <input type="radio" name="ligadura_cordon" id="ligadura_no" value="no">
+        <label for="ligadura_no">No</label>
+      </div>
+      <div id="field_reanimacion">
+        <label>Reanimación:</label>
+        <input type="radio" name="reanimacion" id="reanimacion_si" value="si">
+        <label for="reanimacion_si">Sí</label>
+        <input type="radio" name="reanimacion" id="reanimacion_no" value="no">
+        <label for="reanimacion_no">No</label>
+      </div>
+    </section>
+
+    <!-- Datos al nacer -->
+    <section>
+      <h2>Datos al nacer</h2>
+      <div id="field_edad_gestacional">
+        <label for="input_edad_gestacional">Edad gestacional</label>
+        <input type="number" id="input_edad_gestacional">
+        <label>semanas</label>
+      </div>
+      <div id="field_apgar">
+        <label>Apgar</label>
+        <input type="checkbox" name="apgar_1" id="apgar_1" value="1">
+        <label for="apgar_1">1'</label>
+        <input type="number" id="input_apgar_1" min="0" max="10">
+        <input type="checkbox" name="apgar_5" id="apgar_5" value="5">
+        <label for="apgar_5">5'</label>
+        <input type="number" id="input_apgar_5" min="0" max="10">
+      </div>
+      <div id="field_peso_nacer">
+        <label for="input_peso_nacer">Peso</label>
+        <input type="number" id="input_peso_nacer">
+        <label>g</label>
+      </div>
+      <div id="field_talla_nacer">
+        <label for="input_talla_nacer">Talla</label>
+        <input type="number" id="input_talla_nacer">
+        <label>cm</label>
+      </div>
+      <div id="field_perimetro_cefalico">
+        <label for="input_perimetro_cefalico">Perímetro cefálico</label>
+        <input type="number" id="input_perimetro_cefalico">
+        <label>cm</label>
+      </div>
+    </section>
+
+    <!-- Laboratorio y UCI -->
+    <section>
+      <h2>Laboratorio y UCI</h2>
+      <div id="field_grupo_sanguineo">
+        <label>Grupo sanguíneo:</label>
+        <input type="text" id="input_grupo_sanguineo">
+      </div>
+      <div id="field_rh">
+        <label>RH:</label>
+        <input type="text" id="input_rh">
+      </div>
+      <div id="field_coombs">
+        <label>Coombs:</label>
+        <input type="radio" name="coombs" id="coombs_neg" value="negativo">
+        <label for="coombs_neg">–</label>
+        <input type="radio" name="coombs" id="coombs_pos" value="positivo">
+        <label for="coombs_pos">+</label>
+      </div>
+      <div id="field_its">
+        <label>ITS:</label>
+        <input type="radio" name="its" id="its_neg" value="negativo">
+        <label for="its_neg">–</label>
+        <input type="radio" name="its" id="its_pos" value="positivo">
+        <label for="its_pos">+</label>
+      </div>
+      <div id="field_ingreso_uci">
+        <label>Ingreso UCI:</label>
+        <input type="checkbox" id="chk_ingreso_uci">
+      </div>
+      <div id="field_cpap_avm">
+        <label>CPAP/AVM:</label>
+        <input type="checkbox" id="chk_cpap_avm">
+      </div>
+      <div id="field_emh">
+        <label>EMH:</label>
+        <input type="checkbox" id="chk_emh">
+      </div>
+      <div id="field_surfactante">
+        <label>Surfactante:</label>
+        <input type="checkbox" id="chk_surfactante">
+      </div>
+      <div id="field_ecn">
+        <label>ECN:</label>
+        <input type="checkbox" id="chk_ecn">
+      </div>
+      <div id="field_otras_intervenciones">
+        <label>Otras:</label>
+        <input type="text" id="input_otras_intervenciones">
+      </div>
+    </section>
+
+    <!-- Alimentación al alta -->
+    <section>
+      <h2>Alimentación al alta</h2>
+      <div id="field_lactancia">
+        <label>Lactancia:</label>
+        <input type="radio" name="lactancia" id="lactancia_si" value="si">
+        <label for="lactancia_si">Sí</label>
+        <input type="radio" name="lactancia" id="lactancia_no" value="no">
+        <label for="lactancia_no">No</label>
+      </div>
+      <div id="field_ppl">
+        <label>PPL (preparados para lactante):</label>
+        <input type="radio" name="ppl" id="ppl_si" value="si">
+        <label for="ppl_si">Sí</label>
+        <input type="radio" name="ppl" id="ppl_no" value="no">
+        <label for="ppl_no">No</label>
+      </div>
+      <div id="field_peso_egreso">
+        <label>Peso al egreso</label>
+        <input type="number" id="input_peso_egreso">
+        <label>g</label>
+      </div>
+    </section>
+
+    <!-- Pesquisa neonatal y del lactante -->
+    <section>
+      <h2>Pesquisa neonatal y del lactante</h2>
+      <h3>Detección por gota de sangre</h3>
+      <div id="field_hipotiroidismo">
+        <label>Hipotiroidismo Congénito:</label>
+        <input type="radio" name="hipotiroidismo" id="hipo_no" value="no">
+        <label for="hipo_no">NO</label>
+        <input type="radio" name="hipotiroidismo" id="hipo_si" value="si">
+        <label for="hipo_si">SÍ</label>
+      </div>
+      <div id="field_fibrosis">
+        <label>Fibrosis Quística:</label>
+        <input type="radio" name="fibrosis" id="fibrosis_no" value="no">
+        <label for="fibrosis_no">NO</label>
+        <input type="radio" name="fibrosis" id="fibrosis_si" value="si">
+        <label for="fibrosis_si">SÍ</label>
+      </div>
+      <div id="field_fenilcetonuria">
+        <label>Fenilcetonuria:</label>
+        <input type="radio" name="fenilcetonuria" id="fenil_no" value="no">
+        <label for="fenil_no">NO</label>
+        <input type="radio" name="fenilcetonuria" id="fenil_si" value="si">
+        <label for="fenil_si">SÍ</label>
+      </div>
+      <div id="field_hiperplasia">
+        <label>Hiperplasia Suprarrenal Congénita:</label>
+        <input type="radio" name="hiperplasia" id="hiper_no" value="no">
+        <label for="hiper_no">NO</label>
+        <input type="radio" name="hiperplasia" id="hiper_si" value="si">
+        <label for="hiper_si">SÍ</label>
+      </div>
+      <div id="field_deficit_coa">
+        <label>Déficit de Acetil CoA Deshidrogenasa de Cadena Media:</label>
+        <input type="radio" name="deficit_coa" id="deficit_no" value="no">
+        <label for="deficit_no">NO</label>
+        <input type="radio" name="deficit_coa" id="deficit_si" value="si">
+        <label for="deficit_si">SÍ</label>
+      </div>
+      <div id="field_hemoglobinopatias">
+        <label>Hemoglobinopatías:</label>
+        <input type="radio" name="hemoglobinopatias" id="hemo_no" value="no">
+        <label for="hemo_no">NO</label>
+        <input type="radio" name="hemoglobinopatias" id="hemo_si" value="si">
+        <label for="hemo_si">SÍ</label>
+        <label>Cuál:</label>
+        <input type="text" id="txt_hemoglobinopatias_cual">
+      </div>
+
+      <!-- Hipoacusia Congénita -->
+      <h3>Hipoacusia Congénita: Detección por Emisiones Oto Acústicas</h3>
+      <div id="field_hipoacusia_primera_eao">
+        <label>Primera EAO:</label>
+        <input type="radio" name="primera_eao_derecha" id="primera_eao_derecha_pasa" value="pasa">
+        <label for="primera_eao_derecha_pasa">Derecha Pasa</label>
+        <input type="radio" name="primera_eao_derecha" id="primera_eao_derecha_no_pasa" value="no_pasa">
+        <label for="primera_eao_derecha_no_pasa">No Pasa</label>
+        <span>/</span>
+        <input type="radio" name="primera_eao_izquierda" id="primera_eao_izquierda_pasa" value="pasa">
+        <label for="primera_eao_izquierda_pasa">Izquierda Pasa</label>
+        <input type="radio" name="primera_eao_izquierda" id="primera_eao_izquierda_no_pasa" value="no_pasa">
+        <label for="primera_eao_izquierda_no_pasa">No Pasa</label>
+      </div>
+      <div id="field_hipoacusia_segunda_eao">
+        <label>Segunda EAO:</label>
+        <input type="radio" name="segunda_eao_derecha" id="segunda_eao_derecha_pasa" value="pasa">
+        <label for="segunda_eao_derecha_pasa">Derecha Pasa</label>
+        <input type="radio" name="segunda_eao_derecha" id="segunda_eao_derecha_no_pasa" value="no_pasa">
+        <label for="segunda_eao_derecha_no_pasa">No Pasa</label>
+        <span>/</span>
+        <input type="radio" name="segunda_eao_izquierda" id="segunda_eao_izquierda_pasa" value="pasa">
+        <label for="segunda_eao_izquierda_pasa">Izquierda Pasa</label>
+        <input type="radio" name="segunda_eao_izquierda" id="segunda_eao_izquierda_no_pasa" value="no_pasa">
+        <label for="segunda_eao_izquierda_no_pasa">No Pasa</label>
+      </div>
+      <div id="field_potenciales_auditivos">
+        <label>Potenciales Evocados Auditivos de Tronco Cerebral:</label>
+        <input type="radio" name="potenciales_auditivos" id="potenciales_auditivos_n" value="n">
+        <label for="potenciales_auditivos_n">N</label>
+        <input type="radio" name="potenciales_auditivos" id="potenciales_auditivos_p" value="p">
+        <label for="potenciales_auditivos_p">P</label>
+      </div>
+      <div id="field_potenciales_estado">
+        <label>Potenciales de Estado Estable:</label>
+        <input type="radio" name="potenciales_estado" id="potenciales_estado_n" value="n">
+        <label for="potenciales_estado_n">N</label>
+        <input type="radio" name="potenciales_estado" id="potenciales_estado_p" value="p">
+        <label for="potenciales_estado_p">P</label>
+      </div>
+      <div id="field_derivacion_orl">
+        <label>Derivación ORL:</label>
+        <input type="radio" name="derivacion_orl" id="derivacion_orl_si" value="si">
+        <label for="derivacion_orl_si">SÍ</label>
+        <input type="radio" name="derivacion_orl" id="derivacion_orl_no" value="no">
+        <label for="derivacion_orl_no">NO</label>
+      </div>
+
+      <!-- Detección de malformaciones congénitas y enfermedades raras -->
+      <h3>Detección de malformaciones congénitas y enfermedades raras</h3>
+      <div id="field_saturacion">
+        <label>Saturación Pre y Post Ductal N ( ) P ( ) Cardiopatía Congénita, (especifique)</label>
+        <input type="radio" name="saturacion_pre_post" id="saturacion_n" value="n">
+        <label for="saturacion_n">N</label>
+        <input type="radio" name="saturacion_pre_post" id="saturacion_p" value="p">
+        <label for="saturacion_p">P</label>
+        <input type="text" id="txt_cardiopatia_congenita">
+      </div>
+      <div id="field_defectos_tubo_neural">
+        <label>Defectos de Tubo Neural:</label>
+        <input type="checkbox" name="defectos_tubo_neural" id="mielomeningocele" value="mielomeningocele">
+        <label for="mielomeningocele">Mielomeningocele</label>
+        <input type="checkbox" name="defectos_tubo_neural" id="encefalocele" value="encefalocele">
+        <label for="encefalocele">Encefalocele</label>
+        <input type="checkbox" name="defectos_tubo_neural" id="anencefalia" value="anencefalia">
+        <label for="anencefalia">Anencefalia</label>
+      </div>
+      <div id="field_sindrome_down">
+        <label>Síndrome de Down:</label>
+        <input type="checkbox" name="sindrome_down" id="sindrome_down" value="sindrome_down">
+        <label for="sindrome_down"></label>
+      </div>
+      <div id="field_otros_malformaciones">
+        <label>Otros:</label>
+        <input type="text" id="txt_otros_malformaciones">
+      </div>
+      <div id="field_n_p">
+        <label>N: Normal P: Patológica</label>
+      </div>
+
+      <!-- Malformaciones congénitas de sistema estomatognático -->
+      <h3>Malformaciones congénitas de sistema estomatognático</h3>
+      <div id="field_malformaciones_estomatognatico">
+        <input type="checkbox" name="malformaciones_estomatognatico" id="labio_fisurado_unilateral" value="labio_fisurado_unilateral">
+        <label for="labio_fisurado_unilateral">Labio fisurado unilateral</label>
+        <input type="checkbox" name="malformaciones_estomatognatico" id="labio_fisurado_bilateral" value="labio_fisurado_bilateral">
+        <label for="labio_fisurado_bilateral">Labio fisurado unilateral y paladar hendido</label>
+        <input type="checkbox" name="malformaciones_estomatognatico" id="paladar_hendido" value="paladar_hendido">
+        <label for="paladar_hendido">Paladar hendido</label>
+        <input type="checkbox" name="malformaciones_estomatognatico" id="frenillo_lingual" value="frenillo_lingual">
+        <label for="frenillo_lingual">Frenillo lingual corto, lengua atada</label>
+        <input type="checkbox" name="malformaciones_estomatognatico" id="otras_malformaciones" value="otras_malformaciones">
+        <label for="otras_malformaciones">Otras</label>
+        <input type="text" id="txt_otras_malformaciones_estomatognatico">
+      </div>
+
+      <!-- Ecografía de cadera -->
+      <h3>Ecografía de cadera</h3>
+      <div id="field_ecografia_cadera">
+        <input type="checkbox" name="ecografia_cadera" id="ecografia_cadera" value="ecografia_cadera">
+        <label for="ecografia_cadera"></label>
+        <label>FECHA</label>
+        <input type="text" id="txt_fecha_ecografia_cadera">
+        <input type="text" id="txt_fecha_ecografia_cadera_2">
+        <input type="text" id="txt_fecha_ecografia_cadera_3">
+      </div>
+      <div id="field_resultado_ecografia">
+        <label>Resultado</label>
+        <textarea id="txt_resultado_ecografia"></textarea>
+      </div>
+    </section>
+
+    <!-- Botón de Aceptar -->
+    <div class="actions">
+      <button type="submit" id="btn_submit">Aceptar</button>
+    </div>
+  </form>
+
+</body>
+</html>
