@@ -26,8 +26,19 @@
     <!-- Enfermedades de transmisión -->
     <section>
       <h2>Enfermedades de transmisión</h2>
-        <!-- tenemos que definir que hacer pq el form tiene hepatitisb, chagas, toxoplasmosis y ITS. y el xml tiene solo vih y sida -->
-      
+      <div class="field" id="field_Enfermedades">
+        <label>ITS:</label>
+        <input type="radio" name="Enfermedades" id="Enfermedades_si" value="si">
+        <label for="Enfermedades_si">Sí</label>
+        <input type="radio" name="Enfermedades" id="Enfermedades_no" value="no">
+        <label for="Enfermedades_no">No</label>
+        <span>Resultado:</span>
+        <input type="text" id="txt_Enfermedades_Resultado">
+        <span>Tratamiento:</span>
+        <input type="text" id="txt_Enfermedades_Tratamiento">
+      </div>
+
+        
     <!-- Tipo de parto -->
     <section>
       <h2>Tipo de parto</h2>
