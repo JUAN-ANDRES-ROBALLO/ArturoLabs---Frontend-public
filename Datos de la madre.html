@@ -2,102 +2,135 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Datos del parto y del niño</title>
+  <title>Datos del embarazo y parto</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f5f7fa; }
+
+    h2 { 
+      color: #34495e; 
+      margin-bottom: 15px; 
+      font-size: 18px; 
+      margin-top: 40px;
+    }
+
+    form { background: #fff; padding: 20px; border-radius: 5px; }
+    .field { margin-bottom: 15px; }
+    .field label { width: 200px; display: inline-block; vertical-align: top; }
+    .field input[type="text"],
+    .field input[type="number"] { width: 250px; padding: 5px; }
+    .radio-group { display: inline-block; }
+    button { 
+      padding: 12px 30px; 
+      background-color: #3498db; 
+      border: none; 
+      color: #fff; 
+      cursor: pointer; 
+      font-size: 16px;
+      display: block;
+      margin: 30px auto 10px auto;
+    }
+    button:hover { background-color: #2980b9; }
+  </style>
 </head>
 <body>
-
   <form id="form_neonatal">
-    <!-- Datos del embarazo y parto -->
-    <section>
-      <h2>Datos del embarazo y parto</h2>
-      <div id="field_Multiple">
-        <label>Multiple:</label>
-        <input type="radio" name="Multiple" id="multiple_si" value="si">
-        <label for="multiple_si_si">Sí</label>
-        <input type="radio" name="Multiple" id="multiple_si_no" value="no">
-        <label for="multiple_si_no">No</label>
-      </div>
+    <h2>Datos del embarazo y parto</h2>
 
-      <div id="field_nro_controles_prenatales">
-        <label for="input_nro_controles_prenatales">Nº de controles prenatales</label>
-        <input type="number" id="input_nro_controles_prenatales">
+    <div class="field">
+      <label>Múltiple:</label>
+      <div class="radio-group">
+        <input type="radio" name="multiple" id="multiple_si" value="si"><label for="multiple_si">Sí</label>
+        <input type="radio" name="multiple" id="multiple_no" value="no"><label for="multiple_no">No</label>
       </div>
-      
-    <!-- Enfermedades de transmisión -->
-    <section>
-      <h2>Enfermedades de transmisión</h2>
-      <div class="field" id="field_Enfermedades">
-        <label>ITS:</label>
-        <input type="radio" name="Enfermedades" id="Enfermedades_si" value="si">
-        <label for="Enfermedades_si">Sí</label>
-        <input type="radio" name="Enfermedades" id="Enfermedades_no" value="no">
-        <label for="Enfermedades_no">No</label>
-        <span>Resultado:</span>
-        <input type="text" id="txt_Enfermedades_Resultado">
-        <span>Tratamiento:</span>
-        <input type="text" id="txt_Enfermedades_Tratamiento">
-      </div>
-
-        
-    <!-- Tipo de parto -->
-    <section>
-      <h2>Tipo de parto</h2>
-      <div id="field_Vaginal">
-        <label>Vaginal:</label>
-        <input type="radio" name="Vaginal" id="Vaginal_si" value="si">
-        <label for="multiple_si_si">Sí</label>
-        <input type="radio" name="Vaginal" id="Vaginal_si_no" value="no">
-        <label for="Vaginal_si_no">No</label>
-      </div>
-      <div id="field_Cesárea">
-        <label>Cesárea:</label>
-        <input type="radio" name="Cesárea" id="Cesárea_si" value="si">
-        <label for="Cesárea_si_si">Sí</label>
-        <input type="radio" name="Cesárea" id="Cesárea_si_no" value="no">
-        <label for="Cesárea_si_no">No</label>
-      </div>
-      <div id="field_Institucional">
-        <label>Institucional:</label>
-        <input type="radio" name="Institucional" id="Institucional_si" value="si">
-        <label for="Institucional_si_si">Sí</label>
-        <input type="radio" name="Institucional" id="Institucional_si_no" value="no">
-        <label for="Institucional_si_no">No</label>
-      </div>
-      <div id="field_Otro">
-        <label>Otro:</label>
-        <input type="text" id="input_Otro">
-      </div>
-
-
-    <!--Info sobre el parto-->  
-    <section>
-      <h2>Acompañamiento durante el parto</h2>
-      <div class="field" id="field_acompaniamiento">
-        <label>Acompañamiento:</label>
-        <input type="radio" name="acompaniamiento" id="acomp_si" value="si">
-        <label for="acomp_si">Sí</label>
-        <input type="radio" name="acompaniamiento" id="acomp_no" value="no">
-        <label for="acomp_no">No</label>
-        <span>¿Quién?</span>
-        <input type="text" id="txt_acompaniamiento_quien">
-      </div>
-    </section>
-    <div id="field_edad_gestacional">
-      <label for="input_edad_gestacional">Edad gestacional</label>
-      <input type="number" id="input_edad_gestacional">
-      <label>semanas</label>
     </div>
-    <div id="field_peso_nacer">
-        <label for="input_peso_nacer">Peso</label>
-        <input type="number" id="input_peso_nacer">
-        <label>g</label>
-      </div>
 
-    <!-- Botón de Aceptar -->
-    <div class="actions">
-      <button type="submit" id="btn_submit">Aceptar</button>
+    <div class="field">
+      <label for="nro_controles">Nº de controles prenatales:</label>
+      <input type="number" id="nro_controles" name="nro_controles">
     </div>
+
+    <h2>Enfermedades de transmisión</h2>
+
+    <div class="field">
+      <label>ITS:</label>
+      <div class="radio-group">
+        <input type="radio" name="its" id="its_si" value="si"><label for="its_si">Sí</label>
+        <input type="radio" name="its" id="its_no" value="no"><label for="its_no">No</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="resultado_its">Resultado:</label>
+      <input type="text" id="resultado_its" name="resultado_its">
+    </div>
+
+    <div class="field">
+      <label for="tratamiento_its">Tratamiento:</label>
+      <input type="text" id="tratamiento_its" name="tratamiento_its">
+    </div>
+
+    <h2>Tipo de parto</h2>
+
+    <div class="field">
+      <label>Vaginal:</label>
+      <div class="radio-group">
+        <input type="radio" name="vaginal" id="vaginal_si" value="si"><label for="vaginal_si">Sí</label>
+        <input type="radio" name="vaginal" id="vaginal_no" value="no"><label for="vaginal_no">No</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Cesárea:</label>
+      <div class="radio-group">
+        <input type="radio" name="cesarea" id="cesarea_si" value="si"><label for="cesarea_si">Sí</label>
+        <input type="radio" name="cesarea" id="cesarea_no" value="no"><label for="cesarea_no">No</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Institucional:</label>
+      <div class="radio-group">
+        <input type="radio" name="institucional" id="institucional_si" value="si"><label for="institucional_si">Sí</label>
+        <input type="radio" name="institucional" id="institucional_no" value="no"><label for="institucional_no">No</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="otro_tipo">Otro tipo de parto:</label>
+      <input type="text" id="otro_tipo" name="otro_tipo">
+    </div>
+
+    <h2>Acompañamiento durante el parto</h2>
+
+    <div class="field">
+      <label>Acompañamiento:</label>
+      <div class="radio-group">
+        <input type="radio" name="acomp" id="acomp_si" value="si"><label for="acomp_si">Sí</label>
+        <input type="radio" name="acomp" id="acomp_no" value="no"><label for="acomp_no">No</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="acomp_quien">Nombre del acompañante:</label>
+      <input type="text" id="acomp_nom" name="acomp_nom">
+    </div>
+
+    <div class="field">
+      <label for="acomp_quien">Apellido del acompañante:</label>
+      <input type="text" id="acomp_ap" name="acomp_ap">
+    </div>
+
+    <div class="field">
+      <label for="edad_gestacional">Edad gestacional (semanas):</label>
+      <input type="number" id="edad_gestacional" name="edad_gestacional">
+    </div>
+
+    <div class="field">
+      <label for="peso_nacer">Peso al nacer (g):</label>
+      <input type="number" id="peso_nacer" name="peso_nacer">
+    </div>
+
+    <button type="submit">Guardar datos</button>
   </form>
-
 </body>
 </html>
