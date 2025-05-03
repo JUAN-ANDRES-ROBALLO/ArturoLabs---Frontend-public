@@ -31,9 +31,9 @@
     <div class="field">
       <label for="sexo">Sexo:</label>
       <select id="sexo" name="sexo">
-        <option value="Masculino">Masculino</option>
-        <option value="Femenino">Femenino</option>
-        <option value="Otro">Otro</option>
+        <option value="F">Femenino</option>
+        <option value="M">Masculino</option>
+        <option value="O">Otro</option>
       </select>
     </div>
 
@@ -61,3 +61,40 @@
   </form>
 </body>
 </html>
+
+
+<script>
+  document.getElementById("form_nino").addEventListener("submit", function (e) {
+    e.preventDefault(); // Evita que se recargue la página
+
+    const data = {
+      Nombre: document.getElementById("nombre").value,
+      Apellido: document.getElementById("apellido").value,
+      sexo: document.getElementById("sexo").value[0], // Solo 1 char: "F", "M", "O"
+      Fec_Nac: document.getElementById("fecha_nacimiento").value,
+      CI: document.getElementById("cedula").value,
+      nacionalidad: document.getElementById("nacionalidad").value,
+      TutorCI: document.getElementById("tutor_asociado").value
+    };
+
+    fetch("http://localhost:8000/api/nino/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(result => {
+      console.log("Resultado:", result);
+      alert("Niño registrado con éxito");
+    })
+    .catch(error => {
+      console.error("Detalle del error:", error);
+      alert("Error al registrar al niño");
+    });
+  });
+</script>
+
+
+
