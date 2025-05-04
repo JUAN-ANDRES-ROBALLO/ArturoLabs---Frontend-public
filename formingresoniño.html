@@ -77,24 +77,20 @@
   
       let errores = [];
   
-      // Validar campos obligatorios
       if (!nombre || !apellido || !sexo || !fechaNacimiento || !cedulaInput || !prestador || !nacionalidad || !tutorInput) {
         errores.push("Todos los campos son obligatorios.");
       }
   
-      // Validación cédula niño
       const cedula = cedulaInput.replace(/\D/g, '');
       if (cedula.length !== 8) {
         errores.push("La cédula del niño debe contener exactamente 8 dígitos numéricos.");
       }
   
-      // Validación cédula tutor
       const tutor = tutorInput.replace(/\D/g, '');
       if (tutor.length !== 8) {
         errores.push("La cédula del tutor debe contener exactamente 8 dígitos numéricos.");
       }
   
-      // Validación fecha de nacimiento
       const hoy = new Date();
       const nacimiento = new Date(fechaNacimiento);
       let edad = hoy.getFullYear() - nacimiento.getFullYear();
