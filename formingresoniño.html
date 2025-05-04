@@ -64,5 +64,60 @@
 
     <button type="submit">Registrar Niño</button>
   </form>
+  <script>
+    document.getElementById('form_nino').addEventListener('submit', function (e) {
+      const nombre = document.getElementById('nombre').value.trim();
+      const apellido = document.getElementById('apellido').value.trim();
+      const sexo = document.getElementById('sexo').value;
+      const fechaNacimiento = document.getElementById('fecha_nacimiento').value;
+      const cedulaInput = document.getElementById('cedula').value.trim();
+      const prestador = document.getElementById('prestador_salud').value.trim();
+      const nacionalidad = document.getElementById('nacionalidad').value.trim();
+      const tutorInput = document.getElementById('tutor_asociado').value.trim();
+  
+      let errores = [];
+  
+      // Validar campos obligatorios
+      if (!nombre || !apellido || !sexo || !fechaNacimiento || !cedulaInput || !prestador || !nacionalidad || !tutorInput) {
+        errores.push("Todos los campos son obligatorios.");
+      }
+  
+      // Validación cédula niño
+      const cedula = cedulaInput.replace(/\D/g, '');
+      if (cedula.length !== 8) {
+        errores.push("La cédula del niño debe contener exactamente 8 dígitos numéricos.");
+      }
+  
+      // Validación cédula tutor
+      const tutor = tutorInput.replace(/\D/g, '');
+      if (tutor.length !== 8) {
+        errores.push("La cédula del tutor debe contener exactamente 8 dígitos numéricos.");
+      }
+  
+      // Validación fecha de nacimiento
+      const hoy = new Date();
+      const nacimiento = new Date(fechaNacimiento);
+      let edad = hoy.getFullYear() - nacimiento.getFullYear();
+      const mesHoy = hoy.getMonth();
+      const mesNac = nacimiento.getMonth();
+      const diaHoy = hoy.getDate();
+      const diaNac = nacimiento.getDate();
+  
+      if (mesHoy < mesNac || (mesHoy === mesNac && diaHoy < diaNac)) {
+        edad--;
+      }
+  
+      if (nacimiento > hoy || edad > 99) {
+        errores.push("La fecha de nacimiento no es válida (edad máxima: 99 años).");
+      }
+  
+      // Mostrar errores
+      if (errores.length > 0) {
+        e.preventDefault();
+        alert(errores.join("\n"));
+      }
+    });
+  </script>  
 </body>
 </html>
+
