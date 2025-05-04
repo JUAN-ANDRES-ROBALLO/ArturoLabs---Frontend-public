@@ -106,8 +106,7 @@
       if (nacimiento > hoy || edad > 99) {
         errores.push("La fecha de nacimiento no es válida (edad máxima: 99 años).");
       }
-  
-      // Mostrar errores
+
       if (errores.length > 0) {
         e.preventDefault();
         alert(errores.join("\n"));
