@@ -31,9 +31,9 @@
     <div class="field">
       <label for="sexo">Sexo:</label>
       <select id="sexo" name="sexo">
-        <option value="Masculino">Masculino</option>
-        <option value="Femenino">Femenino</option>
-        <option value="Otro">Otro</option>
+        <option value="F">Femenino</option>
+        <option value="M">Masculino</option>
+        <option value="O">Otro</option>
       </select>
     </div>
 
@@ -61,3 +61,79 @@
   </form>
 </body>
 </html>
+
+
+<script>
+  document.getElementById("form_nino").addEventListener("submit", function (e) {
+    e.preventDefault(); 
+    const nombre = document.getElementById("nombre").value.trim();
+    const apellido = document.getElementById("apellido").value.trim();
+    const sexo = document.getElementById("sexo").value;
+    const fechaNacimiento = document.getElementById("fecha_nacimiento").value;
+    const cedulaInput = document.getElementById("cedula").value.trim();
+    const nacionalidad = document.getElementById("nacionalidad").value.trim();
+    const tutorInput = document.getElementById("tutor_asociado").value.trim();
+
+    let errores = [];
+
+    if (!nombre || !apellido || !sexo || !fechaNacimiento || !cedulaInput || !nacionalidad || !tutorInput) {
+      alert("Todos los campos son obligatorios.");
+      return;
+    }
+
+    const cedula = cedulaInput.replace(/\D/g, '');
+    if (cedula.length !== 8) {
+      alert("La cédula del niño debe contener exactamente 8 dígitos numéricos.");
+      return;
+    }
+
+    const tutor = tutorInput.replace(/\D/g, '');
+    if (tutor.length !== 8) {
+      alert("La cédula del tutor debe contener exactamente 8 dígitos numéricos.");
+      return;
+    }
+
+    const hoy = new Date();
+    const nacimiento = new Date(fechaNacimiento);
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+    const mesHoy = hoy.getMonth();
+    const mesNac = nacimiento.getMonth();
+    const diaHoy = hoy.getDate();
+    const diaNac = nacimiento.getDate();
+    if (mesHoy < mesNac || (mesHoy === mesNac && diaHoy < diaNac)) {
+      edad--;
+    }
+
+    if (isNaN(nacimiento.getTime()) || nacimiento > hoy || edad > 99) {
+      alert("La fecha de nacimiento no es válida (edad máxima: 99 años).");
+      return;
+    }
+
+    const data = {
+      Nombre: document.getElementById("nombre").value,
+      Apellido: document.getElementById("apellido").value,
+      sexo: document.getElementById("sexo").value[0], // Solo 1 char: "F", "M", "O"
+      Fec_Nac: document.getElementById("fecha_nacimiento").value,
+      CI: document.getElementById("cedula").value,
+      nacionalidad: document.getElementById("nacionalidad").value,
+      TutorCI: document.getElementById("tutor_asociado").value
+    };
+
+    fetch("http://localhost:8000/api/nino/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(result => {
+      console.log("Resultado:", result);
+      alert("Niño registrado con éxito");
+    })
+    .catch(error => {
+      console.error("Detalle del error:", error);
+      alert("Error al registrar al niño");
+    });
+  });
+</script>
