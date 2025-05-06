@@ -110,30 +110,40 @@
     }
 
     const data = {
-      Nombre: document.getElementById("nombre").value,
-      Apellido: document.getElementById("apellido").value,
-      sexo: document.getElementById("sexo").value[0], // Solo 1 char: "F", "M", "O"
-      Fec_Nac: document.getElementById("fecha_nacimiento").value,
-      CI: document.getElementById("cedula").value,
-      nacionalidad: document.getElementById("nacionalidad").value,
-      TutorCI: document.getElementById("tutor_asociado").value
-    };
+    Nombre: document.getElementById("nombre").value,
+    Apellido: document.getElementById("apellido").value,
+    sexo: document.getElementById("sexo").value[0],  // Solo 1 letra
+    Fec_Nac: document.getElementById("fecha_nacimiento").value,
+    CI: document.getElementById("cedula").value,
+    nacionalidad: document.getElementById("nacionalidad").value,
+    TutorCI: document.getElementById("tutor_asociado").value
+  };
 
-    fetch("http://localhost:8000/api/nino/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(data)
-    })
-    .then(res => res.json())
-    .then(result => {
-      console.log("Resultado:", result);
-      alert("Niño registrado con éxito");
-    })
-    .catch(error => {
-      console.error("Detalle del error:", error);
-      alert("Error al registrar al niño");
-    });
+  fetch("http://localhost:8000/api/nino/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  })
+  .then(res => {
+    if (!res.ok) throw res;
+    return res.json();
+  })
+  .then(result => {
+    alert("Niño registrado con éxito");
+    console.log("Resultado:", result);
+  })
+  .catch(async err => {
+    let mensaje = "Error al registrar al niño";
+    try {
+      const errorData = await err.json();
+      console.error("Detalle del error:", errorData);
+      mensaje += ": " + JSON.stringify(errorData);
+    } catch {
+      console.error(err);
+    }
+    alert(mensaje);
   });
+});
 </script>
