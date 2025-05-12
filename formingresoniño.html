@@ -57,6 +57,11 @@
       <input type="text" id="tutor_asociado" name="tutor_asociado" placeholder="CI del tutor asociado">
     </div>
 
+    <div class="field">
+      <label for="tutor_secundario">Cédula segundo tutor (opcional):</label>
+      <input type="text" id="tutor_secundario" name="tutor_secundario" placeholder="CI del segundo tutor (opcional)">
+    </div>
+
     <button type="submit">Registrar Niño</button>
   </form>
 </body>
@@ -73,6 +78,7 @@
     const cedulaInput = document.getElementById("cedula").value.trim();
     const nacionalidad = document.getElementById("nacionalidad").value.trim();
     const tutorInput = document.getElementById("tutor_asociado").value.trim();
+    const tutorSecundarioInput = document.getElementById("tutor_secundario").value.trim();
 
     let errores = [];
 
@@ -93,6 +99,14 @@
       return;
     }
 
+    if (tutorSecundarioInput) {
+      const tutor2 = tutorSecundarioInput.replace(/\D/g, '');
+      if (tutor2.length !== 8) {
+        alert("La cédula del segundo tutor debe contener exactamente 8 dígitos numéricos.");
+        return;
+      }
+    }
+
     const hoy = new Date();
     const nacimiento = new Date(fechaNacimiento);
     let edad = hoy.getFullYear() - nacimiento.getFullYear();
@@ -110,42 +124,44 @@
     }
 
     const data = {
+      Nombre: nombre,
+      Apellido: apellido,
+      sexo: sexo[0],
+      Fec_Nac: fechaNacimiento,
+      CI: cedulaInput,
+      nacionalidad: nacionalidad,
+      TutorCI: tutorInput
+    };
 
-    Nombre: document.getElementById("nombre").value,
-    Apellido: document.getElementById("apellido").value,
-    sexo: document.getElementById("sexo").value[0],  // Solo 1 letra
-    Fec_Nac: document.getElementById("fecha_nacimiento").value,
-    CI: document.getElementById("cedula").value,
-    nacionalidad: document.getElementById("nacionalidad").value,
-    TutorCI: document.getElementById("tutor_asociado").value
-  };
-
-  fetch("http://localhost:8000/api/nino/", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(data)
-  })
-  .then(res => {
-    if (!res.ok) throw res;
-    return res.json();
-  })
-  .then(result => {
-    alert("Niño registrado con éxito");
-    console.log("Resultado:", result);
-  })
-  .catch(async err => {
-    let mensaje = "Error al registrar al niño";
-    try {
-      const errorData = await err.json();
-      console.error("Detalle del error:", errorData);
-      mensaje += ": " + JSON.stringify(errorData);
-    } catch {
-      console.error(err);
+    if (tutorSecundarioInput) {
+      data.TutorCI2 = tutorSecundarioInput;
     }
-    alert(mensaje);
-  });
-});
-</script>
 
+    fetch("http://localhost:8000/api/nino/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    })
+    .then(res => {
+      if (!res.ok) throw res;
+      return res.json();
+    })
+    .then(result => {
+      alert("Niño registrado con éxito");
+      console.log("Resultado:", result);
+    })
+    .catch(async err => {
+      let mensaje = "Error al registrar al niño";
+      try {
+        const errorData = await err.json();
+        console.error("Detalle del error:", errorData);
+        mensaje += ": " + JSON.stringify(errorData);
+      } catch {
+        console.error(err);
+      }
+      alert(mensaje);
+    });
+  });
+</script>
