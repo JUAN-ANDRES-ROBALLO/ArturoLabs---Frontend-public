@@ -74,20 +74,21 @@
 
   <div id="resultado"></div>
 
+  
   <script>
     document.getElementById("consulta_form").addEventListener("submit", function(e) {
       e.preventDefault();
-
+  
       const ci = document.getElementById("ci").value.trim();
       const resultadoDiv = document.getElementById("resultado");
       resultadoDiv.innerHTML = "";
-
+  
       if (!/^\d{8}$/.test(ci)) {
         alert("Ingrese una cédula válida de 8 dígitos.");
         return;
       }
-
-      fetch(`http://localhost:8000/api/nino/${ci}`)
+  
+      fetch(`http://localhost:8000/api/nino/${ci}/`)
         .then(res => {
           if (!res.ok) throw new Error("Niño no encontrado");
           return res.json();
@@ -98,11 +99,11 @@
             <form id="form_datos_nino">
               <div class="field">
                 <label>Nombre:</label>
-                <input type="text" value="${data.Nombre}" disabled>
+                <input type="text" value="${data.nombre}" disabled>
               </div>
               <div class="field">
                 <label>Apellido:</label>
-                <input type="text" value="${data.Apellido}" disabled>
+                <input type="text" value="${data.apellido}" disabled>
               </div>
               <div class="field">
                 <label>Sexo:</label>
@@ -110,7 +111,7 @@
               </div>
               <div class="field">
                 <label>Fecha Nacimiento:</label>
-                <input type="text" value="${data.Fec_Nac}" disabled>
+                <input type="text" value="${data.fec_nac}" disabled>
               </div>
               <div class="field">
                 <label>Nacionalidad:</label>
@@ -118,7 +119,11 @@
               </div>
               <div class="field">
                 <label>Cédula del tutor:</label>
-                <input type="text" value="${data.TutorCI}" disabled>
+                <input type="text" value="${data.tutorci}" disabled>
+              </div>
+              <div class="field">
+                <label>Cédula del segundo tutor:</label>
+                <input type="text" value="${data.tutordosci ? data.tutordosci : 'No registrado'}" disabled>
               </div>
             </form>
           `;
@@ -128,5 +133,4 @@
         });
     });
   </script>
-</body>
-</html>
+  

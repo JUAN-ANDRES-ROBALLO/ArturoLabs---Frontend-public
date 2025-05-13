@@ -18,101 +18,159 @@
   <form id="form_tutor">
     <h2>Alta de Tutor</h2>
 
-    <div class="field">
-      <label for="nombre">Nombre:</label>
-      <input type="text" id="nombre" name="nombre">
-    </div>
+    <form id="form_tutor">
+      <div class="field">
+        <label for="ci">Cédula Identidad:</label>
+        <input type="text" id="ci" name="ci" required>
+      </div>
+    
+      <div class="field">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required>
+      </div>
+    
+      <div class="field">
+        <label for="apellido">Apellido:</label>
+        <input type="text" id="apellido" name="apellido" required>
+      </div>
+    
+      <div class="field">
+        <label for="nacionalidad">Nacionalidad:</label>
+        <input type="text" id="nacionalidad" name="nacionalidad" required>
+      </div>
+    
+      <div class="field">
+        <label for="fecha_nacimiento">Fecha Nacimiento:</label>
+        <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+      </div>
+    
+      <div class="field">
+        <label for="sexo">Sexo:</label>
+        <select id="sexo" name="sexo">
+          <option value="M">Masculino</option>
+          <option value="F">Femenino</option>
+          <option value="O">Otro</option>
+        </select>
+      </div>
+    
+      <div class="field">
+        <label for="calle">Calle:</label>
+        <input type="text" id="calle" name="calle">
+      </div>
+    
+      <div class="field">
+        <label for="num_puer">Número Puerta:</label>
+        <input type="text" id="num_puer" name="num_puer">
+      </div>
+    
+      <div class="field">
+        <label for="localidad">Localidad:</label>
+        <input type="text" id="localidad" name="localidad">
+      </div>
+    
+      <div class="field">
+        <label for="email">Correo Electrónico:</label>
+        <input type="email" id="email" name="email">
+      </div>
+    
+      <div class="field">
+        <label for="telefono">Teléfono:</label>
+        <input type="text" id="telefono" name="telefono">
+      </div>
+    
+      <button type="submit">Registrar Tutor</button>
+    </form>
+    
 
-    <div class="field">
-      <label for="apellido">Apellido:</label>
-      <input type="text" id="apellido" name="apellido">
-    </div>
+<script>
+document.getElementById('form_tutor').addEventListener('submit', function (e) {
+    e.preventDefault(); 
 
-    <div class="field">
-      <label for="correo">Correo electrónico:</label>
-      <input type="email" id="correo" name="correo">
-    </div>
+    const nombre = document.getElementById('nombre').value.trim();
+    const apellido = document.getElementById('apellido').value.trim();
+    const fechaNacimiento = document.getElementById('fecha_nacimiento').value;
+    const sexo = document.getElementById('sexo').value.trim();
+    const calle = document.getElementById('calle').value.trim();
+    const puerta = document.getElementById('num_puer').value.trim();
+    const localidad = document.getElementById('localidad').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const telefonoInput = document.getElementById('telefono').value.trim();
+    const cedulaInput = document.getElementById('ci').value.trim();
+    const nacionalidad = document.getElementById('nacionalidad').value.trim();
 
-    <div class="field">
-      <label for="telefono">Teléfono:</label>
-      <input type="tel" id="telefono" name="telefono">
-    </div>
+    let errores = [];
 
-    <div class="field">
-      <label for="direccion">Dirección:</label>
-      <input type="text" id="direccion" name="direccion">
-    </div>
+    if (!nombre || !apellido || !fechaNacimiento || !cedulaInput || !sexo || !localidad || !puerta || !nacionalidad) {
+        errores.push("Todos los campos obligatorios son requeridos.");
+    }
 
-    <div class="field">
-      <label for="fecha_nacimiento">Fecha nacimiento:</label>
-      <input type="date" id="fecha_nacimiento" name="fecha_nacimiento">
-    </div>
-
-    <div class="field">
-      <label for="cedula">Cédula identidad:</label>
-      <input type="text" id="cedula" name="cedula">
-    </div>
-
-    <div class="field">
-      <label for="nacionalidad">Nacionalidad:</label>
-      <input type="text" id="nacionalidad" name="nacionalidad">
-    </div>
-
-    <button type="submit">Registrar Tutor</button>
-  </form>
-  <script>
-    document.getElementById('form_tutor').addEventListener('submit', function (e) {
-      const nombre = document.getElementById('nombre').value.trim();
-      const apellido = document.getElementById('apellido').value.trim();
-      const correo = document.getElementById('correo').value.trim();
-      const telefonoInput = document.getElementById('telefono').value.trim();
-      const direccion = document.getElementById('direccion').value.trim();
-      const fechaNacimiento = document.getElementById('fecha_nacimiento').value;
-      const cedulaInput = document.getElementById('cedula').value.trim();
-      const nacionalidad = document.getElementById('nacionalidad').value.trim();
-  
-      let errores = [];
-  
-      if (!nombre || !apellido || !correo || !telefonoInput || !direccion || !fechaNacimiento || !cedulaInput || !nacionalidad) {
-        errores.push("Todos los campos son obligatorios.");
-      }
-  
-      const cedula = cedulaInput.replace(/\D/g, '');
-      if (cedula.length !== 8) {
+    const cedula = cedulaInput.replace(/\D/g, '');
+    if (cedula.length !== 8) {
         errores.push("La cédula debe contener exactamente 8 dígitos numéricos.");
-      }
-  
-      const hoy = new Date();
-      const nacimiento = new Date(fechaNacimiento);
-      let edad = hoy.getFullYear() - nacimiento.getFullYear();
-      const mesHoy = hoy.getMonth();
-      const mesNac = nacimiento.getMonth();
-      const diaHoy = hoy.getDate();
-      const diaNac = nacimiento.getDate();
-  
-      if (mesHoy < mesNac || (mesHoy === mesNac && diaHoy < diaNac)) {
-        edad--;
-      }
-  
-      if (nacimiento > hoy || edad > 110) {
+    }
+
+    const hoy = new Date();
+    const nacimiento = new Date(fechaNacimiento);
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+
+    if (hoy < new Date(nacimiento.setFullYear(hoy.getFullYear()))) edad--;
+
+    if (edad < 0 || edad > 110) {
         errores.push("La fecha de nacimiento no es válida (edad máxima: 110 años).");
-      }
-  
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(correo)) {
+    }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         errores.push("El correo ingresado no tiene un formato válido.");
-      }
-  
-      const telefono = telefonoInput.replace(/\D/g, '');
-      if (telefono.length < 7 || telefono.length > 9) {
-        errores.push("El teléfono debe tener entre 7 y 9 dígitos numéricos.");
-      }
-  
-      if (errores.length > 0) {
-        e.preventDefault();
+    }
+
+    if (telefonoInput && telefonoInput.replace(/\D/g, '').length < 7) {
+        errores.push("El teléfono debe tener al menos 7 dígitos.");
+    }
+
+    if (errores.length > 0) {
         alert(errores.join("\n"));
-      }
+        return;
+    }
+
+    const data = {
+    CI: cedula,
+    Nombre: nombre,
+    Apellido: apellido,
+    Fec_Nac: fechaNacimiento,
+    sexo: sexo,
+    Calle: calle,
+    puerta: puerta,
+    localidad: localidad,
+    Email: email,
+    Telefono: telefonoInput,
+    nacionalidad: nacionalidad 
+};
+
+
+    console.log("Data enviada:", data);
+
+    fetch("http://localhost:8000/api/tutor/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.ok ? res.json() : Promise.reject(res))
+    .then(result => {
+        alert("Tutor registrado con éxito");
+        console.log("Resultado:", result);
+    })
+    .catch(async err => {
+        let mensaje = "Error al registrar al tutor";
+        try {
+            const errorData = await err.json();
+            console.error("Detalle del error:", errorData);
+            mensaje += ": " + JSON.stringify(errorData);
+        } catch {
+            console.error(err);
+        }
+        alert(mensaje);  
     });
-  </script>  
-</body>
-</html>
+});
+
+</script>
+  

@@ -67,20 +67,18 @@
 </body>
 </html>
 
-
 <script>
   document.getElementById("form_nino").addEventListener("submit", function (e) {
     e.preventDefault(); 
+
     const nombre = document.getElementById("nombre").value.trim();
     const apellido = document.getElementById("apellido").value.trim();
-    const sexo = document.getElementById("sexo").value;
+    const sexo = document.getElementById("sexo").value.trim();
     const fechaNacimiento = document.getElementById("fecha_nacimiento").value;
     const cedulaInput = document.getElementById("cedula").value.trim();
     const nacionalidad = document.getElementById("nacionalidad").value.trim();
     const tutorInput = document.getElementById("tutor_asociado").value.trim();
-    const tutorSecundarioInput = document.getElementById("tutor_secundario").value.trim();
-
-    let errores = [];
+    const tutorSecundarioInput = document.getElementById("tutor_secundario").value.trim() || null;
 
     if (!nombre || !apellido || !sexo || !fechaNacimiento || !cedulaInput || !nacionalidad || !tutorInput) {
       alert("Todos los campos son obligatorios.");
@@ -123,19 +121,19 @@
       return;
     }
 
+    // Formateo correcto para el JSON
     const data = {
-      Nombre: nombre,
-      Apellido: apellido,
-      sexo: sexo[0],
-      Fec_Nac: fechaNacimiento,
-      CI: cedulaInput,
+      nombre: nombre,
+      apellido: apellido,
+      sexo: sexo,
+      fec_nac: fechaNacimiento,
+      ci: parseInt(cedulaInput), // Convertir a número entero
       nacionalidad: nacionalidad,
-      TutorCI: tutorInput
+      tutorci: parseInt(tutorInput), // Convertir a número entero
+      tutordosci: tutorSecundarioInput ? parseInt(tutorSecundarioInput) : null // Manejar el campo opcional
     };
 
-    if (tutorSecundarioInput) {
-      data.TutorCI2 = tutorSecundarioInput;
-    }
+    console.log("Data enviada:", data);
 
     fetch("http://localhost:8000/api/nino/", {
       method: "POST",
@@ -160,8 +158,10 @@
         mensaje += ": " + JSON.stringify(errorData);
       } catch {
         console.error(err);
+        mensaje += ": Error desconocido.";
       }
       alert(mensaje);
     });
   });
 </script>
+
