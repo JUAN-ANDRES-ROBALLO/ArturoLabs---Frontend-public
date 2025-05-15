@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nino</title>
+  
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f6f9fc;
+    color: #003865;
+    margin: 0;
+    padding: 30px;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    border-bottom: 2px solid #7fbcd2;
+    padding-bottom: 6px;
+    margin-bottom: 25px;
+    margin-top: 40px;
+  }
+
+  form {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    max-width: 900px;
+    margin: 30px auto;
+    box-shadow: 0 0 14px rgba(0, 56, 101, 0.08);
+  }
+
+  .field {
+    margin-bottom: 22px;
+  }
+
+  .field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #003865;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #ffffff;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  table th {
+    background-color: #d9ebf8;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid #ccc;
+  }
+
+  table td {
+    padding: 15px 10px;
+    border: 1px solid #ccc;
+    vertical-align: top;
+  }
+
+  table label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  table input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #ffffff;
+  }
+
+  .radio-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .radio-group input[type="radio"] {
+    margin-top: 2px;
+  }
+
+  .radio-group label {
+    font-weight: 500;
+    margin-bottom: 0;
+  }
+
+  button {
+    padding: 12px 28px;
+    background-color: #003865;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 30px;
+  }
+
+  button:hover {
+    background-color: #005999;
+  }
+
+  .nav {
+    background-color: #003865;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin: -30px -30px 30px -30px;
+  }
+
+  .nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+  }
+
+  .nav a:hover {
+    text-decoration: underline;
+  }
+
+  .container {
+    padding: 0 15px;
+  }
+</style>
+
+</head>
+<body>
+  <div class="nav">
+    <a href="portal_tutor.html">Inicio</a>
+    <a href="form_nino.html">Alta niño</a>
+    <a href="form_tutor.html">Alta tutor</a>
+    <a href="form_madre.html">Datos madre</a>
+    <a href="form_datos_nino.html">Carné del niño</a>
+    <a href="form_consulta.html">Consulta niño</a>
+    <a href="consultas_vacunas.html">Vacunas y Controles</a>
+  </div>
+  <div class="container">
+    <form id="form_nino">
+    <h2>Alta de Niño</h2>
+
+    <div class="field">
+      <label for="nombre">Nombres:</label>
+      <input type="text" id="nombre" name="nombre">
+    </div>
+
+    <div class="field">
+      <label for="apellido">Apellidos:</label>
+      <input type="text" id="apellido" name="apellido">
+    </div>
+
+    <div class="field">
+      <label for="sexo">Sexo:</label>
+      <select id="sexo" name="sexo">
+        <option value="F">Femenino</option>
+        <option value="M">Masculino</option>
+        <option value="O">Otro</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="fecha_nacimiento">Fecha de nacimiento:</label>
+      <input type="date" id="fecha_nacimiento" name="fecha_nacimiento">
+    </div>
+
+    <div class="field">
+      <label for="cedula">Cédula de identidad:</label>
+      <input type="text" id="cedula" name="cedula">
+    </div>
+
+    <div class="field">
+      <label for="nacionalidad">Nacionalidad:</label>
+      <input type="text" id="nacionalidad" name="nacionalidad">
+    </div>
+
+    <div class="field">
+      <label for="tutor_asociado">Cédula del tutor:</label>
+      <input type="text" id="tutor_asociado" name="tutor_asociado" placeholder="CI del tutor asociado">
+    </div>
+
+    <div class="field">
+      <label for="tutor_secundario">Cédula del segundo tutor (opcional):</label>
+      <input type="text" id="tutor_secundario" name="tutor_secundario" placeholder="CI del segundo tutor (opcional)">
+    </div>
+
+    <div style="text-align:center;"><button type="submit">Registrar Niño</button></div>
+  </form>
+  </div>
+<script>
+
+  document.getElementById("form_nino").addEventListener("submit", function (e) {
+    e.preventDefault(); 
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const apellido = document.getElementById("apellido").value.trim();
+    const sexo = document.getElementById("sexo").value.trim();
+    const fechaNacimiento = document.getElementById("fecha_nacimiento").value;
+    const cedulaInput = document.getElementById("cedula").value.trim();
+    const nacionalidad = document.getElementById("nacionalidad").value.trim();
+    const tutorInput = document.getElementById("tutor_asociado").value.trim();
+    const tutorSecundarioInput = document.getElementById("tutor_secundario").value.trim() || null;
+
+    if (!nombre || !apellido || !sexo || !fechaNacimiento || !cedulaInput || !nacionalidad || !tutorInput) {
+      alert("Todos los campos son obligatorios.");
+      return;
+    }
+
+    const cedula = cedulaInput.replace(/\D/g, '');
+    if (cedula.length !== 8) {
+      alert("La cédula del niño debe contener exactamente 8 dígitos numéricos.");
+      return;
+    }
+
+    const tutor = tutorInput.replace(/\D/g, '');
+    if (tutor.length !== 8) {
+      alert("La cédula del tutor debe contener exactamente 8 dígitos numéricos.");
+      return;
+    }
+
+    if (tutorSecundarioInput) {
+      const tutor2 = tutorSecundarioInput.replace(/\D/g, '');
+      if (tutor2.length !== 8) {
+        alert("La cédula del segundo tutor debe contener exactamente 8 dígitos numéricos.");
+        return;
+      }
+    }
+
+    const hoy = new Date();
+    const nacimiento = new Date(fechaNacimiento);
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+    const mesHoy = hoy.getMonth();
+    const mesNac = nacimiento.getMonth();
+    const diaHoy = hoy.getDate();
+    const diaNac = nacimiento.getDate();
+    if (mesHoy < mesNac || (mesHoy === mesNac && diaHoy < diaNac)) {
+      edad--;
+    }
+
+    if (isNaN(nacimiento.getTime()) || nacimiento > hoy || edad > 12) {
+      alert("La fecha de nacimiento no es válida (edad máxima: 12 años).");
+      return;
+    }
+
+    // Formateo correcto para el JSON
+    const data = {
+      nombre: nombre,
+      apellido: apellido,
+      sexo: sexo,
+      fec_nac: fechaNacimiento,
+      ci: parseInt(cedulaInput), // Convertir a número entero
+      nacionalidad: nacionalidad,
+      tutorci: parseInt(tutorInput), // Convertir a número entero
+      tutordosci: tutorSecundarioInput ? parseInt(tutorSecundarioInput) : null // Manejar el campo opcional
+    };
+
+    console.log("Data enviada:", data);
+
+    fetch("http://localhost:8000/api/nino/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    })
+    .then(res => {
+      if (!res.ok) throw res;
+      return res.json();
+    })
+    .then(result => {
+      alert("Niño registrado con éxito");
+      console.log("Resultado:", result);
+    })
+    .catch(async err => {
+      let mensaje = "Error al registrar al niño";
+      try {
+        const errorData = await err.json();
+        console.error("Detalle del error:", errorData);
+        mensaje += ": " + JSON.stringify(errorData);
+      } catch {
+        console.error(err);
+        mensaje += ": Error desconocido.";
+      }
+      alert(mensaje);
+    });
+  });
+
+</script>
+</body>
+</html>

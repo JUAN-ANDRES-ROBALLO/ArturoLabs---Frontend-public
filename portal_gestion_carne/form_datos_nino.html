@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Datos nino</title>
+  
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f6f9fc;
+    color: #003865;
+    margin: 0;
+    padding: 30px;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    border-bottom: 2px solid #7fbcd2;
+    padding-bottom: 6px;
+    margin-bottom: 25px;
+    margin-top: 40px;
+  }
+
+  form {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    max-width: 900px;
+    margin: 30px auto;
+    box-shadow: 0 0 14px rgba(0, 56, 101, 0.08);
+  }
+
+  .field {
+    margin-bottom: 22px;
+  }
+
+  .field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #003865;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #ffffff;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  table th {
+    background-color: #d9ebf8;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid #ccc;
+  }
+
+  table td {
+    padding: 15px 10px;
+    border: 1px solid #ccc;
+    vertical-align: top;
+  }
+
+  table label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  table input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #ffffff;
+    box-sizing: border-box;
+  }
+
+  .radio-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .radio-group input[type="radio"] {
+    margin-top: 2px;
+  }
+
+  .radio-group label {
+    font-weight: 500;
+    margin-bottom: 0;
+  }
+
+  button {
+    padding: 12px 28px;
+    background-color: #003865;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 30px;
+  }
+
+  button:hover {
+    background-color: #005999;
+  }
+
+  .nav {
+    background-color: #003865;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin: -30px -30px 30px -30px;
+  }
+
+  .nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+  }
+
+  .nav a:hover {
+    text-decoration: underline;
+  }
+
+  .container {
+    padding: 0 15px;
+  }
+</style>
+
+</head>
+<body>
+  <div class="nav">
+    <a href="portal_tutor.html">Inicio</a>
+    <a href="form_nino.html">Alta niño</a>
+    <a href="form_tutor.html">Alta tutor</a>
+    <a href="form_madre.html">Datos madre</a>
+    <a href="form_datos_nino.html">Carné del niño</a>
+    <a href="form_consulta.html">Consulta niño</a>
+    <a href="consultas_vacunas.html">Vacunas y Controles</a>
+  </div>
+  <div class="container">
+    <form id="form_carnet_salud">
+    <!-- Sección: Datos del niño -->
+    <section>
+      <h2>Este carné pertenece a</h2>
+      
+      <div class="field" id="field_nombres">
+        <label for="nombres">Nombres:</label>
+        <input type="text" id="nombres" name="nombres">
+      </div>
+
+      <div class="field" id="field_apellidos">
+        <label for="apellidos">Apellidos:</label>
+        <input type="text" id="apellidos" name="apellidos">
+      </div>
+      
+      <div class="field" id="field_etnia">
+        <label for="etnia">Etnia/Raza:</label>
+        <input type="text" id="etnia" name="etnia">
+      </div>
+
+      <div class="field" id="field_sexo">
+        <label for="sexo">Sexo:</label>
+        <input type="text" id="sexo" name="sexo">
+      </div>
+
+      <div class="field" id="field_fecha_nacimiento">
+        <label for="fecha_nacimiento">Fecha de nacimiento:</label>
+        <input type="date" id="fecha_nacimiento" name="fecha_nacimiento">
+      </div>
+
+      <div class="field" id="field_codigo_identidad">
+        <label for="codigo_identidad">Cédula de identidad:</label>
+        <input type="text" id="codigo_identidad" name="codigo_identidad">
+      </div>
+
+      <div class="field" id="field_domicilio">
+        <label for="domicilio">Domicilio:</label>
+        <input type="text" id="domicilio" name="domicilio">
+      </div>
+
+      <div class="field" id="field_telefono">
+        <label for="telefono">Teléfono:</label>
+        <input type="tel" id="telefono" name="telefono">
+      </div>
+
+      <div class="field" id="field_servicio_salud">
+        <label for="servicio_salud">Servicio de salud:</label>
+        <input type="text" id="servicio_salud" name="servicio_salud">
+      </div>
+
+      <div class="field" id="field_emergencia_movil">
+        <label for="emergencia_movil">Emergencia móvil:</label>
+        <input type="text" id="emergencia_movil" name="emergencia_movil">
+      </div>
+    </section>
+
+    <!-- Sección: Cuidadores a cargo del menor -->
+    <section>
+      <h2>Cuidadores a cargo del menor</h2>
+
+      <!-- Diseño en tabla para organizar cuidadores en columnas -->
+      <table>
+        <thead>
+          <tr>
+            <th>CUIDADOR 1</th>
+            <th>CUIDADOR 2</th>
+            <th>CUIDADOR 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Fila: Nombres -->
+          <tr>
+            <td>
+              <label for="c1_nombres">Nombres:</label><br>
+              <input type="text" id="c1_nombres" name="c1_nombres">
+            </td>
+            <td>
+              <label for="c2_nombres">Nombres:</label><br>
+              <input type="text" id="c2_nombres" name="c2_nombres">
+            </td>
+            <td>
+              <label for="c3_nombres">Nombres:</label><br>
+              <input type="text" id="c3_nombres" name="c3_nombres">
+            </td>
+          </tr>
+          <!-- Fila: Apellidos -->
+          <tr>
+            <td>
+              <label for="c1_apellidos">Apellidos:</label><br>
+              <input type="text" id="c1_apellidos" name="c1_apellidos">
+            </td>
+            <td>
+              <label for="c2_apellidos">Apellidos:</label><br>
+              <input type="text" id="c2_apellidos" name="c2_apellidos">
+            </td>
+            <td>
+              <label for="c3_apellidos">Apellidos:</label><br>
+              <input type="text" id="c3_apellidos" name="c3_apellidos">
+            </td>
+          </tr>
+          <!-- Fila: Cédula de identidad -->
+          <tr>
+            <td>
+              <label for="c1_cedula">Cédula de identidad:</label><br>
+              <input type="text" id="c1_cedula" name="c1_cedula">
+            </td>
+            <td>
+              <label for="c2_cedula">Cédula de identidad:</label><br>
+              <input type="text" id="c2_cedula" name="c2_cedula">
+            </td>
+            <td>
+              <label for="c3_cedula">Cédula de identidad:</label><br>
+              <input type="text" id="c3_cedula" name="c3_cedula">
+            </td>
+          </tr>
+          <!-- Fila: Fecha de nacimiento -->
+          <tr>
+            <td>
+              <label for="c1_fecha_nac">Fecha de nacimiento:</label><br>
+              <input type="date" id="c1_fecha_nac" name="c1_fecha_nac">
+            </td>
+            <td>
+              <label for="c2_fecha_nac">Fecha de nacimiento:</label><br>
+              <input type="date" id="c2_fecha_nac" name="c2_fecha_nac">
+            </td>
+            <td>
+              <label for="c3_fecha_nac">Fecha de nacimiento:</label><br>
+              <input type="date" id="c3_fecha_nac" name="c3_fecha_nac">
+            </td>
+          </tr>
+          <!-- Fila: Teléfono de contacto -->
+          <tr>
+            <td>
+              <label for="c1_telefono_contacto">Teléfono de contacto:</label><br>
+              <input type="tel" id="c1_telefono_contacto" name="c1_telefono_contacto">
+            </td>
+            <td>
+              <label for="c2_telefono_contacto">Teléfono de contacto:</label><br>
+              <input type="tel" id="c2_telefono_contacto" name="c2_telefono_contacto">
+            </td>
+            <td>
+              <label for="c3_telefono_contacto">Teléfono de contacto:</label><br>
+              <input type="tel" id="c3_telefono_contacto" name="c3_telefono_contacto">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Botón de envío -->
+    <div class="actions">
+      <div style="text-align:center;"><button type="submit" id="btn_submit">Visualizar datos</button></div>
+    </div>
+  </form>
+  </div>
+</body>
+</html>
