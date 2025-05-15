@@ -222,97 +222,103 @@
     </form>
     
 
-<script>
-document.getElementById('form_tutor').addEventListener('submit', function (e) {
-    e.preventDefault(); 
-
-    const nombre = document.getElementById('nombre').value.trim();
-    const apellido = document.getElementById('apellido').value.trim();
-    const fechaNacimiento = document.getElementById('fecha_nacimiento').value;
-    const sexo = document.getElementById('sexo').value.trim();
-    const calle = document.getElementById('calle').value.trim();
-    const puerta = document.getElementById('num_puer').value.trim();
-    const localidad = document.getElementById('localidad').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const telefonoInput = document.getElementById('telefono').value.trim();
-    const cedulaInput = document.getElementById('ci').value.trim();
-    const nacionalidad = document.getElementById('nacionalidad').value.trim();
-
-    let errores = [];
-
-    if (!nombre || !apellido || !fechaNacimiento || !cedulaInput || !sexo || !localidad || !puerta || !nacionalidad) {
-        errores.push("Todos los campos obligatorios son requeridos.");
-    }
-
-    const cedula = cedulaInput.replace(/\D/g, '');
-    if (cedula.length !== 8) {
-        errores.push("La cédula debe contener exactamente 8 dígitos numéricos.");
-    }
-
-    const hoy = new Date();
-    const nacimiento = new Date(fechaNacimiento);
-    let edad = hoy.getFullYear() - nacimiento.getFullYear();
-
-    if (hoy < new Date(nacimiento.setFullYear(hoy.getFullYear()))) edad--;
-
-    if (edad < 0 || edad > 110) {
-        errores.push("La fecha de nacimiento no es válida (edad máxima: 110 años).");
-    }
-
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errores.push("El correo ingresado no tiene un formato válido.");
-    }
-
-    if (telefonoInput && telefonoInput.replace(/\D/g, '').length < 7) {
-        errores.push("El teléfono debe tener al menos 7 dígitos.");
-    }
-
-    if (errores.length > 0) {
-        alert(errores.join("\n"));
-        return;
-    }
-
-    const data = {
-    CI: cedula,
-    Nombre: nombre,
-    Apellido: apellido,
-    Fec_Nac: fechaNacimiento,
-    sexo: sexo,
-    Calle: calle,
-    puerta: puerta,
-    localidad: localidad,
-    Email: email,
-    Telefono: telefonoInput,
-    nacionalidad: nacionalidad 
-};
-
-
-    console.log("Data enviada:", data);
-
-    fetch("http://localhost:8000/api/tutor/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-    })
-    .then(res => res.ok ? res.json() : Promise.reject(res))
-    .then(result => {
-        alert("Tutor registrado con éxito");
-        console.log("Resultado:", result);
-    })
-    .catch(async err => {
-        let mensaje = "Error al registrar al tutor";
-        try {
-            const errorData = await err.json();
-            console.error("Detalle del error:", errorData);
-            mensaje += ": " + JSON.stringify(errorData);
-        } catch {
-            console.error(err);
-        }
-        alert(mensaje);  
-    });
-});
-
-</script>
+    <script>
+      document.getElementById('form_tutor').addEventListener('submit', async function (e) {
+          e.preventDefault(); 
+      
+          const nombre = document.getElementById('nombre').value.trim();
+          const apellido = document.getElementById('apellido').value.trim();
+          const fechaNacimiento = document.getElementById('fecha_nacimiento').value;
+          const sexo = document.getElementById('sexo').value.trim();
+          const calle = document.getElementById('calle').value.trim();
+          const puerta = document.getElementById('num_puer').value.trim();
+          const localidad = document.getElementById('localidad').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const telefonoInput = document.getElementById('telefono').value.trim();
+          const cedulaInput = document.getElementById('ci').value.trim();
+          const nacionalidad = document.getElementById('nacionalidad').value.trim();
+      
+          let errores = [];
+      
+          if (!nombre || !apellido || !fechaNacimiento || !cedulaInput || !sexo || !localidad || !puerta || !nacionalidad) {
+              errores.push("Todos los campos obligatorios son requeridos.");
+          }
+      
+          const cedula = cedulaInput.replace(/\D/g, '');
+          if (cedula.length !== 8) {
+              errores.push("La cédula debe contener exactamente 8 dígitos numéricos.");
+          }
+      
+          if (telefonoInput.length !== 9 || !/^[0-9]+$/.test(telefonoInput)) {
+              errores.push("El teléfono debe contener exactamente 9 dígitos numéricos.");
+          }
+          
+          const hoy = new Date();
+          const nacimiento = new Date(fechaNacimiento);
+          let edad = hoy.getFullYear() - nacimiento.getFullYear();
+      
+          if (hoy < new Date(nacimiento.setFullYear(hoy.getFullYear()))) edad--;
+      
+          if (edad < 0 || edad > 110) {
+              errores.push("La fecha de nacimiento no es válida (edad máxima: 110 años).");
+          }
+      
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              errores.push("El correo ingresado no tiene un formato válido.");
+          }
+      
+          if (telefonoInput && telefonoInput.replace(/\D/g, '').length < 7) {
+              errores.push("El teléfono debe tener al menos 7 dígitos.");
+          }
+      
+          if (errores.length > 0) {
+              alert(errores.join("\n"));
+              submitButton.disabled = false;
+              return;
+          }
+      
+          const data = {
+              CI: cedula,
+              Nombre: nombre,
+              Apellido: apellido,
+              Fec_Nac: fechaNacimiento,
+              sexo: sexo,
+              Calle: calle,
+              puerta: puerta,
+              localidad: localidad,
+              Email: email,
+              Telefono: telefonoInput,
+              nacionalidad: nacionalidad
+          };
+      
+          console.log("Data enviada:", data);
+      
+          try {
+              const response = await fetch("http://localhost:8000/api/tutor/", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(data)
+              });
+      
+              if (response.ok) {
+                  alert("Tutor registrado con éxito");
+                  document.getElementById('form_tutor').reset();
+              } else {
+                  const errorData = await response.json();
+                  console.error("Detalle del error:", errorData);
+                  if (errorData.CI) {
+                      alert("Error: La cédula ingresada ya está registrada.");
+                  } else {
+                      alert("Error al registrar el tutor: " + JSON.stringify(errorData));
+                  }
+              }
+          } catch (error) {
+              console.error("Error desconocido:", error);
+              alert("Error al conectar con el servidor. Por favor, intente nuevamente.");
+          }
+          submitButton.disabled = false;
+      });
+      </script>
   </div>
 </body>
 </html>
