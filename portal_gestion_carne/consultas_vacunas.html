@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Vacunas y Control de Salud</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f6f9fc;
+      color: #003865;
+      margin: 0;
+      padding: 30px;
+    }
+
+    .nav {
+      background-color: #003865;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin: -30px -30px 30px -30px;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 40px;
+    }
+
+    th, td {
+      border: 1px solid #000;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #d6e9f4;
+    }
+
+    td.selected {
+      background-color: #ccc;
+      border: 2px solid #000;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 1em;
+      white-space: normal;
+      word-break: break-word;
+      height: auto;
+      min-height: 2.4em;
+      line-height: 1.2em;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      background-color: #f0f0f0;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      background-color: #f0f0f0;
+    }
+
+    .additional-text p {
+      margin: 5px 0;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="nav">
+    <a href="portal_tutor.html">Inicio</a>
+    <a href="form_nino.html">Alta niño</a>
+    <a href="form_tutor.html">Alta tutor</a>
+    <a href="form_madre.html">Datos madre</a>
+    <a href="form_datos_nino.html">Carné del niño</a>
+    <a href="form_consulta.html">Consulta niño</a>
+    <a href="consultas_vacunas.html">Vacunas y Controles</a>
+  </div>
+
+  <div class="container">
+    <h1>Vacunas</h1>
+    <table id="vaccineTable">
+        <thead>
+            <tr>
+                <th>Vacuna</th>
+                <th colspan="7">Edad en meses</th>
+                <th colspan="2">Edad en años</th>
+            </tr>
+            <tr>
+                <th></th>
+                <th>0</th>
+                <th>2</th>
+                <th>4</th>
+                <th>6</th>
+                <th>12</th>
+                <th>15</th>
+                <th>21</th>
+                <th>5</th>
+                <th>11</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="vaccine-header">BCG</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="vaccine-header">Pentavalente*</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="vaccine-header">Polio</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="vaccine-header">Sarampión-rubeola-paperas**</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="vaccine-header">Varicela</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="vaccine-header">Neumococo 13 V</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="vaccine-header">Hepatitis A</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="vaccine-header">Triple bacteriana (DPT)</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="vaccine-header">Triple bacteriana acelular (dpaT)</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="vaccine-header">Virus papiloma humano (VPH)</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="vaccine-header">Anti-influenza***</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="additional-text">
+        <p>La población inmigrante que llega al país debe adecuar sus vacunas al Certificado Esquema de Vacunación (CEV) vigente.</p>
+        <p>*La vacuna pentavalente contiene componentes DPT: difteria, pertussis (tos convulsa), tétanos, HB: hepatitis B; Hib: <i>Haemophilus influenza</i> tipo b.</p>
+        <p>**Los nacidos después del año 1967 que no puedan certificar dos dosis de vacunas SRP deben iniciar o completar el esquema de vacunación.</p>
+        <p>**** La vacuna contra la gripe se administra en forma de campaña, previo al inicio de la temporada invernal, a partir de los 6 meses de edad.</p>
+    </div>
+
+    <h1>Control de Salud</h1>
+    <table id="healthTable">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Edad</th>
+                <th>Peso (kg)</th>
+                <th>Talla (cm)</th>
+                <th>PC (cm)</th>
+                <th colspan="2">Alimentación</th>
+                <th>Hierro Vit. D</th>
+                <th>Fecha proxima consulta</th>
+            </tr>
+            <tr>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th>PD</th>
+                <th>PPL</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- 10 rows for health control data -->
+            <tr>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="Complementaria"></td>
+                <td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="Complementaria"></td>
+                <td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="Complementaria"></td>
+                <td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="Complementaria"></td>
+                <td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="Complementaria"></td>
+                <td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="Complementaria"></td>
+                <td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="Complementaria"></td>
+                <td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="Complementaria"></td>
+                <td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="Complementaria"></td>
+                <td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="Complementaria"></td>
+                <td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+      
+        const cells = document.querySelectorAll('#vaccineTable tbody td:not(.vaccine-header)');
+
+     
+        cells.forEach(cell => {
+            cell.addEventListener('click', () => {
+     
+                cell.classList.toggle('selected');
+            });
+        });
+    </script>
+  </div>
+
+  <script>
+    const cells = document.querySelectorAll('#vaccineTable tbody td:not(.vaccine-header)');
+    cells.forEach(cell => {
+      cell.addEventListener('click', () => {
+        cell.classList.toggle('selected');
+      });
+    });
+  </script>
+</body>
+</html>

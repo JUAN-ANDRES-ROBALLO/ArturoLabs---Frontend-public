@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tutor</title>
+  
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f6f9fc;
+    color: #003865;
+    margin: 0;
+    padding: 30px;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    border-bottom: 2px solid #7fbcd2;
+    padding-bottom: 6px;
+    margin-bottom: 25px;
+    margin-top: 40px;
+  }
+
+  form {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    max-width: 900px;
+    margin: 30px auto;
+    box-shadow: 0 0 14px rgba(0, 56, 101, 0.08);
+  }
+
+  .field {
+    margin-bottom: 22px;
+  }
+
+  .field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #003865;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #ffffff;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  table th {
+    background-color: #d9ebf8;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid #ccc;
+  }
+
+  table td {
+    padding: 15px 10px;
+    border: 1px solid #ccc;
+    vertical-align: top;
+  }
+
+  table label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  table input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #ffffff;
+  }
+
+  .radio-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .radio-group input[type="radio"] {
+    margin-top: 2px;
+  }
+
+  .radio-group label {
+    font-weight: 500;
+    margin-bottom: 0;
+  }
+
+  button {
+    padding: 12px 28px;
+    background-color: #003865;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 30px;
+  }
+
+  button:hover {
+    background-color: #005999;
+  }
+
+  .nav {
+    background-color: #003865;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin: -30px -30px 30px -30px;
+  }
+
+  .nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+  }
+
+  .nav a:hover {
+    text-decoration: underline;
+  }
+
+  .container {
+    padding: 0 15px;
+  }
+</style>
+
+</head>
+<body>
+  <div class="nav">
+    <a href="portal_tutor.html">Inicio</a>
+    <a href="form_nino.html">Alta niño</a>
+    <a href="form_tutor.html">Alta tutor</a>
+    <a href="form_madre.html">Datos madre</a>
+    <a href="form_datos_nino.html">Carné del niño</a>
+    <a href="form_consulta.html">Consulta niño</a>
+    <a href="consultas_vacunas.html">Vacunas y Controles</a>
+  </div>
+  <div class="container">
+    <form id="form_tutor">
+    <h2>Alta de Tutor</h2>
+
+    <form id="form_tutor">
+      <div class="field">
+        <label for="nombre">Nombres:</label>
+        <input type="text" id="nombre" name="nombre" required>
+      </div>
+    
+      <div class="field">
+        <label for="apellido">Apellidos:</label>
+        <input type="text" id="apellido" name="apellido" required>
+      </div>
+
+      <div class="field">
+        <label for="ci">Cédula de identidad:</label>
+        <input type="text" id="ci" name="ci" required>
+      </div>
+    
+      <div class="field">
+        <label for="nacionalidad">Nacionalidad:</label>
+        <input type="text" id="nacionalidad" name="nacionalidad" required>
+      </div>
+    
+      <div class="field">
+        <label for="fecha_nacimiento">Fecha Nacimiento:</label>
+        <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+      </div>
+    
+      <div class="field">
+        <label for="sexo">Sexo:</label>
+        <select id="sexo" name="sexo">
+          <option value="M">Masculino</option>
+          <option value="F">Femenino</option>
+          <option value="O">Otro</option>
+        </select>
+      </div>
+    
+      <div class="field">
+        <label for="calle">Calle:</label>
+        <input type="text" id="calle" name="calle">
+      </div>
+    
+      <div class="field">
+        <label for="num_puer">Número de puerta:</label>
+        <input type="text" id="num_puer" name="num_puer">
+      </div>
+    
+      <div class="field">
+        <label for="localidad">Localidad:</label>
+        <input type="text" id="localidad" name="localidad">
+      </div>
+    
+      <div class="field">
+        <label for="email">Correo electrónico:</label>
+        <input type="email" id="email" name="email">
+      </div>
+    
+      <div class="field">
+        <label for="telefono">Teléfono:</label>
+        <input type="text" id="telefono" name="telefono">
+      </div>
+    
+      <div style="text-align:center;"><button type="submit">Registrar Tutor</button></div>
+    </form>
+    
+
+    <script>
+      document.getElementById('form_tutor').addEventListener('submit', async function (e) {
+          e.preventDefault(); 
+      
+          const nombre = document.getElementById('nombre').value.trim();
+          const apellido = document.getElementById('apellido').value.trim();
+          const fechaNacimiento = document.getElementById('fecha_nacimiento').value;
+          const sexo = document.getElementById('sexo').value.trim();
+          const calle = document.getElementById('calle').value.trim();
+          const puerta = document.getElementById('num_puer').value.trim();
+          const localidad = document.getElementById('localidad').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const telefonoInput = document.getElementById('telefono').value.trim();
+          const cedulaInput = document.getElementById('ci').value.trim();
+          const nacionalidad = document.getElementById('nacionalidad').value.trim();
+      
+          let errores = [];
+      
+          if (!nombre || !apellido || !fechaNacimiento || !cedulaInput || !sexo || !localidad || !puerta || !nacionalidad) {
+              errores.push("Todos los campos obligatorios son requeridos.");
+          }
+      
+          const cedula = cedulaInput.replace(/\D/g, '');
+          if (cedula.length !== 8) {
+              errores.push("La cédula debe contener exactamente 8 dígitos numéricos.");
+          }
+      
+          if (telefonoInput.length !== 9 || !/^[0-9]+$/.test(telefonoInput)) {
+              errores.push("El teléfono debe contener exactamente 9 dígitos numéricos.");
+          }
+          
+          const hoy = new Date();
+          const nacimiento = new Date(fechaNacimiento);
+          let edad = hoy.getFullYear() - nacimiento.getFullYear();
+      
+          if (hoy < new Date(nacimiento.setFullYear(hoy.getFullYear()))) edad--;
+      
+          if (edad < 0 || edad > 110) {
+              errores.push("La fecha de nacimiento no es válida (edad máxima: 110 años).");
+          }
+      
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              errores.push("El correo ingresado no tiene un formato válido.");
+          }
+      
+          if (telefonoInput && telefonoInput.replace(/\D/g, '').length < 7) {
+              errores.push("El teléfono debe tener al menos 7 dígitos.");
+          }
+      
+          if (errores.length > 0) {
+              alert(errores.join("\n"));
+              submitButton.disabled = false;
+              return;
+          }
+      
+          const data = {
+              CI: cedula,
+              Nombre: nombre,
+              Apellido: apellido,
+              Fec_Nac: fechaNacimiento,
+              sexo: sexo,
+              Calle: calle,
+              puerta: puerta,
+              localidad: localidad,
+              Email: email,
+              Telefono: telefonoInput,
+              nacionalidad: nacionalidad
+          };
+      
+          console.log("Data enviada:", data);
+      
+          try {
+              const response = await fetch("http://localhost:8000/api/tutor/", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(data)
+              });
+      
+              if (response.ok) {
+                  alert("Tutor registrado con éxito");
+                  document.getElementById('form_tutor').reset();
+              } else {
+                  const errorData = await response.json();
+                  console.error("Detalle del error:", errorData);
+                  if (errorData.CI) {
+                      alert("Error: La cédula ingresada ya está registrada.");
+                  } else {
+                      alert("Error al registrar el tutor: " + JSON.stringify(errorData));
+                  }
+              }
+          } catch (error) {
+              console.error("Error desconocido:", error);
+              alert("Error al conectar con el servidor. Por favor, intente nuevamente.");
+          }
+          submitButton.disabled = false;
+      });
+      </script>
+  </div>
+</body>
+</html>
