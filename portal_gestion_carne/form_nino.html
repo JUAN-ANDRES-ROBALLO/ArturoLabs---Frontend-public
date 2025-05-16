@@ -205,104 +205,118 @@
     <div style="text-align:center;"><button type="submit">Registrar Niño</button></div>
   </form>
   </div>
-<script>
 
-  document.getElementById("form_nino").addEventListener("submit", function (e) {
-    e.preventDefault(); 
 
-    const nombre = document.getElementById("nombre").value.trim();
-    const apellido = document.getElementById("apellido").value.trim();
-    const sexo = document.getElementById("sexo").value.trim();
-    const fechaNacimiento = document.getElementById("fecha_nacimiento").value;
-    const cedulaInput = document.getElementById("cedula").value.trim();
-    const nacionalidad = document.getElementById("nacionalidad").value.trim();
-    const tutorInput = document.getElementById("tutor_asociado").value.trim();
-    const tutorSecundarioInput = document.getElementById("tutor_secundario").value.trim() || null;
-
-    if (!nombre || !apellido || !sexo || !fechaNacimiento || !cedulaInput || !nacionalidad || !tutorInput) {
-      alert("Todos los campos son obligatorios.");
-      return;
-    }
-
-    const cedula = cedulaInput.replace(/\D/g, '');
-    if (cedula.length !== 8) {
-      alert("La cédula del niño debe contener exactamente 8 dígitos numéricos.");
-      return;
-    }
-
-    const tutor = tutorInput.replace(/\D/g, '');
-    if (tutor.length !== 8) {
-      alert("La cédula del tutor debe contener exactamente 8 dígitos numéricos.");
-      return;
-    }
-
-    if (tutorSecundarioInput) {
-      const tutor2 = tutorSecundarioInput.replace(/\D/g, '');
-      if (tutor2.length !== 8) {
-        alert("La cédula del segundo tutor debe contener exactamente 8 dígitos numéricos.");
+  
+  <script>
+    document.getElementById("form_nino").addEventListener("submit", async function (e) {
+      e.preventDefault(); 
+  
+      const nombre = document.getElementById("nombre").value.trim();
+      const apellido = document.getElementById("apellido").value.trim();
+      const sexo = document.getElementById("sexo").value.trim();
+      const fechaNacimiento = document.getElementById("fecha_nacimiento").value;
+      const cedulaInput = document.getElementById("cedula").value.trim();
+      const nacionalidad = document.getElementById("nacionalidad").value.trim();
+      const tutorInput = document.getElementById("tutor_asociado").value.trim();
+      const tutorSecundarioInput = document.getElementById("tutor_secundario").value.trim() || null;
+  
+      let errores = [];
+  
+      if (!nombre || !apellido || !sexo || !fechaNacimiento || !cedulaInput || !nacionalidad || !tutorInput) {
+        alert("Todos los campos son obligatorios.");
         return;
       }
-    }
-
-    const hoy = new Date();
-    const nacimiento = new Date(fechaNacimiento);
-    let edad = hoy.getFullYear() - nacimiento.getFullYear();
-    const mesHoy = hoy.getMonth();
-    const mesNac = nacimiento.getMonth();
-    const diaHoy = hoy.getDate();
-    const diaNac = nacimiento.getDate();
-    if (mesHoy < mesNac || (mesHoy === mesNac && diaHoy < diaNac)) {
-      edad--;
-    }
-
-    if (isNaN(nacimiento.getTime()) || nacimiento > hoy || edad > 12) {
-      alert("La fecha de nacimiento no es válida (edad máxima: 12 años).");
-      return;
-    }
-
-    // Formateo correcto para el JSON
-    const data = {
-      nombre: nombre,
-      apellido: apellido,
-      sexo: sexo,
-      fec_nac: fechaNacimiento,
-      ci: parseInt(cedulaInput), // Convertir a número entero
-      nacionalidad: nacionalidad,
-      tutorci: parseInt(tutorInput), // Convertir a número entero
-      tutordosci: tutorSecundarioInput ? parseInt(tutorSecundarioInput) : null // Manejar el campo opcional
-    };
-
-    console.log("Data enviada:", data);
-
-    fetch("http://localhost:8000/api/nino/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(data)
-    })
-    .then(res => {
-      if (!res.ok) throw res;
-      return res.json();
-    })
-    .then(result => {
-      alert("Niño registrado con éxito");
-      console.log("Resultado:", result);
-    })
-    .catch(async err => {
-      let mensaje = "Error al registrar al niño";
-      try {
-        const errorData = await err.json();
-        console.error("Detalle del error:", errorData);
-        mensaje += ": " + JSON.stringify(errorData);
-      } catch {
-        console.error(err);
-        mensaje += ": Error desconocido.";
+  
+      const cedula = cedulaInput.replace(/\D/g, '');
+      if (cedula.length !== 8) {
+        alert("La cédula del niño debe contener exactamente 8 dígitos numéricos.");
+        return;
       }
-      alert(mensaje);
+  
+      const tutor = tutorInput.replace(/\D/g, '');
+      if (tutor.length !== 8) {
+        alert("La cédula del tutor debe contener exactamente 8 dígitos numéricos.");
+        return;
+      }
+  
+      if (tutorSecundarioInput) {
+        const tutor2 = tutorSecundarioInput.replace(/\D/g, '');
+        if (tutor2.length !== 8) {
+          alert("La cédula del segundo tutor debe contener exactamente 8 dígitos numéricos.");
+          return;
+        }
+      }
+  
+      const hoy = new Date();
+      const nacimiento = new Date(fechaNacimiento);
+      let edad = hoy.getFullYear() - nacimiento.getFullYear();
+      const mesHoy = hoy.getMonth();
+      const mesNac = nacimiento.getMonth();
+      const diaHoy = hoy.getDate();
+      const diaNac = nacimiento.getDate();
+      if (mesHoy < mesNac || (mesHoy === mesNac && diaHoy < diaNac)) {
+        edad--;
+      }
+  
+      if (isNaN(nacimiento.getTime()) || nacimiento > hoy || edad > 12) {
+        alert("La fecha de nacimiento no es válida (edad máxima: 12 años).");
+        return;
+      }
+  
+      if (errores.length > 0) {
+        alert(errores.join("\n"));
+        submitButton.disabled = false;
+        return;
+      }
+      
+      const data = {
+        nombre: nombre,
+        apellido: apellido,
+        sexo: sexo,
+        fec_nac: fechaNacimiento,
+        ci: parseInt(cedulaInput), 
+        nacionalidad: nacionalidad,
+        tutorci: parseInt(tutorInput), 
+        tutordosci: tutorSecundarioInput ? parseInt(tutorSecundarioInput) : null 
+      };
+  
+      console.log("Data enviada:", data);
+  
+      try {
+        const response = await fetch("http://localhost:8000/api/nino/", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(data)
+        });
+  
+        if (response.ok) {
+          alert("Niño registrado con éxito");
+          document.getElementById('form_nino').reset();
+        } else {
+          const errorData = await response.json();
+          console.error("Detalle del error:", errorData);
+  
+          if (errorData.tutor) {
+            alert("Error: La cédula del tutor no está registrada en el sistema.");
+          } else if (errorData.ci) {
+            alert("Error: La cédula del niño ya está registrada.");
+          } else {
+            const erroresMostrar = Object.entries(errorData).map(
+              ([campo, mensajes]) => `${campo}: ${mensajes.join(", ")}`
+            ).join("\n");
+            alert("Error al registrar el niño:\n" + erroresMostrar);
+          }
+        }
+      } catch (error) {
+        console.error("Error desconocido al enviar los datos:", error);
+        alert("Error: La cédula del tutor no está registrada en el sistema.");
+      }
+  
+      submitButton.disabled = false;
     });
-  });
-
-</script>
+  </script>
+  
+  
 </body>
 </html>
