@@ -246,7 +246,7 @@
           Email: email,
           Telefono: telefonoInput,
           nacionalidad: nacionalidad,
-          password: password
+          //password: password
         };
 
         console.log("Data enviada:", data);
@@ -260,19 +260,38 @@
         .then(result => {
             alert("Tutor registrado con éxito");
             console.log("Resultado:", result);
-        })
-        .catch(async err => {
-            let mensaje = "Error al registrar al tutor";
-            try {
-                const errorData = await err.json();
-                console.error("Detalle del error:", errorData);
-                mensaje += ": " + JSON.stringify(errorData);
-            } catch {
-                console.error(err);
-            }
-            alert(mensaje);
-        });
+        
+
+        const authData = {
+        tutorci: cedula,
+        password: password
+    };
+
+    return fetch("http://localhost:8000/api/autenticacion/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(authData)
     });
+})
+.then(res => {
+    if (res && !res.ok) return Promise.reject(res);
+    alert("Autenticación registrada con éxito");
+})
+
+        
+  .catch(async err => {
+    let mensaje = "Error al registrar al tutor";
+      try {
+        const errorData = await err.json();
+        console.error("Detalle del error:", errorData);
+        mensaje += ": " + JSON.stringify(errorData);
+      } catch {
+          console.error(err);
+      }
+          alert(mensaje);
+  });
+})
+    
     </script>
   </div>
 </body>
