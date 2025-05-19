@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
   <title>Madre</title>
-  
 <style>
   body {
     font-family: 'Segoe UI', Arial, sans-serif;
@@ -12,7 +12,6 @@
     margin: 0;
     padding: 30px;
   }
-
   h2 {
     font-size: 22px;
     font-weight: 700;
@@ -21,7 +20,6 @@
     margin-bottom: 25px;
     margin-top: 40px;
   }
-
   form {
     background-color: #ffffff;
     padding: 35px;
@@ -30,18 +28,15 @@
     margin: 30px auto;
     box-shadow: 0 0 14px rgba(0, 56, 101, 0.08);
   }
-
   .field {
     margin-bottom: 22px;
   }
-
   .field label {
     display: block;
     font-weight: 600;
     margin-bottom: 6px;
     color: #003865;
   }
-
   .field input,
   .field select,
   .field textarea {
@@ -52,13 +47,12 @@
     border-radius: 6px;
     background-color: #ffffff;
   }
-
   table {
+    font-size: 0.8em;
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
   }
-
   table th {
     background-color: #d9ebf8;
     padding: 12px;
@@ -67,19 +61,16 @@
     text-align: center;
     border: 1px solid #ccc;
   }
-
   table td {
     padding: 15px 10px;
     border: 1px solid #ccc;
     vertical-align: top;
   }
-
   table label {
     font-weight: 600;
     display: block;
     margin-bottom: 5px;
   }
-
   table input {
     width: 100%;
     padding: 8px;
@@ -87,22 +78,18 @@
     border: 1px solid #ccc;
     background-color: #ffffff;
   }
-
   .radio-group {
     display: flex;
     align-items: center;
     gap: 12px;
   }
-
   .radio-group input[type="radio"] {
     margin-top: 2px;
   }
-
   .radio-group label {
     font-weight: 500;
     margin-bottom: 0;
   }
-
   button {
     padding: 12px 28px;
     background-color: #003865;
@@ -114,11 +101,9 @@
     cursor: pointer;
     margin-top: 30px;
   }
-
   button:hover {
     background-color: #005999;
   }
-
   .nav {
     background-color: #003865;
     color: white;
@@ -126,23 +111,102 @@
     padding: 15px 0;
     margin: -30px -30px 30px -30px;
   }
-
   .nav a {
     color: white;
     text-decoration: none;
     margin: 0 20px;
     font-weight: bold;
   }
-
   .nav a:hover {
     text-decoration: underline;
   }
-
   .container {
     padding: 0 15px;
   }
+@media screen and (max-width: 768px) {
+  body { font-size: 14px; }
+  .container {
+    padding: 0 10px;
+    overflow-x: auto;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+  th, td {
+    font-size: 0.9em;
+    padding: 6px;
+  }
+  .nav {
+    flex-wrap: wrap;
+    font-size: 0.9em;
+    padding: 10px;
+  }
+  .nav a {
+    display: inline-block;
+    margin: 5px 10px;
+  }
+  input[type="text"] {
+    font-size: 0.9em;
+    min-height: 2em;
+  }
+  .additional-text p {
+    font-size: 0.85em;
+  }
+}
+@media screen and (max-width: 480px) {
+  body { font-size: 12px; }
+  .container {
+    padding: 0 8px;
+  }
+  .nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .nav a {
+    margin: 4px 0;
+    font-size: 0.85em;
+  }
+  form {
+    padding: 20px;
+  }
+  h2 {
+    font-size: 1.2em;
+  }
+  .field {
+    margin-bottom: 16px;
+  }
+  .field label {
+    font-size: 0.9em;
+  }
+  input[type="text"],
+  input[type="date"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea,
+  button {
+    font-size: 0.9em;
+    padding: 8px;
+  }
+  button {
+    width: 100%;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    font-size: 0.8em;
+  }
+  th,
+  td {
+    padding: 4px;
+  }
+}
 </style>
-
 </head>
 <body>
   <div class="nav">
@@ -157,7 +221,6 @@
   <div class="container">
     <form id="form_neonatal">
     <h2>Datos del embarazo y parto</h2>
-
     <div class="field">
       <label>Múltiple:</label>
       <div class="radio-group">
@@ -165,14 +228,11 @@
         <input type="radio" name="multiple" id="multiple_no" value="no"><label for="multiple_no">No</label>
       </div>
     </div>
-
     <div class="field">
       <label for="nro_controles">Nº de controles prenatales:</label>
       <input type="number" id="nro_controles" name="nro_controles">
     </div>
-
     <h2>Enfermedades de transmisión</h2>
-
     <div class="field">
       <label>ITS:</label>
       <div class="radio-group">
@@ -180,19 +240,15 @@
         <input type="radio" name="its" id="its_no" value="no"><label for="its_no">No</label>
       </div>
     </div>
-
     <div class="field">
       <label for="resultado_its">Resultado:</label>
       <input type="text" id="resultado_its" name="resultado_its">
     </div>
-
     <div class="field">
       <label for="tratamiento_its">Tratamiento:</label>
       <input type="text" id="tratamiento_its" name="tratamiento_its">
     </div>
-
     <h2>Tipo de parto</h2>
-
     <div class="field">
       <label>Vaginal:</label>
       <div class="radio-group">
@@ -200,7 +256,6 @@
         <input type="radio" name="vaginal" id="vaginal_no" value="no"><label for="vaginal_no">No</label>
       </div>
     </div>
-
     <div class="field">
       <label>Cesárea:</label>
       <div class="radio-group">
@@ -208,7 +263,6 @@
         <input type="radio" name="cesarea" id="cesarea_no" value="no"><label for="cesarea_no">No</label>
       </div>
     </div>
-
     <div class="field">
       <label>Institucional:</label>
       <div class="radio-group">
@@ -216,14 +270,11 @@
         <input type="radio" name="institucional" id="institucional_no" value="no"><label for="institucional_no">No</label>
       </div>
     </div>
-
     <div class="field">
       <label for="otro_tipo">Otro tipo de parto:</label>
       <input type="text" id="otro_tipo" name="otro_tipo">
     </div>
-
     <h2>Acompañamiento durante el parto</h2>
-
     <div class="field">
       <label>Acompañamiento:</label>
       <div class="radio-group">
@@ -231,27 +282,22 @@
         <input type="radio" name="acomp" id="acomp_no" value="no"><label for="acomp_no">No</label>
       </div>
     </div>
-
     <div class="field">
       <label for="acomp_quien">Nombre del acompañante:</label>
       <input type="text" id="acomp_nom" name="acomp_nom">
     </div>
-
     <div class="field">
       <label for="acomp_quien">Apellido del acompañante:</label>
       <input type="text" id="acomp_ap" name="acomp_ap">
     </div>
-
     <div class="field">
       <label for="edad_gestacional">Edad gestacional (semanas):</label>
       <input type="number" id="edad_gestacional" name="edad_gestacional">
     </div>
-
     <div class="field">
       <label for="peso_nacer">Peso al nacer (g):</label>
       <input type="number" id="peso_nacer" name="peso_nacer">
     </div>
-
     <div style="text-align:center;"><button type="submit">Visualizar datos</button></div>
   </form>
   </div>

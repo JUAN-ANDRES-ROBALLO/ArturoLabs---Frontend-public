@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
   <title>Vacunas y Control de Salud</title>
   <style>
@@ -11,7 +12,6 @@
       margin: 0;
       padding: 30px;
     }
-
     .nav {
       background-color: #003865;
       color: white;
@@ -19,44 +19,36 @@
       padding: 15px 0;
       margin: -30px -30px 30px -30px;
     }
-
     .nav a {
       color: white;
       text-decoration: none;
       margin: 0 20px;
       font-weight: bold;
     }
-
     .nav a:hover {
       text-decoration: underline;
     }
-
     .container {
       max-width: 1000px;
       margin: auto;
     }
-
     table {
       border-collapse: collapse;
       width: 100%;
       margin-bottom: 40px;
     }
-
     th, td {
       border: 1px solid #000;
       padding: 8px;
       text-align: center;
     }
-
     th {
       background-color: #d6e9f4;
     }
-
     td.selected {
       background-color: #ccc;
       border: 2px solid #000;
     }
-
     input[type="text"] {
       width: 100%;
       border: none;
@@ -74,20 +66,98 @@
       outline: none;
       background-color: #f0f0f0;
     }
-
     input[type="text"]:focus {
       outline: none;
       background-color: #f0f0f0;
     }
-
     .additional-text p {
       margin: 5px 0;
       font-size: 0.9em;
     }
-  </style>
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 0 10px;
+    overflow-x: auto;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+  th, td {
+    font-size: 0.9em;
+    padding: 6px;
+  }
+  .nav {
+    flex-wrap: wrap;
+    font-size: 0.9em;
+    padding: 10px;
+  }
+  .nav a {
+    display: inline-block;
+    margin: 5px 10px;
+  }
+  input[type="text"] {
+    font-size: 0.9em;
+    min-height: 2em;
+  }
+  .additional-text p {
+    font-size: 0.85em;
+  }
+}
+@media screen and (max-width: 480px) {
+  .container {
+    padding: 0 8px;
+  }
+  .nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .nav a {
+    margin: 4px 0;
+    font-size: 0.85em;
+  }
+  form {
+    padding: 20px;
+  }
+  h2 {
+    font-size: 1.2em;
+  }
+  .field {
+    margin-bottom: 16px;
+  }
+  .field label {
+    font-size: 0.9em;
+  }
+  input[type="text"],
+  input[type="date"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea,
+  button {
+    font-size: 0.9em;
+    padding: 8px;
+  }
+  button {
+    width: 100%;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    font-size: 0.8em;
+  }
+  th,
+  td {
+    padding: 4px;
+  }
+}
+</style>
 </head>
 <body>
-  
   <div class="nav">
     <a href="portal_tutor.html">Inicio</a>
     <a href="form_nino.html">Alta niño</a>
@@ -97,7 +167,6 @@
     <a href="form_consulta.html">Consulta niño</a>
     <a href="consultas_vacunas.html">Vacunas y Controles</a>
   </div>
-
   <div class="container">
     <h1>Vacunas</h1>
     <table id="vaccineTable">
@@ -255,14 +324,12 @@
             </tr>
         </tbody>
     </table>
-
     <div class="additional-text">
         <p>La población inmigrante que llega al país debe adecuar sus vacunas al Certificado Esquema de Vacunación (CEV) vigente.</p>
         <p>*La vacuna pentavalente contiene componentes DPT: difteria, pertussis (tos convulsa), tétanos, HB: hepatitis B; Hib: <i>Haemophilus influenza</i> tipo b.</p>
         <p>**Los nacidos después del año 1967 que no puedan certificar dos dosis de vacunas SRP deben iniciar o completar el esquema de vacunación.</p>
         <p>**** La vacuna contra la gripe se administra en forma de campaña, previo al inicio de la temporada invernal, a partir de los 6 meses de edad.</p>
     </div>
-
     <h1>Control de Salud</h1>
     <table id="healthTable">
         <thead>
@@ -289,7 +356,6 @@
             </tr>
         </thead>
         <tbody>
-            <!-- 10 rows for health control data -->
             <tr>
                 <td><input type="text" placeholder="dd/mm/aaaa"></td>
                 <td><input type="text"></td>
@@ -402,21 +468,15 @@
             </tr>
         </tbody>
     </table>
-
     <script>
-      
         const cells = document.querySelectorAll('#vaccineTable tbody td:not(.vaccine-header)');
-
-     
         cells.forEach(cell => {
             cell.addEventListener('click', () => {
-     
                 cell.classList.toggle('selected');
             });
         });
     </script>
   </div>
-
   <script>
     const cells = document.querySelectorAll('#vaccineTable tbody td:not(.vaccine-header)');
     cells.forEach(cell => {

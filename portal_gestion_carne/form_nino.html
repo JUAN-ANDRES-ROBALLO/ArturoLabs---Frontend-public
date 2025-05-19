@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
   <title>Nino</title>
-  
 <style>
   body {
     font-family: 'Segoe UI', Arial, sans-serif;
@@ -12,7 +12,6 @@
     margin: 0;
     padding: 30px;
   }
-
   h2 {
     font-size: 22px;
     font-weight: 700;
@@ -21,7 +20,6 @@
     margin-bottom: 25px;
     margin-top: 40px;
   }
-
   form {
     background-color: #ffffff;
     padding: 35px;
@@ -30,18 +28,15 @@
     margin: 30px auto;
     box-shadow: 0 0 14px rgba(0, 56, 101, 0.08);
   }
-
   .field {
     margin-bottom: 22px;
   }
-
   .field label {
     display: block;
     font-weight: 600;
     margin-bottom: 6px;
     color: #003865;
   }
-
   .field input,
   .field select,
   .field textarea {
@@ -52,13 +47,12 @@
     border-radius: 6px;
     background-color: #ffffff;
   }
-
   table {
+    font-size: 0.8em;
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
   }
-
   table th {
     background-color: #d9ebf8;
     padding: 12px;
@@ -67,19 +61,16 @@
     text-align: center;
     border: 1px solid #ccc;
   }
-
   table td {
     padding: 15px 10px;
     border: 1px solid #ccc;
     vertical-align: top;
   }
-
   table label {
     font-weight: 600;
     display: block;
     margin-bottom: 5px;
   }
-
   table input {
     width: 100%;
     padding: 8px;
@@ -87,22 +78,18 @@
     border: 1px solid #ccc;
     background-color: #ffffff;
   }
-
   .radio-group {
     display: flex;
     align-items: center;
     gap: 12px;
   }
-
   .radio-group input[type="radio"] {
     margin-top: 2px;
   }
-
   .radio-group label {
     font-weight: 500;
     margin-bottom: 0;
   }
-
   button {
     padding: 12px 28px;
     background-color: #003865;
@@ -114,11 +101,9 @@
     cursor: pointer;
     margin-top: 30px;
   }
-
   button:hover {
     background-color: #005999;
   }
-
   .nav {
     background-color: #003865;
     color: white;
@@ -126,23 +111,106 @@
     padding: 15px 0;
     margin: -30px -30px 30px -30px;
   }
-
   .nav a {
     color: white;
     text-decoration: none;
     margin: 0 20px;
     font-weight: bold;
   }
-
   .nav a:hover {
     text-decoration: underline;
   }
-
   .container {
     padding: 0 15px;
   }
+@media screen and (max-width: 768px) {
+  body { font-size: 14px; }
+  .container {
+    padding: 0 10px;
+    overflow-x: auto;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+  th, td {
+    font-size: 0.9em;
+    padding: 6px;
+  }
+  .nav {
+    flex-wrap: wrap;
+    font-size: 0.9em;
+    padding: 10px;
+  }
+  .nav a {
+    display: inline-block;
+    margin: 5px 10px;
+  }
+  input[type="text"],
+  input[type="date"],
+  input[type="tel"],
+  select {
+    font-size: 0.9em;
+    min-height: 2em;
+  }
+  .field label,
+  h2 {
+    font-size: 1em;
+  }
+}
+@media screen and (max-width: 480px) {
+  body { font-size: 12px; }
+  .container {
+    padding: 0 8px;
+  }
+  .nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .nav a {
+    margin: 4px 0;
+    font-size: 0.85em;
+  }
+  form {
+    padding: 20px;
+  }
+  h2 {
+    font-size: 1.2em;
+  }
+  .field {
+    margin-bottom: 16px;
+  }
+  .field label {
+    font-size: 0.9em;
+  }
+  input[type="text"],
+  input[type="date"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea,
+  button {
+    font-size: 0.9em;
+    padding: 8px;
+  }
+  button {
+    width: 100%;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    font-size: 0.8em;
+  }
+  th,
+  td {
+    padding: 4px;
+  }
+}
 </style>
-
 </head>
 <body>
   <div class="nav">
@@ -157,17 +225,14 @@
   <div class="container">
     <form id="form_nino">
     <h2>Alta de Niño</h2>
-
     <div class="field">
       <label for="nombre">Nombres:</label>
       <input type="text" id="nombre" name="nombre">
     </div>
-
     <div class="field">
       <label for="apellido">Apellidos:</label>
       <input type="text" id="apellido" name="apellido">
     </div>
-
     <div class="field">
       <label for="sexo">Sexo:</label>
       <select id="sexo" name="sexo">
@@ -176,42 +241,32 @@
         <option value="O">Otro</option>
       </select>
     </div>
-
     <div class="field">
       <label for="fecha_nacimiento">Fecha de nacimiento:</label>
       <input type="date" id="fecha_nacimiento" name="fecha_nacimiento">
     </div>
-
     <div class="field">
       <label for="cedula">Cédula de identidad:</label>
       <input type="text" id="cedula" name="cedula">
     </div>
-
     <div class="field">
       <label for="nacionalidad">Nacionalidad:</label>
       <input type="text" id="nacionalidad" name="nacionalidad">
     </div>
-
     <div class="field">
       <label for="tutor_asociado">Cédula del tutor:</label>
       <input type="text" id="tutor_asociado" name="tutor_asociado" placeholder="CI del tutor asociado">
     </div>
-
     <div class="field">
       <label for="tutor_secundario">Cédula del segundo tutor (opcional):</label>
       <input type="text" id="tutor_secundario" name="tutor_secundario" placeholder="CI del segundo tutor (opcional)">
     </div>
-
     <div style="text-align:center;"><button type="submit">Registrar Niño</button></div>
   </form>
   </div>
-
-
-  
   <script>
     document.getElementById("form_nino").addEventListener("submit", async function (e) {
       e.preventDefault(); 
-  
       const nombre = document.getElementById("nombre").value.trim();
       const apellido = document.getElementById("apellido").value.trim();
       const sexo = document.getElementById("sexo").value.trim();
@@ -220,26 +275,21 @@
       const nacionalidad = document.getElementById("nacionalidad").value.trim();
       const tutorInput = document.getElementById("tutor_asociado").value.trim();
       const tutorSecundarioInput = document.getElementById("tutor_secundario").value.trim() || null;
-  
       let errores = [];
-  
       if (!nombre || !apellido || !sexo || !fechaNacimiento || !cedulaInput || !nacionalidad || !tutorInput) {
         alert("Todos los campos son obligatorios.");
         return;
       }
-  
       const cedula = cedulaInput.replace(/\D/g, '');
       if (cedula.length !== 8) {
         alert("La cédula del niño debe contener exactamente 8 dígitos numéricos.");
         return;
       }
-  
       const tutor = tutorInput.replace(/\D/g, '');
       if (tutor.length !== 8) {
         alert("La cédula del tutor debe contener exactamente 8 dígitos numéricos.");
         return;
       }
-  
       if (tutorSecundarioInput) {
         const tutor2 = tutorSecundarioInput.replace(/\D/g, '');
         if (tutor2.length !== 8) {
@@ -247,7 +297,6 @@
           return;
         }
       }
-  
       const hoy = new Date();
       const nacimiento = new Date(fechaNacimiento);
       let edad = hoy.getFullYear() - nacimiento.getFullYear();
@@ -258,18 +307,15 @@
       if (mesHoy < mesNac || (mesHoy === mesNac && diaHoy < diaNac)) {
         edad--;
       }
-  
       if (isNaN(nacimiento.getTime()) || nacimiento > hoy || edad > 12) {
         alert("La fecha de nacimiento no es válida (edad máxima: 12 años).");
         return;
       }
-  
       if (errores.length > 0) {
         alert(errores.join("\n"));
         submitButton.disabled = false;
         return;
       }
-      
       const data = {
         nombre: nombre,
         apellido: apellido,
@@ -280,23 +326,19 @@
         tutorci: parseInt(tutorInput), 
         tutordosci: tutorSecundarioInput ? parseInt(tutorSecundarioInput) : null 
       };
-  
       console.log("Data enviada:", data);
-  
       try {
         const response = await fetch("http://localhost:8000/api/nino/", {
           method: "POST",
           headers: {"Content-Type": "application/json"},
           body: JSON.stringify(data)
         });
-  
         if (response.ok) {
           alert("Niño registrado con éxito");
           document.getElementById('form_nino').reset();
         } else {
           const errorData = await response.json();
           console.error("Detalle del error:", errorData);
-  
           if (errorData.tutor) {
             alert("Error: La cédula del tutor no está registrada en el sistema.");
           } else if (errorData.ci) {
@@ -312,11 +354,8 @@
         console.error("Error desconocido al enviar los datos:", error);
         alert("Error: La cédula del tutor no está registrada en el sistema.");
       }
-  
       submitButton.disabled = false;
     });
   </script>
-  
-  
 </body>
 </html>
