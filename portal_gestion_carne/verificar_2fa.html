@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Verificar Código 2FA</title>
+</head>
+<body>
+  <h2>Verificación de Código 2FA</h2>
+  <form id="form_verificar">
+    <div class="field">
+      <label for="email">Correo Electrónico:</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+    
+    <div class="field">
+      <label for="codigo">Código de Verificación:</label>
+      <input type="text" id="codigo" name="codigo" required>
+    </div>
+    
+    <button type="submit">Verificar</button>
+  </form>
+
+  <script>
+    document.getElementById('form_verificar').addEventListener('submit', async function (e) {
+        e.preventDefault(); 
+
+        const email = document.getElementById('email').value.trim();
+        const codigo = document.getElementById('codigo').value.trim();
+
+        const data = {
+          email: email,
+          codigo: codigo
+        };
+
+        try {
+            const response = await fetch("http://localhost:8000/api/tutor/verify/", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                alert("Cuenta verificada correctamente.");
+                window.location.href = "portal_tutor.html";
+            } else {
+                const errorData = await response.json();
+                alert("Error: " + errorData.message);
+            }
+        } catch (err) {
+            console.error("Error:", err);
+            alert("Error al verificar el código.");
+        }
+    });
+  </script>
+</body>
+</html>

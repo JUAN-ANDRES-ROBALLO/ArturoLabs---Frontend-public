@@ -244,8 +244,17 @@
       </div>
       <div style="text-align:center;"><button type="submit">Registrar Tutor</button></div>
     </form>
+
+    <div id="verificacion_2fa" style="display:none;">
+      <h2>Verificación de Cuenta</h2>
+      <input type="text" id="codigo_2fa" placeholder="Código de Verificación">
+      <button id="verificar_2fa">Verificar Código</button>
+    </div>
+  </div>
+
+
     <script>
-    document.getElementById('form_tutor').addEventListener('submit', function (e) {
+    document.getElementById('form_tutor').addEventListener('submit', async function (e) {
         e.preventDefault(); 
         const nombre = document.getElementById('nombre').value.trim();
         const apellido = document.getElementById('apellido').value.trim();
@@ -302,47 +311,70 @@
           Calle: calle,
           puerta: puerta,
           localidad: localidad,
-          Email: email,
+          email: email,
           Telefono: telefonoInput,
           nacionalidad: nacionalidad,
           //password: password
         };
         console.log("Data enviada:", data);
-        fetch("http://localhost:8000/api/tutor/", {
+
+        try {
+        const response = await fetch("http://localhost:8000/api/tutor/", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data)
-        })
-        .then(res => res.ok ? res.json() : Promise.reject(res))
-        .then(result => {
-            alert("Tutor registrado con éxito");
-            console.log("Resultado:", result);
+        });
+
+        if (!response.ok) throw await response.json();
+        const result = await response.json();
+        console.log("Tutor registrado:", result);
+
         const authData = {
-        tutorci: cedula,
-        password: password
-    };
-    return fetch("http://localhost:8000/api/autenticacion/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(authData)
-    });
-})
-.then(res => {
-    if (res && !res.ok) return Promise.reject(res);
-    alert("Autenticación registrada con éxito");
-})
-  .catch(async err => {
-    let mensaje = "Error al registrar al tutor";
-      try {
-        const errorData = await err.json();
-        console.error("Detalle del error:", errorData);
-        mensaje += ": " + JSON.stringify(errorData);
-      } catch {
-          console.error(err);
-      }
-          alert(mensaje);
-  });
-})
+            tutorci: cedula,
+            password: password
+        };
+        
+        const authResponse = await fetch("http://localhost:8000/api/autenticacion/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(authData)
+        });
+
+        if (!authResponse.ok) throw await authResponse.json();
+        alert("Autenticación registrada con éxito. Verifica tu correo.");
+
+        document.getElementById("form_tutor").style.display = "none";
+        document.getElementById("verificacion_2fa").style.display = "block";
+    } catch (err) {
+        console.error("Detalle del error:", err);
+        alert("Error al registrar al tutor: " + (err.message || "Error desconocido"));
+    }
+});
+
+document.getElementById('verificar_2fa').addEventListener('click', async function () {
+    const email = document.getElementById('email').value.trim();
+    const codigo = document.getElementById('codigo_2fa').value.trim();
+
+    try {
+        const response = await fetch("http://localhost:8000/api/tutor/verify/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email, codigo: codigo })  // ✅ Corregido
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            alert("Error: " + errorData.message);
+            return;
+        }
+
+        alert("Cuenta verificada correctamente.");
+        window.location.href = "portal_tutor.html";
+    } catch (err) {
+        console.error("Error de verificación:", err);
+        alert("Error de red al verificar el código.");
+    }
+});
     </script>
   </div>
 </body>
