@@ -245,13 +245,18 @@
       <div style="text-align:center;"><button type="submit">Registrar Tutor</button></div>
     </form>
 
-    <div id="verificacion_2fa" style="display:none;">
-      <h2>Verificación de Cuenta</h2>
-      <input type="text" id="codigo_2fa" placeholder="Código de Verificación">
-      <button id="verificar_2fa">Verificar Código</button>
+    <div id="verificacion_2fa" style="display: none;">
+      <form style="background-color: #ffffff; padding: 35px; border-radius: 12px; max-width: 500px; margin: 30px auto; box-shadow: 0 0 14px rgba(0, 56, 101, 0.08);">
+        <h2 style="text-align: center;">Verificación de Código</h2>
+        <div class="field">
+          <label for="codigo_2fa">Código de Verificación:</label>
+          <input id="codigo_2fa" name="codigo_2fa" required type="text" style="width: 100%; padding: 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; background-color: #ffffff;">
+        </div>
+        <button type="button" id="verificar_2fa" style="padding: 12px 28px; background-color: #003865; border: none; color: white; border-radius: 6px; font-weight: 600; font-size: 15px; cursor: pointer; display: block; margin: 30px auto 0 auto;">
+          Verificar
+        </button>
+      </form>
     </div>
-  </div>
-
 
     <script>
     document.getElementById('form_tutor').addEventListener('submit', async function (e) {
