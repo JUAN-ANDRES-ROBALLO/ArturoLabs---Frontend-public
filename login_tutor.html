@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar Sesión - Tutor</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f6f9fc;
+      color: #003865;
+      margin: 0;
+      padding: 30px;
+    }
+
+    .nav {
+      background-color: #003865;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin: -30px -30px 30px -30px;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      border-bottom: 2px solid #7fbcd2;
+      padding-bottom: 6px;
+      margin-bottom: 25px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    form {
+      background-color: #ffffff;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 0 14px rgba(0, 56, 101, 0.08);
+    }
+
+    .field {
+      margin-bottom: 22px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #ffffff;
+    }
+
+    button {
+      padding: 12px 28px;
+      background-color: #003865;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #005999;
+    }
+
+    .separator {
+      text-align: center;
+      margin: 20px 0;
+      font-weight: bold;
+      color: #999;
+    }
+
+    .google-btn {
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      color: #003865;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .google-btn img {
+      width: 20px;
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <a href="portal_tutor.html">Inicio</a>
+    <a href="form_nino.html">Alta niño</a>
+    <a href="form_tutor.html">Alta tutor</a>
+    <a href="form_madre.html">Datos madre</a>
+    <a href="form_datos_nino.html">Carné del niño</a>
+    <a href="form_consulta.html">Consulta niño</a>
+    <a href="consultas_vacunas.html">Vacunas y Controles</a>
+  </div>
+
+  <div class="container">
+    <h2>Iniciar Sesión como Tutor</h2>
+    <form id="form_login">
+      <div class="field">
+        <label for="ci">Cédula de Identidad:</label>
+        <input type="text" id="ci" name="ci" placeholder="Ej: 12345678" required maxlength="8">
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña:</label>
+        <input type="password" id="password" name="password" placeholder="Tu contraseña" required>
+      </div>
+
+      <button type="submit">Ingresar</button>
+
+      <div class="separator">O</div>
+
+      <button type="button" class="google-btn">
+        <img src="https://www.google.com/favicon.ico" alt="Google"> Iniciar sesión con Google
+      </button>
+    </form>
+  </div>
+</body>
+</html>
