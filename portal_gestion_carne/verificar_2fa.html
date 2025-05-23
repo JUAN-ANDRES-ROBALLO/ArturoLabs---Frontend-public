@@ -1,26 +1,123 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Verificar Código 2FA</title>
-</head>
-<body>
-  <h2>Verificación de Código 2FA</h2>
-  <form id="form_verificar">
-    <div class="field">
-      <label for="email">Correo Electrónico:</label>
-      <input type="email" id="email" name="email" required>
-    </div>
-    
-    <div class="field">
-      <label for="codigo">Código de Verificación:</label>
-      <input type="text" id="codigo" name="codigo" required>
-    </div>
-    
-    <button type="submit">Verificar</button>
-  </form>
+<meta charset="utf-8"/>
+<title>Verificar Código 2FA</title>
 
-  <script>
+<style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f6f9fc;
+      color: #003865;
+      margin: 0;
+      padding: 30px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      border-bottom: 2px solid #7fbcd2;
+      padding-bottom: 6px;
+      margin-bottom: 25px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    form {
+      background-color: #ffffff;
+      padding: 35px;
+      border-radius: 12px;
+      max-width: 500px;
+      margin: 30px auto;
+      box-shadow: 0 0 14px rgba(0, 56, 101, 0.08);
+    }
+
+    .field {
+      margin-bottom: 22px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #003865;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #ffffff;
+    }
+
+    button {
+      padding: 12px 28px;
+      background-color: #003865;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      display: block;
+      margin: 30px auto 0 auto;
+    }
+
+    button:hover {
+      background-color: #005999;
+    }
+
+    .nav {
+      background-color: #003865;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin: -30px -30px 30px -30px;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      padding: 0 15px;
+    }
+  </style>
+</head>
+<div class="container"><body>
+<div class="nav">
+<a href="portal_tutor.html">Inicio</a>
+<a href="form_nino.html">Alta niño</a>
+<a href="form_tutor.html">Alta tutor</a>
+<a href="form_madre.html">Datos madre</a>
+<a href="form_datos_nino.html">Carné del niño</a>
+<a href="form_consulta.html">Consulta niño</a>
+<a href="consultas_vacunas.html">Vacunas y Controles</a>
+</div>
+
+<h2>Verificación de Código 2FA</h2>
+<form id="form_verificar">
+<div class="field">
+<label for="email">Correo Electrónico:</label>
+<input id="email" name="email" required="" type="email"/>
+</div>
+<div class="field">
+<label for="codigo">Código de Verificación:</label>
+<input id="codigo" name="codigo" required="" type="text"/>
+</div>
+<button type="submit">Verificar</button>
+</form>
+<script>
     document.getElementById('form_verificar').addEventListener('submit', async function (e) {
         e.preventDefault(); 
 
@@ -52,5 +149,5 @@
         }
     });
   </script>
-</body>
+</body></div>
 </html>
