@@ -188,7 +188,7 @@
 
       <div class="field" id="field_codigo_identidad">
         <label for="codigo_identidad">Cédula de identidad:</label>
-        <input type="text" id="codigo_identidad" name="codigo_identidad">
+        <input type="text" id="codigo_identidad" name="ci">
       </div>
 
       <div class="field" id="field_domicilio">
@@ -307,9 +307,44 @@
 
     <!-- Botón de envío -->
     <div class="actions">
-      <div style="text-align:center;"><button type="submit" id="btn_submit">Visualizar datos</button></div>
+      <div style="text-align:center;"><button type="button" id="btn_submit">Visualizar datos</button></div>
     </div>
   </form>
   </div>
+
+    <script>
+  document.getElementById('btn_submit').addEventListener('click', async () => {
+    const form = document.getElementById('form_carnet_salud');
+    const formData = new FormData(form);
+    const data = {};
+
+    for (let [key, value] of formData.entries()) {
+      data[key] = value;
+    }
+
+    try {
+      const response = await fetch('http://localhost:8000/api/generate/form-datos-nino/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        alert('Error: ' + (error.message || 'Error desconocido'));
+        return;
+      }
+
+      const result = await response.json();
+      alert('XML generado exitosamente:\n' + result.file);
+    } catch (err) {
+      alert('Error de red o inesperado');
+      console.error(err);
+    }
+  });
+  </script>
+
 </body>
 </html>
