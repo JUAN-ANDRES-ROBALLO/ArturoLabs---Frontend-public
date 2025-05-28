@@ -3,170 +3,276 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
-  <title>Vacunas y Control de Salud</title>
+  <title>Vacunas y Control de Salud - Portal MSP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Segoe+UI:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
   <style>
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background-color: #f6f9fc;
-      color: #003865;
       margin: 0;
-      padding: 30px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(to bottom, #EAF6FB 0%, #FFFFFF 100%);
+      color: #333;
+      font-size: 16px;
     }
-    .nav {
-      background-color: #003865;
+
+    .header-portal {
+      background-color: #047B97;
       color: white;
+      padding: 12px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .header-left-section { display: flex; align-items: center; }
+    .header-left-section .logo-msp {
+      height: 70px;
+      margin-right: 12px;
+    }
+    .header-left-section .site-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.95em;
+      line-height: 1.2;
+      margin: 0;
+      text-align: left;
+    }
+    .header-right-section { display: flex; align-items: center; }
+    .main-nav-links { display: flex; gap: 15px; }
+    .main-nav-links a { font-family: 'Montserrat', sans-serif; font-weight: 600; color: white; text-decoration: none; font-size: 0.95em; padding: 10px 15px; border-radius: 5px; transition: background-color 0.2s ease-in-out; }
+    .main-nav-links a:hover { background-color: rgba(255,255,255,0.15); }
+    .user-menu { position: relative; margin-left: 25px; }
+    .user-icon { background-color: white; border: 1px solid #047B97; border-radius: 50%; width: 40px; height: 40px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1em; color: #047B97; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .dropdown-content { display: none; position: absolute; right: 0; top: 55px; background-color: #ffffff; min-width: 240px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.15); overflow: hidden; z-index: 1000; border: 1px solid #e0e0e0; }
+    .dropdown-header { background-color: #047B97; color: white; padding: 12px 18px; font-family: 'Montserrat', sans-serif; }
+    .dropdown-header h4 { margin: 0 0 3px 0; font-size: 1.05em; font-weight: 600; }
+    .dropdown-header p { margin: 0; font-size: 0.85em; opacity: 0.9; }
+    .dropdown-body { padding: 8px 0; font-size: 0.9em; color: #333; }
+    .dropdown-body .child {
+      padding: 10px 18px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+    }
+    .dropdown-body .child strong { display: block; font-weight: 600; color: #047B97; margin-bottom: 3px;}
+    .dropdown-body .child span { font-size: 0.9em; color: #555; }
+    #verTodosBtn {
+      display: block;
       text-align: center;
-      padding: 15px 0;
-      margin: -30px -30px 30px -30px;
-    }
-    .nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 20px;
+      color: #047B97;
       font-weight: bold;
-    }
-    .nav a:hover {
+      margin-top: 10px;
       text-decoration: underline;
+      padding: 8px 18px;
+      font-size: 0.9em;
+      font-family: 'Montserrat', sans-serif;
     }
+    #verTodosBtn:hover { background-color: #f5f5f5; }
+    .dropdown-actions a { display: block; padding: 10px 18px; text-decoration: none; color: #047B97; font-weight: 600; border-top: 1px solid #f0f0f0; font-size: 0.9em; font-family: 'Montserrat', sans-serif; }
+    .dropdown-actions a:hover { background-color: #f5f5f5; }
+
     .container {
-      max-width: 1000px;
-      margin: auto;
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      max-width: 1100px;
+      margin: 40px auto;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      color: #003865;
     }
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      margin-bottom: 40px;
-    }
-    th, td {
-      border: 1px solid #000;
-      padding: 8px;
+
+    .container h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #003865;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #7fbcd2;
+      padding-bottom: 10px;
       text-align: center;
+      margin-top: 10px;
     }
-    th {
-      background-color: #d6e9f4;
+    .container h1:first-child {
+        margin-top: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      margin-bottom: 30px;
+      font-size: 1em;
+      color: #003865;
+      table-layout: fixed;
+    }
+    table th {
+      background-color: #047B97;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 5px;
+      text-align: center;
+      border: 1px solid #036a84;
+      vertical-align: middle;
+    }
+    table td {
+      padding: 8px 5px;
+      border: 1px solid #dee2e6;
+      vertical-align: middle;
+      text-align: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 13px;
+    }
+    td.vaccine-header {
+      text-align: left;
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      background-color: #f8f9fa;
+      color: #003865;
     }
     td.selected {
-      background-color: #ccc;
-      border: 2px solid #000;
+      background-color: #7fbcd2 !important;
+      color: #003865 !important;
+      border: 2px solid #047B97 !important;
+      font-weight: bold;
     }
-    input[type="text"] {
+    table input[type="text"] {
       width: 100%;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       text-align: center;
-      font-family: Arial, sans-serif;
-      font-size: 1em;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 13px;
+      padding: 8px 2px;
+      box-sizing: border-box;
+      line-height: 1.3;
+      min-height: auto;
+      color: #003865;
+      transition: background-color 0.2s, border-color 0.2s;
       white-space: normal;
       word-break: break-word;
-      height: auto;
-      min-height: 2.4em;
-      line-height: 1.2em;
     }
-    input[type="text"]:focus {
+    table input[type="text"]:focus {
       outline: none;
-      background-color: #f0f0f0;
+      background-color: #e6f3fa;
+      border: 1px solid #7fbcd2;
     }
-    input[type="text"]:focus {
-      outline: none;
-      background-color: #f0f0f0;
+
+    .additional-text {
+        margin-top: -10px;
+        margin-bottom: 30px;
     }
     .additional-text p {
-      margin: 5px 0;
-      font-size: 0.9em;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 13px;
+      color: #495057;
+      line-height: 1.6;
+      margin: 8px 0;
     }
-@media screen and (max-width: 768px) {
-  .container {
-    padding: 0 10px;
-    overflow-x: auto;
-  }
-  table {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-  }
-  th, td {
-    font-size: 0.9em;
-    padding: 6px;
-  }
-  .nav {
-    flex-wrap: wrap;
-    font-size: 0.9em;
-    padding: 10px;
-  }
-  .nav a {
-    display: inline-block;
-    margin: 5px 10px;
-  }
-  input[type="text"] {
-    font-size: 0.9em;
-    min-height: 2em;
-  }
-  .additional-text p {
-    font-size: 0.85em;
-  }
-}
-@media screen and (max-width: 480px) {
-  .container {
-    padding: 0 8px;
-  }
-  .nav {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 8px 0;
-  }
-  .nav a {
-    margin: 4px 0;
-    font-size: 0.85em;
-  }
-  form {
-    padding: 20px;
-  }
-  h2 {
-    font-size: 1.2em;
-  }
-  .field {
-    margin-bottom: 16px;
-  }
-  .field label {
-    font-size: 0.9em;
-  }
-  input[type="text"],
-  input[type="date"],
-  input[type="tel"],
-  input[type="number"],
-  select,
-  textarea,
-  button {
-    font-size: 0.9em;
-    padding: 8px;
-  }
-  button {
-    width: 100%;
-  }
-  table {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    font-size: 0.8em;
-  }
-  th,
-  td {
-    padding: 4px;
-  }
-}
-</style>
+
+    .page-footer {
+      background-color: #f6f9fc;
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 0.85em;
+      color: #666;
+      border-top: 1px solid #e7e7e7;
+      margin-top: 40px;
+    }
+
+    @media screen and (max-width: 992px) {
+      .header-portal { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
+      .header-left-section { margin-bottom: 15px; width: 100%; text-align: left; }
+      .header-left-section .site-name { font-size: 1.1em; text-align: left; }
+      .header-right-section { width: 100%; flex-direction: column; align-items: center; }
+      .main-nav-links { order: 2; flex-wrap: wrap; justify-content: center; gap: 5px; margin-bottom: 15px; }
+      .user-menu { order: 1; margin-left: 0; margin-bottom: 10px; }
+      .dropdown-content { right: 50%; transform: translateX(50%); }
+
+      .container {
+          padding: 20px 15px;
+          margin: 20px auto;
+          max-width: 95%;
+      }
+      .container h1 {
+          font-size: 24px;
+          margin-bottom: 20px;
+      }
+      table { display: block; width: 100%; overflow-x: auto; font-size: 0.95em; }
+      table th, table td { font-size: 0.9em; padding: 6px 4px; }
+      table input[type="text"] { font-size: 0.9em; padding: 6px 2px;}
+      .additional-text p { font-size: 12px; }
+    }
+
+    @media screen and (max-width: 480px) {
+      .header-left-section { align-items: center; }
+      .header-left-section .site-name { font-size: 1em; text-align: center; }
+      .main-nav-links a { display: block; width: calc(100% - 20px); text-align: center;}
+
+      body { font-size: 14px; }
+      .container {
+          padding: 15px 10px;
+      }
+      .container h1 {
+          font-size: 20px;
+      }
+      table th { font-size: 12px; padding: 8px 3px;}
+      table td { font-size: 11px; padding: 5px 3px;}
+      td.vaccine-header { font-size: 12px;}
+      table input[type="text"] { font-size: 11px; padding: 5px 2px;}
+      .additional-text p { font-size: 11px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="nav">
-    <a href="portal_tutor.html">Inicio</a>
-    <a href="form_nino.html">Alta niño</a>
-    <a href="form_tutor.html">Alta tutor</a>
-    <a href="form_madre.html">Datos madre</a>
-    <a href="form_datos_nino.html">Carné del niño</a>
-    <a href="form_consulta.html">Consulta niño</a>
-    <a href="consultas_vacunas.html">Vacunas y Controles</a>
-  </div>
+  <header class="header-portal">
+    <div class="header-left-section">
+    <img alt="Escudo Nacional de Uruguay" class="logo-msp" src="escudonacional.png"/> <h1 class="site-name">Ministerio<br/>de Salud Pública</h1>
+    </div>
+    <div class="header-right-section">
+    <nav class="main-nav-links">
+    <a href="inicio_portal_sin_login.html">Inicio</a>
+    <a href="form_datos.html">Carné</a>
+    <a href="consultas_vacunas.html">Consultas y Vacunas</a>
+    <a href="form_madre.html">Datos de la madre</a>
+    </nav>
+    <div class="user-menu">
+    <button class="user-icon" id="userIcon" title="Menú de usuario">UI</button>
+    <div class="dropdown-content" id="userDropdown">
+    <div class="dropdown-header">
+    <h4>{{tutorFullName}}</h4>
+    <p>CI: {{tutorCI_dropdown}}</p>
+    </div>
+    <div class="dropdown-body" style="color:#047B97;">
+        <div class="child">
+            <strong>{{child1FullName}}</strong>
+            <span>CI: {{child1CI}} - Edad: {{child1Age}} años</span>
+        </div>
+        <div class="child">
+            <strong>{{child2FullName}}</strong>
+            <span>CI: {{child2CI}} - Edad: {{child2Age}} años</span>
+        </div>
+        <div class="child">
+            <strong>{{child3FullName}}</strong>
+            <span>CI: {{child3CI}} - Edad: {{child3Age}} años</span>
+        </div>
+        <div class="child" style="display: none;">
+            <strong>{{child4FullName}}</strong>
+            <span>CI: {{child4CI}} - Edad: {{child4Age}} años</span>
+        </div>
+        <a href="#" id="verTodosBtn">Ver todos</a>
+    </div>
+    <div class="dropdown-actions">
+    <a href="form_tutor.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar otro tutor</a>
+    <a href="form_nino.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar niño</a>
+    <a href="perfil_tutor.html" target="_blank">Ver perfil completo</a>
+    <a href="#">Cerrar sesión</a>
+    </div>
+    </div>
+    </div>
+    </div>
+  </header>
+
   <div class="container">
     <h1>Vacunas</h1>
     <table id="vaccineTable">
@@ -191,136 +297,37 @@
         </thead>
         <tbody>
             <tr>
-                <td class="vaccine-header">BCG</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td class="vaccine-header">BCG</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td class="vaccine-header">Pentavalente*</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td class="vaccine-header">Pentavalente*</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td class="vaccine-header">Polio</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td class="vaccine-header">Polio</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td class="vaccine-header">Sarampión-rubeola-paperas**</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td class="vaccine-header">Sarampión-rubeola-paperas**</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td class="vaccine-header">Varicela</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td class="vaccine-header">Varicela</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td class="vaccine-header">Neumococo 13 V</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td class="vaccine-header">Neumococo 13 V</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td class="vaccine-header">Hepatitis A</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td class="vaccine-header">Hepatitis A</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td class="vaccine-header">Triple bacteriana (DPT)</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td class="vaccine-header">Triple bacteriana (DPT)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td class="vaccine-header">Triple bacteriana acelular (dpaT)</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td class="vaccine-header">Triple bacteriana acelular (dpaT)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td class="vaccine-header">Virus papiloma humano (VPH)</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td class="vaccine-header">Virus papiloma humano (VPH)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr>
-                <td class="vaccine-header">Anti-influenza***</td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td class="vaccine-header">Anti-influenza***</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
         </tbody>
     </table>
@@ -328,8 +335,8 @@
         <p>La población inmigrante que llega al país debe adecuar sus vacunas al Certificado Esquema de Vacunación (CEV) vigente.</p>
         <p>*La vacuna pentavalente contiene componentes DPT: difteria, pertussis (tos convulsa), tétanos, HB: hepatitis B; Hib: <i>Haemophilus influenza</i> tipo b.</p>
         <p>**Los nacidos después del año 1967 que no puedan certificar dos dosis de vacunas SRP deben iniciar o completar el esquema de vacunación.</p>
-        <p>**** La vacuna contra la gripe se administra en forma de campaña, previo al inicio de la temporada invernal, a partir de los 6 meses de edad.</p>
-    </div>
+        <p>*** La vacuna contra la gripe se administra en forma de campaña, previo al inicio de la temporada invernal, a partir de los 6 meses de edad.</p> </div>
+
     <h1>Control de Salud</h1>
     <table id="healthTable">
         <thead>
@@ -344,130 +351,63 @@
                 <th>Fecha proxima consulta</th>
             </tr>
             <tr>
-                <th></th>
-                <th></th>
-                <th></th>
-                <th></th>
-                <th></th>
-                <th>PD</th>
-                <th>PPL</th>
-                <th></th>
-                <th></th>
+                <th></th><th></th><th></th><th></th><th></th>
+                <th>PD</th><th>PPL</th><th></th><th></th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="Complementaria"></td>
-                <td><input type="text" placeholder="Mental"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td>
+                <td><input type="text" placeholder="Compl."></td><td><input type="text" placeholder="Mental"></td> <td><input type="text"></td><td><input type="text" placeholder="dd/mm/aaaa"></td>
             </tr>
             <tr>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="Complementaria"></td>
-                <td><input type="text" placeholder="Mental"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td>
+                <td><input type="text" placeholder="Compl."></td><td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td><td><input type="text" placeholder="dd/mm/aaaa"></td>
             </tr>
             <tr>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="Complementaria"></td>
-                <td><input type="text" placeholder="Mental"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td>
+                <td><input type="text" placeholder="Compl."></td><td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td><td><input type="text" placeholder="dd/mm/aaaa"></td>
             </tr>
             <tr>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="Complementaria"></td>
-                <td><input type="text" placeholder="Mental"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td>
+                <td><input type="text" placeholder="Compl."></td><td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td><td><input type="text" placeholder="dd/mm/aaaa"></td>
             </tr>
             <tr>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="Complementaria"></td>
-                <td><input type="text" placeholder="Mental"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td>
+                <td><input type="text" placeholder="Compl."></td><td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td><td><input type="text" placeholder="dd/mm/aaaa"></td>
             </tr>
             <tr>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="Complementaria"></td>
-                <td><input type="text" placeholder="Mental"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td>
+                <td><input type="text" placeholder="Compl."></td><td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td><td><input type="text" placeholder="dd/mm/aaaa"></td>
             </tr>
             <tr>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="Complementaria"></td>
-                <td><input type="text" placeholder="Mental"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td>
+                <td><input type="text" placeholder="Compl."></td><td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td><td><input type="text" placeholder="dd/mm/aaaa"></td>
             </tr>
             <tr>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="Complementaria"></td>
-                <td><input type="text" placeholder="Mental"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td>
+                <td><input type="text" placeholder="Compl."></td><td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td><td><input type="text" placeholder="dd/mm/aaaa"></td>
             </tr>
             <tr>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="Complementaria"></td>
-                <td><input type="text" placeholder="Mental"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td>
+                <td><input type="text" placeholder="Compl."></td><td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td><td><input type="text" placeholder="dd/mm/aaaa"></td>
             </tr>
             <tr>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="Complementaria"></td>
-                <td><input type="text" placeholder="Mental"></td>
-                <td><input type="text"></td>
-                <td><input type="text" placeholder="dd/mm/aaaa"></td>
+                <td><input type="text" placeholder="dd/mm/aaaa"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td>
+                <td><input type="text" placeholder="Compl."></td><td><input type="text" placeholder="Mental"></td>
+                <td><input type="text"></td><td><input type="text" placeholder="dd/mm/aaaa"></td>
             </tr>
         </tbody>
     </table>
+
     <script>
         const cells = document.querySelectorAll('#vaccineTable tbody td:not(.vaccine-header)');
         cells.forEach(cell => {
@@ -477,13 +417,97 @@
         });
     </script>
   </div>
+
+  <footer class="page-footer">
+    Plataforma oficial basada en el Carné del Control Pediátrico — Ministerio de Salud Pública (Uruguay)
+  </footer>
+
   <script>
-    const cells = document.querySelectorAll('#vaccineTable tbody td:not(.vaccine-header)');
-    cells.forEach(cell => {
-      cell.addEventListener('click', () => {
-        cell.classList.toggle('selected');
+  document.addEventListener("DOMContentLoaded", function () {
+    const icon = document.getElementById("userIcon");
+    const dropdown = document.getElementById("userDropdown");
+
+    if (icon && dropdown) {
+      icon.addEventListener("click", function (event) {
+        event.stopPropagation();
+        dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
       });
-    });
+
+      document.addEventListener("click", function (event) {
+        if (dropdown && !event.target.closest(".user-menu")) {
+          dropdown.style.display = "none";
+        }
+      });
+    }
+
+    const verBtn = document.getElementById("verTodosBtn");
+    const childrenInDropdown = dropdown ? Array.from(dropdown.querySelectorAll(".dropdown-body .child")) : [];
+    let expanded = false;
+
+    function applyBorders() {
+      if (!dropdown) return;
+      childrenInDropdown.forEach((el, index) => {
+        el.style.borderBottom = "1px solid #eee";
+      });
+      if (expanded) {
+        if (childrenInDropdown.length > 0) {
+            childrenInDropdown[childrenInDropdown.length - 1].style.borderBottom = "none";
+        }
+      } else {
+        if (childrenInDropdown.length > 3) {
+          childrenInDropdown[2].style.borderBottom = "none";
+        } else if (childrenInDropdown.length > 0) {
+           childrenInDropdown[childrenInDropdown.length -1].style.borderBottom = "none";
+        }
+      }
+    }
+
+    function colapsar() {
+      if (!dropdown) return;
+      childrenInDropdown.forEach((el, index) => {
+        el.style.display = index < 3 ? "block" : "none";
+      });
+      if (verBtn) verBtn.textContent = "Ver todos";
+      expanded = false;
+      applyBorders();
+    }
+
+    function expandir() {
+      if (!dropdown) return;
+      childrenInDropdown.forEach(el => {
+        el.style.display = "block";
+      });
+      if (verBtn) verBtn.textContent = "Ver menos";
+      expanded = true;
+      applyBorders();
+    }
+
+    if (verBtn) {
+        if (childrenInDropdown.length > 3) {
+            colapsar();
+            verBtn.style.display = "block";
+        } else {
+            verBtn.style.display = "none";
+            expanded = true;
+            applyBorders();
+            expanded = false;
+        }
+
+        verBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (verBtn.textContent === "Ver todos") {
+            expandir();
+        } else {
+            colapsar();
+        }
+        });
+    } else if (childrenInDropdown.length > 0) {
+        expanded = true;
+        applyBorders();
+        expanded = false;
+    }
+  });
   </script>
+
 </body>
 </html>
