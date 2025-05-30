@@ -91,10 +91,10 @@
     text-align: left;
     margin-top: 30px;
   }
-  form h2:first-of-type {
+  form h2:first-of-type { /* Este estilo aplica al primer H2 "Datos del embarazo y parto" */
     font-size: 26px;
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 35px; /* Ajustado para dar espacio al campo de búsqueda si es necesario */
     margin-top: 0;
   }
 
@@ -124,6 +124,20 @@
     color: #003865;
     box-sizing: border-box;
   }
+  /* Estilo para el input de búsqueda dentro de .field */
+  .field input#ci_busqueda { /* Especificidad para el input de búsqueda */
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #003865;
+    box-sizing: border-box;
+    margin-bottom: 10px; /* Espacio antes del botón */
+  }
+
 
   .radio-group {
     display: flex;
@@ -209,6 +223,27 @@
     border-top: 1px solid #e7e7e7;
     margin-top: 40px;
   }
+  
+  #btn_buscar_datos {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #047B97;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: block;
+    /* margin-top: 10px; No es necesario aquí si el input ya tiene margin-bottom */
+  }
+
+  #btn_buscar_datos:hover {
+    background-color: #036a84;
+  }
+
 
   @media screen and (max-width: 992px) {
     .header-portal { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
@@ -225,11 +260,11 @@
     }
     form h2 {
         font-size: 20px;
-        margin-bottom: 15px;
+        margin-bottom: 15px; /* Ajustado para h2 generales */
     }
     form h2:first-of-type {
         font-size: 22px;
-        margin-bottom: 25px;
+        margin-bottom: 25px; /* Ajustado para el primer h2 */
     }
     table { display: block; width: 100%; overflow-x: auto; }
     th, td { font-size: 0.9em; padding: 6px; }
@@ -252,11 +287,16 @@
     }
     .field > label:first-child { font-size: 14px; }
     .field input[type="text"],
+    .field input#ci_busqueda, /* Aplicar también al input de búsqueda */
     .field input[type="number"],
     .radio-group label,
     form button#btnEnviar {
         padding: 10px;
         font-size: 14px;
+    }
+    #btn_buscar_datos {
+        padding: 10px;
+        font-size: 13px;
     }
     .radio-group { gap: 10px; }
     table { font-size: 0.8em; }
@@ -314,9 +354,13 @@
   </header>
 
   <form id="form_neonatal" action="api/generate/form-madre/" method="POST" >
-    <h2>Datos del embarazo y parto</h2>
-    <div class="field">
-      <label>Múltiple:</label>
+    <h2>Datos del embarazo y parto</h2> 
+    <div class="field" style="margin-top: 25px;"> <label for="ci_busqueda">Buscar por cédula del niño:</label>
+      <input type="text" id="ci_busqueda" placeholder="Ej: 12345678" name="ci_busqueda_madre">
+      <button type="button" id="btn_buscar_datos">Visualizar datos</button>
+    </div>
+
+    <div class="field"> <label>Múltiple:</label>
       <div class="radio-group">
         <input type="radio" name="multiple" id="multiple_si" value="si"><label for="multiple_si">Sí</label>
         <input type="radio" name="multiple" id="multiple_no" value="no"><label for="multiple_no">No</label>
