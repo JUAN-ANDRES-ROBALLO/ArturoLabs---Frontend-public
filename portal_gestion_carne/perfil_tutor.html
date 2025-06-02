@@ -1,11 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Perfil del Tutor - Portal MSP</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Segoe+UI:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Segoe+UI:wght@400;600;700&amp;display=swap"
+    rel="stylesheet"
+  />
   <style>
+    
+    * {
+      box-sizing: border-box;
+    }
     body {
       margin: 0;
       font-family: 'Segoe UI', Arial, sans-serif;
@@ -13,6 +20,11 @@
       color: #333;
       font-size: 16px;
     }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
 
     .header-portal {
       background-color: #047B97;
@@ -29,11 +41,11 @@
       display: flex;
       align-items: center;
     }
-    .header-left-section .logo-msp {
+    .logo-msp {
       height: 70px;
       margin-right: 12px;
     }
-    .header-left-section .site-name {
+    .site-name {
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: 0.95em;
@@ -41,12 +53,27 @@
       margin: 0;
       text-align: left;
     }
+    .main-nav-links {
+      display: flex;
+      gap: 15px;
+    }
+    .main-nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      color: white;
+      font-size: 0.95em;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background-color 0.2s ease-in-out;
+    }
+    .main-nav-links a:hover {
+      background-color: rgba(255,255,255,0.15);
+    }
     .header-right-section {
       display: flex;
       align-items: center;
       position: relative;
     }
-
     .hamburger {
       display: none;
       flex-direction: column;
@@ -66,25 +93,6 @@
       background-color: white;
       border-radius: 2px;
     }
-
-    .main-nav-links {
-      display: flex;
-      gap: 15px;
-    }
-    .main-nav-links a {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      color: white;
-      text-decoration: none;
-      font-size: 0.95em;
-      padding: 10px 15px;
-      border-radius: 5px;
-      transition: background-color 0.2s ease-in-out;
-    }
-    .main-nav-links a:hover {
-      background-color: rgba(255,255,255,0.15);
-    }
-
 
     .user-menu {
       position: relative;
@@ -109,8 +117,10 @@
     .dropdown-content {
       display: none;
       position: absolute;
-      right: 0;
       top: 55px;
+      right: 0 !important;
+      left: auto !important;
+      transform: none !important;
       background-color: #ffffff;
       min-width: 240px;
       border-radius: 8px;
@@ -187,14 +197,12 @@
       box-shadow: 0 8px 30px rgba(0,0,0,0.08);
       color: #003865;
     }
-
     .profile-section {
       margin-bottom: 40px;
     }
     .profile-section:last-of-type {
       margin-bottom: 0;
     }
-
     .profile-section h2 {
       font-family: 'Montserrat', sans-serif;
       font-size: 24px;
@@ -206,7 +214,6 @@
       border-bottom: 2px solid #7fbcd2;
       text-align: center;
     }
-
     .data-group p {
       margin-bottom: 15px;
       font-size: 16px;
@@ -234,7 +241,6 @@
       flex-grow: 1;
     }
 
-   
     table {
       width: 100%;
       border-collapse: collapse;
@@ -281,13 +287,12 @@
       text-decoration: underline;
     }
 
-
     @media screen and (max-width: 768px) {
       table, thead, tbody, th, td, tr {
         display: block;
       }
       thead tr {
-        display: none; 
+        display: none;
       }
       tbody tr {
         display: block;
@@ -313,7 +318,6 @@
         color: #003865;
         flex-basis: 45%;
       }
-    
     }
 
     .page-footer {
@@ -325,6 +329,7 @@
       border-top: 1px solid #e7e7e7;
       margin-top: 40px;
     }
+
 
     @media screen and (max-width: 992px) {
       .header-portal {
@@ -346,19 +351,15 @@
         flex-direction: column;
         align-items: flex-end;
       }
-
       .main-nav-links {
         display: none;
       }
-
       .hamburger {
         display: flex;
         position: absolute;
         top: 16px;
         right: 80px;
       }
-
-
       .main-nav-links.responsive {
         display: flex;
         position: absolute;
@@ -392,9 +393,11 @@
         margin-left: 0;
         margin-bottom: 10px;
       }
+
       .dropdown-content {
-        right: 50%;
-        transform: translateX(50%);
+        right: 0 !important;
+        left: auto !important;
+        transform: none !important;
       }
 
       .container {
@@ -413,7 +416,6 @@
         flex-basis: 100%;
       }
     }
-
     @media screen and (max-width: 480px) {
       .header-left-section {
         align-items: center;
@@ -427,7 +429,6 @@
         width: calc(100% - 20px);
         text-align: center;
       }
-
       body {
         font-size: 14px;
       }
@@ -447,7 +448,6 @@
       .data-value {
         font-size: 14px;
       }
-
       .hamburger {
         display: flex;
         position: absolute;
@@ -478,8 +478,8 @@
 <body>
   <header class="header-portal">
     <div class="header-left-section">
-      <img alt="Escudo Nacional de Uruguay" class="logo-msp" src="escudonacional.png"/>
-      <h1 class="site-name">Ministerio<br/>de Salud Pública</h1>
+      <img class="logo-msp" src="escudonacional.png" alt="Escudo Nacional de Uruguay" />
+      <h1 class="site-name">Ministerio<br />de Salud Pública</h1>
     </div>
     <div class="header-right-section">
       <button class="hamburger" id="hamburgerBtn" aria-label="Menú móvil">
@@ -487,14 +487,12 @@
         <span class="bar"></span>
         <span class="bar"></span>
       </button>
-
       <nav class="main-nav-links" id="mainMenu">
         <a href="inicio_portal_sin_login.html">Inicio</a>
         <a href="form_datos.html">Carné</a>
         <a href="consultas_vacunas.html">Consultas y Vacunas</a>
         <a href="form_madre.html">Datos de la madre</a>
       </nav>
-
       <div class="user-menu">
         <button class="user-icon" id="userIcon" title="Menú de usuario">UI</button>
         <div class="dropdown-content" id="userDropdown">
@@ -592,6 +590,7 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
+
       const icon = document.getElementById("userIcon");
       const dropdown = document.getElementById("userDropdown");
       if (icon && dropdown) {
@@ -606,12 +605,12 @@
         });
       }
 
+
       const verBtn = document.getElementById("verTodosBtn");
       const childrenInDropdown = dropdown
         ? Array.from(dropdown.querySelectorAll(".dropdown-body .child"))
         : [];
       let expanded = false;
-
       function applyBorders() {
         if (!childrenInDropdown.length) return;
         childrenInDropdown.forEach((el, index) => {
@@ -629,7 +628,6 @@
           }
         }
       }
-
       function colapsar() {
         if (!childrenInDropdown.length) return;
         childrenInDropdown.forEach((el, i) => {
@@ -639,7 +637,6 @@
         expanded = false;
         applyBorders();
       }
-
       function expandir() {
         if (!childrenInDropdown.length) return;
         childrenInDropdown.forEach((el) => {
@@ -649,7 +646,6 @@
         expanded = true;
         applyBorders();
       }
-
       if (verBtn) {
         if (childrenInDropdown.length > 3) {
           colapsar();
@@ -660,14 +656,11 @@
           applyBorders();
           expanded = false;
         }
-
         verBtn.addEventListener("click", function (e) {
           e.preventDefault();
           expanded ? colapsar() : expandir();
         });
       }
-
-      // menú responsive con hamburguesa
       const hamburgerBtn = document.getElementById("hamburgerBtn");
       const mainMenu = document.getElementById("mainMenu");
       if (hamburgerBtn && mainMenu) {
