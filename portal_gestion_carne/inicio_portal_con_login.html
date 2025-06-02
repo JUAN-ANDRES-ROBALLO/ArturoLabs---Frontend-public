@@ -149,6 +149,12 @@
     }
 
     @media screen and (max-width: 992px) {
+        .card-dual-column {
+          display: flex;
+          flex-direction: column-reverse;
+          align-items: center;
+          gap: 40px;
+        }
         .header-portal { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
         .header-left-section { margin-bottom: 15px; width: 100%; text-align: left; } 
         .header-left-section .site-name { font-size: 1.1em; text-align: left; }
@@ -264,58 +270,67 @@ form#form_login {
 </head>
 <body>
 <header class="header-portal">
-<div class="header-left-section">
-<img alt="Escudo Nacional de Uruguay" class="logo-msp" src="escudonacional.png"/>
-<h1 class="site-name">Ministerio<br/>de Salud Pública</h1>
-</div>
-<div class="header-right-section">
-</div>
+  <div class="header-left-section">
+    <img alt="Escudo Nacional de Uruguay" class="logo-msp" src="escudonacional.png"/>
+    <h1 class="site-name">Ministerio<br/>de Salud Pública</h1>
+  </div>
+  <div class="header-right-section">
+  </div>
 </header>
-<div class="pdf-cover-emulation-container"><div class="card-dual-column" style="display: flex; gap: 40px; justify-content: center; align-items: flex-start; padding-bottom: 60px;"><div class="pdf-cover-content" style="; max-width: 650px; flex-shrink: 0;; min-height: 600px;">
-<div class="pdf-main-area">
-<div class="title-section">
-<h1 class="cover-main-title">Carné de control<br/>pediátrico</h1>
-<p class="cover-subtitle">DE 0 A 12 AÑOS</p><p class="cover-description">Este documento contiene la información clínica esencial del niño o niña desde su nacimiento hasta los 12 años. Registra los controles de salud, vacunas, desarrollo físico y neurológico, y es requisito para actividades escolares y recreativas. Su presentación es obligatoria al ingresar a centros educativos.</p>
+
+<div class="pdf-cover-emulation-container">
+  <div class="card-dual-column">
+
+    <div class="pdf-cover-content" style="max-width: 650px; flex-shrink: 0; min-height: 600px;">
+      <div class="pdf-main-area">
+        <div class="title-section">
+          <h1 class="cover-main-title">Carné de control<br/>pediátrico</h1>
+          <p class="cover-subtitle">DE 0 A 12 AÑOS</p>
+          <p class="cover-description">Este documento contiene la información clínica esencial del niño o niña desde su nacimiento hasta los 12 años. Registra los controles de salud, vacunas, desarrollo físico y neurológico, y es requisito para actividades escolares y recreativas. Su presentación es obligatoria al ingresar a centros educativos.</p>
+        </div>
+        <div class="identification-document-info">
+          <p class="id-doc-main">DOCUMENTO DE IDENTIFICACIÓN</p>
+          <p class="id-doc-secondary">EN LOS SERVICIOS DE SALUD Y ESTABLECIMIENTOS EDUCATIVOS</p>
+          <div class="legal-references">
+            <p>Ley N° 14.852</p>
+            <p>Decreto 542/007</p>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-logo-area">
+        <div class="imo-logo-container">
+          <img alt="Logo IMPO" src="impo.png"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="max-width: 650px; background-color: white; padding: 50px 60px 40px 60px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); font-family: 'Montserrat', sans-serif; color: #003865; display: flex; flex-direction: column; justify-content: flex-start; box-sizing: border-box; min-height: 600px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #003865; margin-bottom: 30px; border-bottom: 2px solid #7fbcd2; padding-bottom: 10px; text-align: center;">Iniciar Sesión</h2>
+      <form id="form_login">
+        <div class="field">
+          <label for="ci" style="font-weight: 500; margin-bottom: 5px; display: block; font-size: 15px;">Cédula de Identidad:</label>
+          <input id="ci" maxlength="8" name="ci" placeholder="Ej: 12345678" required="" style="width: 100%; padding: 12px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; background-color: #ffffff; margin-bottom: 18px; color: #003865; box-sizing: border-box;" type="text"/>
+        </div>
+        <div class="field">
+          <label for="password" style="font-weight: 500; margin-bottom: 5px; display: block; font-size: 15px;">Contraseña:</label>
+          <input id="password" name="password" placeholder="Tu contraseña" required="" style="width: 100%; padding: 12px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; background-color: #ffffff; margin-bottom: 18px; color: #003865; box-sizing: border-box;" type="password"/>
+        </div>
+        <button style="background-color: #047B97; color: white; font-weight: 600; font-size: 15px; padding: 12px; border: none; border-radius: 6px; width: 100%; margin-top: 12px; font-family: 'Montserrat', sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box;" type="submit">Ingresar</button>
+        <button class="google-btn" style="background-color: #047B97; color: white; font-weight: 600; font-size: 15px; padding: 12px; border: none; border-radius: 6px; width: 100%; margin-top: 12px; font-family: 'Montserrat', sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box;" type="button">
+          <img alt="Google" src="https://www.google.com/favicon.ico" style="width: 22px; height: 22px; vertical-align: middle;"/> Iniciar sesión con Google
+        </button>
+        <p style="text-align: center; font-size: 14px; color: #003865; margin-top: 30px;">
+          ¿Todavía no estás registrado? 
+          <a href="form_tutor.html" style="color: #003865; text-decoration: underline; font-weight: 600;">Creá tu cuenta como tutor</a>
+        </p>
+      </form>
+    </div>
+  </div>
 </div>
-<div class="identification-document-info">
-<p class="id-doc-main">DOCUMENTO DE IDENTIFICACIÓN</p>
-<p class="id-doc-secondary">EN LOS SERVICIOS DE SALUD Y ESTABLECIMIENTOS EDUCATIVOS</p>
-<div class="legal-references">
-<p>Ley N° 14.852</p>
-<p>Decreto 542/007</p>
-</div>
-</div>
-</div>
-<div class="bottom-logo-area">
-<div class="imo-logo-container">
-<img alt="Logo IMPO" src="impo.png"/>
-</div>
-</div>
-</div><div class="container" style="max-width: 650px; background-color: white; padding: 50px 60px 40px 60px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); font-family: 'Montserrat', sans-serif; color: #003865; display: flex; flex-direction: column; justify-content: flex-start; box-sizing: border-box;; min-height: 600px;">
-<h2 style="font-size: 28px; font-weight: 700; color: #003865; margin-bottom: 30px; border-bottom: 2px solid #7fbcd2; padding-bottom: 10px; text-align: center;">Iniciar Sesión</h2>
-<form id="form_login">
-<div class="field">
-<label for="ci" style="font-weight: 500; margin-bottom: 5px; display: block; font-size: 15px;">Cédula de Identidad:</label>
-<input id="ci" maxlength="8" name="ci" placeholder="Ej: 12345678" required="" style="width: 100%; padding: 12px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; background-color: #ffffff; margin-bottom: 18px; color: #003865; box-sizing: border-box;" type="text"/>
-</div>
-<div class="field">
-<label for="password" style="font-weight: 500; margin-bottom: 5px; display: block; font-size: 15px;">Contraseña:</label>
-<input id="password" name="password" placeholder="Tu contraseña" required="" style="width: 100%; padding: 12px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; background-color: #ffffff; margin-bottom: 18px; color: #003865; box-sizing: border-box;" type="password"/>
-</div>
-<button style="background-color: #047B97; color: white; font-weight: 600; font-size: 15px; padding: 12px; border: none; border-radius: 6px; width: 100%; margin-top: 12px; font-family: 'Montserrat', sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box;" type="submit">Ingresar</button>
-<button class="google-btn" style="background-color: #047B97; color: white; font-weight: 600; font-size: 15px; padding: 12px; border: none; border-radius: 6px; width: 100%; margin-top: 12px; font-family: 'Montserrat', sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box;" type="button">
-<img alt="Google" src="https://www.google.com/favicon.ico" style="width: 22px; height: 22px; vertical-align: middle;"/> Iniciar sesión con Google
-      </button>
-<p style="text-align: center; font-size: 14px; color: #003865; margin-top: 30px;">
-  ¿Todavía no estás registrado? 
-  <a href="form_tutor.html" style="color: #003865; text-decoration: underline; font-weight: 600;">Creá tu cuenta como tutor</a>
-</p>
-</form>
-</div></div></div>
+
 <footer class="page-footer">
     Plataforma oficial basada en el Carné del Control Pediátrico — Ministerio de Salud Pública (Uruguay)
 </footer>
-
 
 <script>
   document.getElementById("form_login").addEventListener("submit", async function(e) {
@@ -341,7 +356,6 @@ form#form_login {
       alert(data.message || "Error en el inicio de sesión");
     }
   });
-  </script>
-  
+</script>
 </body>
 </html>

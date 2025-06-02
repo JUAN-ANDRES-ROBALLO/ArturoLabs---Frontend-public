@@ -22,6 +22,8 @@
     align-items: center;
     justify-content: space-between;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1000;
   }
   .header-left-section { display: flex; align-items: center; }
   .header-left-section .logo-msp {
@@ -36,24 +38,111 @@
     margin: 0;
     text-align: left;
   }
-  .header-right-section { display: flex; align-items: center; }
+  .header-right-section { display: flex; align-items: center; position: relative; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    z-index: 1100;
+  }
+  .hamburger .bar {
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+  }
+
   .main-nav-links { display: flex; gap: 15px; }
-  .main-nav-links a { font-family: 'Montserrat', sans-serif; font-weight: 600; color: white; text-decoration: none; font-size: 0.95em; padding: 10px 15px; border-radius: 5px; transition: background-color 0.2s ease-in-out; }
+  .main-nav-links a {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: white;
+    text-decoration: none;
+    font-size: 0.95em;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease-in-out;
+  }
   .main-nav-links a:hover { background-color: rgba(255,255,255,0.15); }
+
   .user-menu { position: relative; margin-left: 25px; }
-  .user-icon { background-color: white; border: 1px solid #047B97; border-radius: 50%; width: 40px; height: 40px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1em; color: #047B97; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-  .dropdown-content { display: none; position: absolute; right: 0; top: 55px; background-color: #ffffff; min-width: 240px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.15); overflow: hidden; z-index: 1000; border: 1px solid #e0e0e0; }
-  .dropdown-header { background-color: #047B97; color: white; padding: 12px 18px; font-family: 'Montserrat', sans-serif; }
-  .dropdown-header h4 { margin: 0 0 3px 0; font-size: 1.05em; font-weight: 600; }
-  .dropdown-header p { margin: 0; font-size: 0.85em; opacity: 0.9; }
-  .dropdown-body { padding: 8px 0; font-size: 0.9em; color: #333; }
+  .user-icon {
+    background-color: white;
+    border: 1px solid #047B97;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1em;
+    color: #047B97;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 55px;
+    background-color: #ffffff;
+    min-width: 240px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    overflow: hidden;
+    z-index: 1000;
+    border: 1px solid #e0e0e0;
+  }
+  .dropdown-header {
+    background-color: #047B97;
+    color: white;
+    padding: 12px 18px;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .dropdown-header h4 {
+    margin: 0 0 3px 0;
+    font-size: 1.05em;
+    font-weight: 600;
+  }
+  .dropdown-header p {
+    margin: 0;
+    font-size: 0.85em;
+    opacity: 0.9;
+  }
+  .dropdown-body {
+    padding: 8px 0;
+    font-size: 0.9em;
+    color: #333;
+  }
   .dropdown-body .child {
     padding: 10px 18px;
     margin-bottom: 12px;
     padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
   }
-  .dropdown-body .child strong { display: block; font-weight: 600; color: #047B97; margin-bottom: 3px;}
-  .dropdown-body .child span { font-size: 0.9em; color: #555; }
+  .dropdown-body .child:last-child {
+    border-bottom: none;
+  }
+  .dropdown-body .child strong {
+    display: block;
+    font-weight: 600;
+    color: #047B97;
+    margin-bottom: 3px;
+  }
+  .dropdown-body .child span {
+    font-size: 0.9em;
+    color: #555;
+  }
   #verTodosBtn {
     display: block;
     text-align: center;
@@ -66,7 +155,16 @@
     font-family: 'Montserrat', sans-serif;
   }
   #verTodosBtn:hover { background-color: #f5f5f5; }
-  .dropdown-actions a { display: block; padding: 10px 18px; text-decoration: none; color: #047B97; font-weight: 600; border-top: 1px solid #f0f0f0; font-size: 0.9em; font-family: 'Montserrat', sans-serif; }
+  .dropdown-actions a {
+    display: block;
+    padding: 10px 18px;
+    text-decoration: none;
+    color: #047B97;
+    font-weight: 600;
+    border-top: 1px solid #f0f0f0;
+    font-size: 0.9em;
+    font-family: 'Montserrat', sans-serif;
+  }
   .dropdown-actions a:hover { background-color: #f5f5f5; }
 
   form#form_neonatal {
@@ -91,13 +189,12 @@
     text-align: left;
     margin-top: 30px;
   }
-  form h2:first-of-type { /* Este estilo aplica al primer H2 "Datos del embarazo y parto" */
+  form h2:first-of-type {
     font-size: 26px;
     text-align: center;
-    margin-bottom: 35px; /* Ajustado para dar espacio al campo de búsqueda si es necesario */
+    margin-bottom: 35px;
     margin-top: 0;
   }
-
 
   .field {
     margin-bottom: 20px;
@@ -124,8 +221,7 @@
     color: #003865;
     box-sizing: border-box;
   }
-  /* Estilo para el input de búsqueda dentro de .field */
-  .field input#ci_busqueda { /* Especificidad para el input de búsqueda */
+  .field input#ci_busqueda {
     width: 100%;
     padding: 12px;
     font-size: 15px;
@@ -135,9 +231,8 @@
     background-color: #ffffff;
     color: #003865;
     box-sizing: border-box;
-    margin-bottom: 10px; /* Espacio antes del botón */
+    margin-bottom: 10px;
   }
-
 
   .radio-group {
     display: flex;
@@ -237,34 +332,66 @@
     box-sizing: border-box;
     cursor: pointer;
     display: block;
-    /* margin-top: 10px; No es necesario aquí si el input ya tiene margin-bottom */
   }
 
   #btn_buscar_datos:hover {
     background-color: #036a84;
   }
 
-
   @media screen and (max-width: 992px) {
     .header-portal { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
     .header-left-section { margin-bottom: 15px; width: 100%; text-align: left; }
     .header-left-section .site-name { font-size: 1.1em; text-align: left; }
-    .header-right-section { width: 100%; flex-direction: column; align-items: center; }
-    .main-nav-links { order: 2; flex-wrap: wrap; justify-content: center; gap: 5px; margin-bottom: 15px; }
-    .user-menu { order: 1; margin-left: 0; margin-bottom: 10px; }
-    .dropdown-content { right: 50%; transform: translateX(50%); }
+    .header-right-section { width: 100%; flex-direction: column; align-items: flex-end; }
+
+    .main-nav-links { display: none; }
+
+    .hamburger {
+      display: flex;
+      position: absolute;
+      top: 16px;
+      right: 80px;
+    }
+
+    .main-nav-links.responsive {
+      display: flex;
+      position: absolute;
+      top: 100%;
+      right: 80px;
+      width: 260px;
+      flex-direction: column;
+      background-color: #047B97;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      padding: 10px 0;
+      z-index: 1000;
+    }
+    .main-nav-links.responsive a {
+      padding: 12px 20px;
+      font-size: 1em;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      color: #ffffff;
+    }
+    .main-nav-links.responsive a:last-child {
+      border-bottom: none;
+    }
+    .main-nav-links.responsive a:hover {
+      background-color: rgba(255,255,255,0.2);
+    }
 
     form#form_neonatal {
         padding: 30px 25px;
         margin: 20px auto;
     }
     form h2 {
-        font-size: 20px;
-        margin-bottom: 15px; /* Ajustado para h2 generales */
+      font-size: 20px;
+      margin-bottom: 15px;
     }
     form h2:first-of-type {
-        font-size: 22px;
-        margin-bottom: 25px; /* Ajustado para el primer h2 */
+      font-size: 22px;
+      margin-bottom: 25px;
     }
     table { display: block; width: 100%; overflow-x: auto; }
     th, td { font-size: 0.9em; padding: 6px; }
@@ -273,30 +400,55 @@
   @media screen and (max-width: 480px) {
     .header-left-section { align-items: center; }
     .header-left-section .site-name { font-size: 1em; text-align: center; }
-    .main-nav-links a { display: block; width: calc(100% - 20px); text-align: center;}
+    .main-nav-links a { display: block; width: calc(100% - 20px); text-align: center; }
+
+    .hamburger {
+      display: flex;
+      position: absolute;
+      top: 16px;
+      right: 80px;
+    }
+    .main-nav-links.responsive {
+      display: flex;
+      position: absolute;
+      top: 100%;
+      right: 80px;
+      width: 260px;
+      flex-direction: column;
+      background-color: #047B97;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      padding: 10px 0;
+      z-index: 1000;
+    }
+    .main-nav-links.responsive a {
+      padding: 12px 15px;
+      color: #ffffff;
+    }
 
     body { font-size: 14px; }
     form#form_neonatal {
         padding: 25px 15px;
     }
     form h2 {
-        font-size: 18px;
+      font-size: 18px;
     }
-     form h2:first-of-type {
-        font-size: 20px;
+    form h2:first-of-type {
+      font-size: 20px;
     }
     .field > label:first-child { font-size: 14px; }
     .field input[type="text"],
-    .field input#ci_busqueda, /* Aplicar también al input de búsqueda */
+    .field input#ci_busqueda,
     .field input[type="number"],
     .radio-group label,
     form button#btnEnviar {
-        padding: 10px;
-        font-size: 14px;
+      padding: 10px;
+      font-size: 14px;
     }
     #btn_buscar_datos {
-        padding: 10px;
-        font-size: 13px;
+      padding: 10px;
+      font-size: 13px;
     }
     .radio-group { gap: 10px; }
     table { font-size: 0.8em; }
@@ -307,60 +459,70 @@
 <body>
   <header class="header-portal">
     <div class="header-left-section">
-    <img alt="Escudo Nacional de Uruguay" class="logo-msp" src="escudonacional.png"/> <h1 class="site-name">Ministerio<br/>de Salud Pública</h1>
+      <img alt="Escudo Nacional de Uruguay" class="logo-msp" src="escudonacional.png"/>
+      <h1 class="site-name">Ministerio<br/>de Salud Pública</h1>
     </div>
     <div class="header-right-section">
-    <nav class="main-nav-links">
-    <a href="inicio_portal_sin_login.html">Inicio</a>
-    <a href="form_datos.html">Carné</a>
-    <a href="consultas_vacunas.html">Consultas y Vacunas</a>
-    <a href="form_madre.html">Datos de la madre</a>
-    </nav>
-    <div class="user-menu">
-    <button class="user-icon" id="userIcon" title="Menú de usuario">UI</button>
-    <div class="dropdown-content" id="userDropdown">
-    <div class="dropdown-header">
-    <h4>{{tutorFullName}}</h4>
-    <p>CI: {{tutorCI_dropdown}}</p>
-    </div>
-    <div class="dropdown-body" style="color:#047B97;">
-        <div class="child">
-            <strong>{{child1FullName}}</strong>
-            <span>CI: {{child1CI}} - Edad: {{child1Age}} años</span>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menú móvil">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <nav class="main-nav-links" id="mainMenu">
+        <a href="inicio_portal_sin_login.html">Inicio</a>
+        <a href="form_datos.html">Carné</a>
+        <a href="consultas_vacunas.html">Consultas y Vacunas</a>
+        <a href="form_madre.html">Datos de la madre</a>
+      </nav>
+
+      <div class="user-menu">
+        <button class="user-icon" id="userIcon" title="Menú de usuario">UI</button>
+        <div class="dropdown-content" id="userDropdown">
+          <div class="dropdown-header">
+            <h4>{{tutorFullName}}</h4>
+            <p>CI: {{tutorCI_dropdown}}</p>
+          </div>
+          <div class="dropdown-body" style="color:#047B97;">
+            <div class="child">
+              <strong>{{child1FullName}}</strong>
+              <span>CI: {{child1CI}} - Edad: {{child1Age}} años</span>
+            </div>
+            <div class="child">
+              <strong>{{child2FullName}}</strong>
+              <span>CI: {{child2CI}} - Edad: {{child2Age}} años</span>
+            </div>
+            <div class="child">
+              <strong>{{child3FullName}}</strong>
+              <span>CI: {{child3CI}} - Edad: {{child3Age}} años</span>
+            </div>
+            <div class="child" style="display: none;">
+              <strong>{{child4FullName}}</strong>
+              <span>CI: {{child4CI}} - Edad: {{child4Age}} años</span>
+            </div>
+            <a href="#" id="verTodosBtn">Ver todos</a>
+          </div>
+          <div class="dropdown-actions">
+            <a href="form_tutor.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar otro tutor</a>
+            <a href="form_nino.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar niño</a>
+            <a href="perfil_tutor.html" target="_blank">Ver perfil completo</a>
+            <a href="#">Cerrar sesión</a>
+          </div>
         </div>
-        <div class="child">
-            <strong>{{child2FullName}}</strong>
-            <span>CI: {{child2CI}} - Edad: {{child2Age}} años</span>
-        </div>
-        <div class="child">
-            <strong>{{child3FullName}}</strong>
-            <span>CI: {{child3CI}} - Edad: {{child3Age}} años</span>
-        </div>
-        <div class="child" style="display: none;">
-            <strong>{{child4FullName}}</strong>
-            <span>CI: {{child4CI}} - Edad: {{child4Age}} años</span>
-        </div>
-        <a href="#" id="verTodosBtn">Ver todos</a>
-    </div>
-    <div class="dropdown-actions">
-    <a href="form_tutor.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar otro tutor</a>
-    <a href="form_nino.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar niño</a>
-    <a href="perfil_tutor.html" target="_blank">Ver perfil completo</a>
-    <a href="#">Cerrar sesión</a>
-    </div>
-    </div>
-    </div>
+      </div>
     </div>
   </header>
 
   <form id="form_neonatal" action="api/generate/form-madre/" method="POST" >
     <h2>Datos del embarazo y parto</h2> 
-    <div class="field" style="margin-top: 25px;"> <label for="ci_busqueda">Buscar por cédula del niño:</label>
+    <div class="field" style="margin-top: 25px;">
+      <label for="ci_busqueda">Buscar por cédula del niño:</label>
       <input type="text" id="ci_busqueda" placeholder="Ej: 12345678" name="ci_busqueda_madre">
       <button type="button" id="btn_buscar_datos">Visualizar datos</button>
     </div>
 
-    <div class="field"> <label>Múltiple:</label>
+    <div class="field">
+      <label>Múltiple:</label>
       <div class="radio-group">
         <input type="radio" name="multiple" id="multiple_si" value="si"><label for="multiple_si">Sí</label>
         <input type="radio" name="multiple" id="multiple_no" value="no"><label for="multiple_no">No</label>
@@ -424,10 +586,12 @@
       </div>
     </div>
     <div class="field">
-      <label for="acomp_nom">Nombre del acompañante:</label> <input type="text" id="acomp_nom" name="acomp_nom">
+      <label for="acomp_nom">Nombre del acompañante:</label>
+      <input type="text" id="acomp_nom" name="acomp_nom">
     </div>
     <div class="field">
-      <label for="acomp_ap">Apellido del acompañante:</label> <input type="text" id="acomp_ap" name="acomp_ap">
+      <label for="acomp_ap">Apellido del acompañante:</label>
+      <input type="text" id="acomp_ap" name="acomp_ap">
     </div>
     <div class="field">
       <label for="edad_gestacional">Edad gestacional (semanas):</label>
@@ -528,6 +692,23 @@
         applyBorders();
         expanded = false;
     }
+
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const mainMenu = document.getElementById("mainMenu");
+    if (hamburgerBtn && mainMenu) {
+      hamburgerBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        mainMenu.classList.toggle("responsive");
+      });
+      document.addEventListener("click", function (event) {
+        if (
+          mainMenu.classList.contains("responsive") &&
+          !event.target.closest(".header-right-section")
+        ) {
+          mainMenu.classList.remove("responsive");
+        }
+      });
+    }
   });
   </script>
 
@@ -536,26 +717,20 @@
     const form = document.getElementById('form_neonatal');
     const formData = new FormData(form);
     const data = {};
-
     for (let [key, value] of formData.entries()) {
       data[key] = value;
     }
-
     try {
       const response = await fetch('http://localhost:8000/api/generate/form-madre/', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
-
       if (!response.ok) {
         const error = await response.json();
         alert('Error: ' + (error.message || 'Error desconocido'));
         return;
       }
-
       const result = await response.json();
       alert('XML generado exitosamente:\n' + result.file);
     } catch (err) {
