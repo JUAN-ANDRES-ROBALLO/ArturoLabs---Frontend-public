@@ -333,29 +333,22 @@ form#form_login {
 </footer>
 
 <script>
-  document.getElementById("form_login").addEventListener("submit", async function(e) {
-    e.preventDefault();
-  
-    const ci = document.getElementById("ci").value.trim();
-    const password = document.getElementById("password").value.trim();
-  
-    const response = await fetch("http://localhost:8000/api/login/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ ci, password })
-    });
-  
-    const data = await response.json();
-  
-    if (response.ok && data.success) {
-      alert("Inicio de sesión exitoso");
-      window.location.href = "inicio_portal_sin_login.html"; 
-    } else {
-      alert(data.message || "Error en el inicio de sesión");
-    }
-  });
+  import { login } from "./auth.js";
+
+document.getElementById("form_login").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const ci = document.getElementById("ci").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  const ok = await login(ci, password);
+  if (ok) {
+    alert("Inicio de sesión exitoso");
+    window.location.href = "inicio_portal_sin_login.html";
+  } else {
+    alert("Error en el inicio de sesión");
+  }
+});
 </script>
 </body>
 </html>
