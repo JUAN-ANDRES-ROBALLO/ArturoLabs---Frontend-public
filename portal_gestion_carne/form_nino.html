@@ -237,56 +237,12 @@
       background-color: #036a84;
     }
 
-    table {
-      font-size: 0.8em;
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-    }
-    table th {
-      background-color: #d9ebf8;
-      padding: 12px;
-      font-size: 16px;
-      font-weight: 600;
-      text-align: center;
-      border: 1px solid #ccc;
-    }
-    table td {
-      padding: 15px 10px;
-      border: 1px solid #ccc;
-      vertical-align: top;
-    }
-    table label {
-      font-weight: 600;
-      display: block;
-      margin-bottom: 5px;
-    }
-    table input {
-      width: 100%;
-      padding: 10px;
-      font-size: 15px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      background-color: #ffffff;
-      box-sizing: border-box;
-      color: #003865;
-    }
-    .radio-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 5px 0;
-    }
-    .radio-group input[type="radio"] {
-      margin-top: 2px;
-      width: auto;
-    }
-    .radio-group label {
-      font-weight: 500;
-      margin-bottom: 0;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      color: #003865;
-      font-size: 15px;
+    .error-text {
+        color: #D8000C;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 14px;
+        margin-top: 6px;
+        min-height: 1em;
     }
 
     .page-footer {
@@ -352,8 +308,6 @@
         font-size: 22px;
         margin-bottom: 25px;
       }
-      table { display: block; width: 100%; overflow-x: auto; }
-      th, td { font-size: 0.9em; padding: 6px; }
     }
 
     @media screen and (max-width: 480px) {
@@ -401,8 +355,6 @@
         padding: 10px;
         font-size: 14px;
       }
-      table { font-size: 0.8em; }
-      th, td { padding: 4px; }
     }
   </style>
 </head>
@@ -463,44 +415,52 @@
     </div>
   </header>
 
-  <form id="form_nino">
+  <form id="form_nino" novalidate>
     <h2>Alta de Niño</h2>
     <div class="field">
       <label for="nombre">Nombres:</label>
-      <input type="text" id="nombre" name="nombre">
+      <input type="text" id="nombre" name="nombre" required>
+      <div class="error-text" id="nombre-error"></div>
     </div>
     <div class="field">
       <label for="apellido">Apellidos:</label>
-      <input type="text" id="apellido" name="apellido">
+      <input type="text" id="apellido" name="apellido" required>
+      <div class="error-text" id="apellido-error"></div>
     </div>
     <div class="field">
       <label for="sexo">Sexo:</label>
-      <select id="sexo" name="sexo">
+      <select id="sexo" name="sexo" required>
         <option value="" disabled selected>-- Seleccione Sexo --</option>
         <option value="F">Femenino</option>
         <option value="M">Masculino</option>
         <option value="O">Otro</option>
       </select>
+      <div class="error-text" id="sexo-error"></div>
     </div>
     <div class="field">
       <label for="fecha_nacimiento">Fecha de nacimiento:</label>
-      <input type="date" id="fecha_nacimiento" name="fecha_nacimiento">
+      <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+      <div class="error-text" id="fecha_nacimiento-error"></div>
     </div>
     <div class="field">
       <label for="cedula">Cédula de identidad:</label>
-      <input type="text" id="cedula" name="cedula">
+      <input type="text" id="cedula" name="cedula" required>
+      <div class="error-text" id="cedula-error"></div>
     </div>
     <div class="field">
       <label for="nacionalidad">Nacionalidad:</label>
-      <input type="text" id="nacionalidad" name="nacionalidad">
+      <input type="text" id="nacionalidad" name="nacionalidad" required>
+      <div class="error-text" id="nacionalidad-error"></div>
     </div>
     <div class="field">
       <label for="tutor_asociado">Cédula del tutor:</label>
-      <input type="text" id="tutor_asociado" name="tutor_asociado" placeholder="CI del tutor asociado">
+      <input type="text" id="tutor_asociado" name="tutor_asociado" placeholder="CI del tutor asociado" required>
+      <div class="error-text" id="tutor_asociado-error"></div>
     </div>
     <div class="field">
       <label for="tutor_secundario">Cédula del segundo tutor (opcional):</label>
       <input type="text" id="tutor_secundario" name="tutor_secundario" placeholder="CI del segundo tutor (opcional)">
+      <div class="error-text" id="tutor_secundario-error"></div>
     </div>
     <button type="submit">Registrar Niño</button>
   </form>
@@ -608,6 +568,9 @@
 
       document.getElementById("form_nino").addEventListener("submit", async function (e) {
         e.preventDefault();
+        
+        document.querySelectorAll('.error-text').forEach(el => el.textContent = '');
+
         const nombre = document.getElementById("nombre").value.trim();
         const apellido = document.getElementById("apellido").value.trim();
         const sexo = document.getElementById("sexo").value.trim();
@@ -616,41 +579,73 @@
         const nacionalidad = document.getElementById("nacionalidad").value.trim();
         const tutorInput = document.getElementById("tutor_asociado").value.trim();
         const tutorSecundarioInput = document.getElementById("tutor_secundario").value.trim() || null;
+        let isValid = true;
 
-        if (!nombre || !apellido || !sexo || !fechaNacimiento || !cedulaInput || !nacionalidad || !tutorInput) {
-          alert("Todos los campos son obligatorios.");
-          return;
+        if (!nombre) {
+            document.getElementById('nombre-error').textContent = 'El nombre es obligatorio.';
+            isValid = false;
         }
+        if (!apellido) {
+            document.getElementById('apellido-error').textContent = 'El apellido es obligatorio.';
+            isValid = false;
+        }
+        if (!sexo) {
+            document.getElementById('sexo-error').textContent = 'Debe seleccionar el sexo.';
+            isValid = false;
+        }
+        if (!fechaNacimiento) {
+            document.getElementById('fecha_nacimiento-error').textContent = 'La fecha de nacimiento es obligatoria.';
+            isValid = false;
+        } else {
+            const hoy = new Date();
+            const nacimiento = new Date(fechaNacimiento);
+            let edad = hoy.getFullYear() - nacimiento.getFullYear();
+            const mesHoy = hoy.getMonth();
+            const mesNac = nacimiento.getMonth();
+            const diaHoy = hoy.getDate();
+            const diaNac = nacimiento.getDate();
+            if (mesHoy < mesNac || (mesHoy === mesNac && diaHoy < diaNac)) {
+              edad--;
+            }
+            if (isNaN(nacimiento.getTime()) || nacimiento > hoy || edad > 12) {
+              document.getElementById('fecha_nacimiento-error').textContent = 'La fecha de nacimiento no es válida (edad máxima: 12 años).';
+              isValid = false;
+            }
+        }
+        
         const cedula = cedulaInput.replace(/\D/g, '');
-        if (cedula.length !== 8) {
-          alert("La cédula del niño debe contener exactamente 8 dígitos numéricos.");
-          return;
+        if (!cedulaInput) {
+            document.getElementById('cedula-error').textContent = 'La cédula de identidad es obligatoria.';
+            isValid = false;
+        } else if (cedula.length !== 8) {
+            document.getElementById('cedula-error').textContent = 'La cédula debe contener exactamente 8 dígitos numéricos.';
+            isValid = false;
         }
+
+        if (!nacionalidad) {
+            document.getElementById('nacionalidad-error').textContent = 'La nacionalidad es obligatoria.';
+            isValid = false;
+        }
+
         const tutor = tutorInput.replace(/\D/g, '');
-        if (tutor.length !== 8) {
-          alert("La cédula del tutor debe contener exactamente 8 dígitos numéricos.");
-          return;
+        if (!tutorInput) {
+            document.getElementById('tutor_asociado-error').textContent = 'La cédula del tutor es obligatoria.';
+            isValid = false;
+        } else if (tutor.length !== 8) {
+            document.getElementById('tutor_asociado-error').textContent = 'La cédula del tutor debe contener exactamente 8 dígitos numéricos.';
+            isValid = false;
         }
+
         if (tutorSecundarioInput) {
           const tutor2 = tutorSecundarioInput.replace(/\D/g, '');
           if (tutor2.length !== 8) {
-            alert("La cédula del segundo tutor debe contener exactamente 8 dígitos numéricos.");
-            return;
+            document.getElementById('tutor_secundario-error').textContent = 'La cédula del segundo tutor debe contener exactamente 8 dígitos numéricos.';
+            isValid = false;
           }
         }
-        const hoy = new Date();
-        const nacimiento = new Date(fechaNacimiento);
-        let edad = hoy.getFullYear() - nacimiento.getFullYear();
-        const mesHoy = hoy.getMonth();
-        const mesNac = nacimiento.getMonth();
-        const diaHoy = hoy.getDate();
-        const diaNac = nacimiento.getDate();
-        if (mesHoy < mesNac || (mesHoy === mesNac && diaHoy < diaNac)) {
-          edad--;
-        }
-        if (isNaN(nacimiento.getTime()) || nacimiento > hoy || edad > 12) {
-          alert("La fecha de nacimiento no es válida (edad máxima: 12 años).");
-          return;
+
+        if (!isValid) {
+            return;
         }
 
         const data = {
@@ -658,10 +653,10 @@
           apellido: apellido,
           sexo: sexo,
           fec_nac: fechaNacimiento,
-          ci: parseInt(cedulaInput),
+          ci: parseInt(cedula),
           nacionalidad: nacionalidad,
-          tutorci: parseInt(tutorInput),
-          tutordosci: tutorSecundarioInput ? parseInt(tutorSecundarioInput) : null
+          tutorci: parseInt(tutor),
+          tutordosci: tutorSecundarioInput ? parseInt(tutorSecundarioInput.replace(/\D/g, '')) : null
         };
 
         try {
