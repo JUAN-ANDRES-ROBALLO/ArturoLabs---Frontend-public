@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
   <title>Datos Madre - Portal MSP</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Segoe+UI:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet"/>
 <style>
   body {
     margin: 0;
@@ -309,16 +309,6 @@
     color: #003865;
   }
 
-  .page-footer {
-    background-color: #f6f9fc;
-    padding: 30px 20px;
-    text-align: center;
-    font-size: 0.85em;
-    color: #666;
-    border-top: 1px solid #e7e7e7;
-    margin-top: 40px;
-  }
-  
   #btn_buscar_datos {
     font-family: 'Montserrat', sans-serif;
     background-color: #047B97;
@@ -336,6 +326,202 @@
 
   #btn_buscar_datos:hover {
     background-color: #036a84;
+  }
+
+  .page-footer {
+    background-color: #1e8197;
+    padding: 40px 20px 20px 20px;
+    color: white;
+    font-size: 15px;
+    border-top: 1px solid #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-top: 40px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  .footer-columns-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+  }
+
+  .footer-column {
+    flex: 1;
+    min-width: 250px;
+    padding: 0 15px;
+  }
+
+  .footer-column:not(:last-of-type) {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .footer-column h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    color: white;
+  }
+
+  .footer-column .footer-main-heading {
+      font-size: 1.4em;
+      margin-bottom: 25px;
+  }
+
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer-column ul li {
+    margin-bottom: 10px;
+  }
+  .footer-column ul li a {
+    color: white; 
+    font-size: 1em;
+    transition: color 0.2s ease, transform 0.2s ease;
+    text-decoration: none; 
+  }
+  .footer-column ul li a:hover {
+    color: #ffc107;
+    transform: translateX(4px);
+    text-decoration: none;
+  }
+  .contact-info p {
+    margin-bottom: 8px;
+    font-size: 1em;
+  }
+  .contact-info a {
+    color: white; 
+    text-decoration: underline; 
+  }
+  .contact-info a:hover {
+    text-decoration: none;
+  }
+  .newsletter-section {
+    margin-top: 20px;
+  }
+  .newsletter-section label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1em;
+  }
+  .newsletter-input-group {
+    display: flex;
+    gap: 10px;
+  }
+  .newsletter-input {
+    flex-grow: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  .newsletter-button {
+    background-color: #ffc107;
+    color: #0d3b61;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+  }
+  .newsletter-button:hover {
+    background-color: #e0a800;
+  }
+
+  .footer-bottom {
+    width: 100%;
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .social-icons-bottom {
+    display: flex;
+    gap: 20px;
+  }
+  .social-icons-bottom a {
+    font-size: 24px;
+    transition: transform 0.2s ease;
+    color: white; 
+  }
+  .social-icons-bottom a:hover {
+        transform: scale(1.15);
+  }
+  .social-icons-bottom img {
+    height: 24px;
+    width: 24px;
+  }
+  .footer-links-bottom {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .footer-links-bottom a {
+    font-size: 0.95em;
+    color: white; 
+    text-decoration: none; 
+  }
+  .footer-links-bottom a:hover {
+    color: #ffc107; 
+    text-decoration: none; 
+  }
+  .footer-logo-gub {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .footer-logo-gub img {
+    height: 24px;
+  }
+  .footer-logo-gub span {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.2em;
+  }
+
+  .scroll-top-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #047B97;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background-color 0.2s ease;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  .scroll-top-button:hover {
+    background-color: #005f79;
+  }
+  .scroll-top-button.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 
   @media screen and (max-width: 992px) {
@@ -395,6 +581,34 @@
     }
     table { display: block; width: 100%; overflow-x: auto; }
     th, td { font-size: 0.9em; padding: 6px; }
+
+    .page-footer {
+        align-items: center;
+        text-align: center;
+    }
+    .footer-columns-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .footer-column {
+        width: 100%;
+        min-width: unset;
+        padding: 0;
+    }
+    .footer-column:not(:last-of-type) {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+     .footer-column:last-of-type {
+        border-bottom: none;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+      .newsletter-input-group { flex-direction: column; gap: 10px; }
+      .footer-links-bottom { flex-direction: column; gap: 10px; }
   }
 
   @media screen and (max-width: 480px) {
@@ -473,7 +687,7 @@
         <a href="inicio_portal_sin_login.html">Inicio</a>
         <a href="form_datos.html">Carné</a>
         <a href="consultas_vacunas.html">Consultas y Vacunas</a>
-        <a href="form_madre.html">Datos de la madre</a>
+        <a href="form_madre.html">Datos del nacimiento</a>
       </nav>
 
       <div class="user-menu">
@@ -514,7 +728,7 @@
   </header>
 
   <form id="form_neonatal" action="api/generate/form-madre/" method="POST" >
-    <h2>Datos del embarazo y parto</h2> 
+    <h2>Datos del embarazo y parto</h2>
     <div class="field" style="margin-top: 25px;">
       <label for="ci_busqueda">Buscar por cédula del niño:</label>
       <input type="text" id="ci_busqueda" placeholder="Ej: 12345678" name="ci_busqueda_madre">
@@ -605,8 +819,78 @@
   </form>
 
   <footer class="page-footer">
-    Plataforma oficial basada en el Carné del Control Pediátrico — Ministerio de Salud Pública (Uruguay)
+    <div class="footer-columns-container">
+        <div class="footer-column">
+          <h3 class="footer-main-heading">Ministerio de Salud Pública</h3>
+          <div class="contact-info">
+            <p>Dirección: 18 de julio 1892</p>
+            <p>Teléfono: 1934</p>
+            <p><a href="#">Contacto</a></p>
+            <p>Horario de atención: Lunes a viernes de 09:00 a 15:00</p>
+          </div>
+          <div class="newsletter-section">
+            <label for="email-newsletter">Suscribirse al boletín:</label>
+            <div class="newsletter-input-group">
+              <input type="email" id="email-newsletter" class="newsletter-input" placeholder="Correo electrónico">
+              <button type="submit" class="newsletter-button">Suscribirse</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h3>Teléfonos de interés</h3>
+          <ul>
+            <li><a href="#">Atención a Usuario de ASSE: 2486 5008 ints. 2425 o 2426</a></li>
+            <li><a href="#">Línea Azul (INAU): 0800 5050</a></li>
+            <li><a href="#">Centro de Información y Asesoramiento Toxicolgico: 1722</a></li>
+            <li><a href="#">MIDES: 0800 7263</a></li>
+            <li><a href="#">Lactancia: 1934 interno 4250</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Enlaces de interés</h3>
+          <ul>
+            <li><a href="#">Guía de Primeros Auxilios Digital</a></li>
+            <li><a href="#">Guía de Alimentación en la Primera Infancia</a>
+            <li><a href="#">Directorio de Centros de Salud Afiliados</a></li>
+            <li><a href="#">Portal de Denuncias a Instituciones de Salud</a></li>
+            <li><a href="#">Portal de Atención Terapéutica Pediátrica</a></li>
+            <li><a href="#">Noticias y Alertas Sanitarias</a></li>
+          </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="social-icons-bottom">
+        <a href="https://www.facebook.com/MSPUruguay" target="_blank" aria-label="Facebook del Ministerio de Salud Pública"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook"></a>
+        <a href="https://wa.me/MESSAGE_NUMBER" target="_blank" aria-label="WhatsApp del Ministerio de Salud Pública"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>
+        <a href="https://www.youtube.com/watch?v=rtLkYgFm17w" target="_blank" aria-label="YouTube del Ministerio de Salud Pública"><img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube"></a>
+        <a href="https://www.instagram.com/msp_uruguay/" target="_blank" aria-label="Instagram del Ministerio de Salud Pública"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram"></a>
+      </div>
+      <div class="footer-links-bottom">
+        <a href="https://www.gub.uy/instituciones/ministerio-salud-publica/sitio-oficial" target="_blank">Sitio oficial de la República Oriental del Uruguay</a>
+        <a href="https://www.gub.uy/mapa-sitio" target="_blank">Mapa del sitio</a>
+        <a href="https://www.gub.uy/declaracion-accesibilidad" target="_blank">Declaración de accesibilidad</a>
+        <a href="https://www.gub.uy/terminos-uso" target="_blank">Términos de uso</a>
+        <a href="https://www.gub.uy/politica-privacidad" target="_blank">Política de Privacidad</a>
+      </div>
+      <div class="footer-logo-gub">
+        <img src="gubuy.png" alt="Logo Uruguay.uy" style="height: 24px;">
+        <span>Uruguay.uy</span>
+      </div>
+      <div class="footer-logo-gub" style="margin-top: 10px;">
+        <img src="uruguaynat.png" alt="gub.uy" style="height: 24px;">
+        <span>gub.uy</span>
+      </div>
+    </div>
   </footer>
+
+  <a href="#" id="scrollTopBtn" class="scroll-top-button" title="Volver arriba">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+        <path d="M12 4l-8 8h5v6h6v-6h5z" />
+      </svg>
+  </a>
 
   <script>
   document.addEventListener("DOMContentLoaded", function () {
@@ -707,6 +991,21 @@
         ) {
           mainMenu.classList.remove("responsive");
         }
+      });
+    }
+
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    if (scrollTopBtn) {
+      window.addEventListener("scroll", function() {
+        if (window.scrollY > 300) {
+          scrollTopBtn.classList.add("visible");
+        } else {
+          scrollTopBtn.classList.remove("visible");
+        }
+      });
+      scrollTopBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
   });
