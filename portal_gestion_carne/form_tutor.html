@@ -729,7 +729,8 @@
     </div>
     <div class="field">
         <label for="sexo">Sexo:</label>
-        <select id="sexo" name="sexo">
+        <select id="sexo" name="sexo" required>
+            <option value="">Seleccione...</option>
             <option value="M">Masculino</option>
             <option value="F">Femenino</option>
             <option value="O">Otro</option>
@@ -738,27 +739,27 @@
     </div>
     <div class="field">
         <label for="calle">Calle:</label>
-        <input type="text" id="calle" name="calle" />
+        <input type="text" id="calle" name="calle" required />
         <div class="error-text" id="calle-error"></div>
     </div>
     <div class="field">
         <label for="num_puer">Número de puerta:</label>
-        <input type="text" id="num_puer" name="num_puer" />
+        <input type="text" id="num_puer" name="num_puer" required />
         <div class="error-text" id="num_puer-error"></div>
     </div>
     <div class="field">
         <label for="localidad">Localidad:</label>
-        <input type="text" id="localidad" name="localidad" />
+        <input type="text" id="localidad" name="localidad" required />
         <div class="error-text" id="localidad-error"></div>
     </div>
     <div class="field">
         <label for="email">Correo electrónico:</label>
-        <input type="email" id="email" name="email" />
+        <input type="email" id="email" name="email" required />
         <div class="error-text" id="email-error"></div>
     </div>
     <div class="field">
         <label for="telefono">Teléfono:</label>
-        <input type="tel" id="telefono" name="telefono" />
+        <input type="tel" id="telefono" name="telefono" required />
         <div class="error-text" id="telefono-error"></div>
     </div>
     <div class="field">
@@ -1002,28 +1003,56 @@
               isValid = false;
             }
         }
-        
-        let passwordErrors = [];
-        if (password.length < 8) {
-            passwordErrors.push('Debe tener al menos 8 caracteres.');
-        }
-        if (!/[0-9]/.test(password)) {
-            passwordErrors.push('Debe incluir un número.');
-        }
-        if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-            passwordErrors.push('Debe incluir un carácter especial.');
-        }
-        if (passwordErrors.length > 0) {
-            document.getElementById('password-error').textContent = passwordErrors.join(' ');
+        if (!sexo) {
+            document.getElementById('sexo-error').textContent = 'El sexo es obligatorio.';
             isValid = false;
         }
-
-        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (!calle) {
+            document.getElementById('calle-error').textContent = 'La calle es obligatoria.';
+            isValid = false;
+        }
+        if (!puerta) {
+            document.getElementById('num_puer-error').textContent = 'El número de puerta es obligatorio.';
+            isValid = false;
+        } else if (isNaN(puerta) || parseInt(puerta) <= 0) {
+            document.getElementById('num_puer-error').textContent = 'El número de puerta debe ser un valor numérico positivo.';
+            isValid = false;
+        }
+        if (!localidad) {
+            document.getElementById('localidad-error').textContent = 'La localidad es obligatoria.';
+            isValid = false;
+        }
+        if (!email) {
+            document.getElementById('email-error').textContent = 'El correo electrónico es obligatorio.';
+            isValid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             document.getElementById('email-error').textContent = 'El correo ingresado no tiene un formato válido.';
             isValid = false;
         }
-        if (telefonoInput && telefonoInput.replace(/\D/g, '').length < 7) {
+        if (!telefonoInput) {
+            document.getElementById('telefono-error').textContent = 'El teléfono es obligatorio.';
+            isValid = false;
+        } else if (telefonoInput.replace(/\D/g, '').length < 7) {
             document.getElementById('telefono-error').textContent = 'El teléfono debe tener al menos 7 dígitos.';
+            isValid = false;
+        }
+        
+        let passwordErrors = [];
+        if (!password) {
+            passwordErrors.push('La contraseña es obligatoria.');
+        } else {
+            if (password.length < 8) {
+                passwordErrors.push('Debe tener al menos 8 caracteres.');
+            }
+            if (!/[0-9]/.test(password)) {
+                passwordErrors.push('Debe incluir un número.');
+            }
+            if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+                passwordErrors.push('Debe incluir un carácter especial.');
+            }
+        }
+        if (passwordErrors.length > 0) {
+            document.getElementById('password-error').textContent = passwordErrors.join(' ');
             isValid = false;
         }
 
