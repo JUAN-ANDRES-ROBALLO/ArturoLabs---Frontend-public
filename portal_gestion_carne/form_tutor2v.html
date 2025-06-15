@@ -652,10 +652,44 @@
       </button>
 
       <nav class="main-nav-links" id="mainMenu">
+        <a href="inicio_portal_sin_login.html">Inicio</a>
+        <a href="form_datos.html">Carné</a>
+        <a href="consultas_vacunas.html">Consultas y Vacunas</a>
+        <a href="form_madre.html">Datos del nacimiento</a>
       </nav>
 
       <div class="user-menu">
+        <button class="user-icon" id="userIcon" title="Menú de usuario">UI</button>
         <div class="dropdown-content" id="userDropdown">
+          <div class="dropdown-header">
+            <h4>{{tutorFullName}}</h4>
+            <p>CI: {{tutorCI_dropdown}}</p>
+          </div>
+          <div class="dropdown-body">
+            <div class="child">
+              <strong>{{child1FullName}}</strong>
+              <span>CI: {{child1CI}} – Edad: {{child1Age}} años</span>
+            </div>
+            <div class="child">
+              <strong>{{child2FullName}}</strong>
+              <span>CI: {{child2CI}} – Edad: {{child2Age}} años</span>
+            </div>
+            <div class="child">
+              <strong>{{child3FullName}}</strong>
+              <span>CI: {{child3CI}} – Edad: {{child3Age}} años</span>
+            </div>
+            <div class="child" style="display: none;">
+              <strong>{{child4FullName}}</strong>
+              <span>CI: {{child4CI}} – Edad: {{child4Age}} años</span>
+            </div>
+            <a href="#" id="verTodosBtn">Ver todos</a>
+          </div>
+          <div class="dropdown-actions">
+            <a href="form_tutor.html">➕ Agregar otro tutor</a>
+            <a href="form_nino.html">➕ Agregar niño</a>
+            <a href="perfil_tutor.html" target="_blank">Ver perfil completo</a>
+            <a href="#">Cerrar sesión</a>
+          </div>
         </div>
       </div>
     </div>
@@ -690,7 +724,8 @@
     </div>
     <div class="field">
         <label for="sexo">Sexo:</label>
-        <select id="sexo" name="sexo">
+        <select id="sexo" name="sexo" required>
+            <option value="">Seleccione...</option>
             <option value="M">Masculino</option>
             <option value="F">Femenino</option>
             <option value="O">Otro</option>
@@ -699,27 +734,27 @@
     </div>
     <div class="field">
         <label for="calle">Calle:</label>
-        <input type="text" id="calle" name="calle" />
+        <input type="text" id="calle" name="calle" required />
         <div class="error-text" id="calle-error"></div>
     </div>
     <div class="field">
         <label for="num_puer">Número de puerta:</label>
-        <input type="text" id="num_puer" name="num_puer" />
+        <input type="text" id="num_puer" name="num_puer" required />
         <div class="error-text" id="num_puer-error"></div>
     </div>
     <div class="field">
         <label for="localidad">Localidad:</label>
-        <input type="text" id="localidad" name="localidad" />
+        <input type="text" id="localidad" name="localidad" required />
         <div class="error-text" id="localidad-error"></div>
     </div>
     <div class="field">
         <label for="email">Correo electrónico:</label>
-        <input type="email" id="email" name="email" />
+        <input type="email" id="email" name="email" required />
         <div class="error-text" id="email-error"></div>
     </div>
     <div class="field">
         <label for="telefono">Teléfono:</label>
-        <input type="tel" id="telefono" name="telefono" />
+        <input type="tel" id="telefono" name="telefono" required />
         <div class="error-text" id="telefono-error"></div>
     </div>
     <div class="field">
@@ -935,8 +970,11 @@
             isValid = false;
         }
         const cedula = cedulaInput.replace(/\D/g, '');
-        if (cedula.length !== 8) {
-            document.getElementById('ci-error').textContent = 'La cédula debe contener 8 dígitos.';
+        if (!cedulaInput) {
+            document.getElementById('ci-error').textContent = 'La cédula de identidad es obligatoria.';
+            isValid = false;
+        } else if (cedula.length !== 8) {
+            document.getElementById('ci-error').textContent = 'La cédula debe contener exactamente 8 dígitos numéricos.';
             isValid = false;
         }
         if (!nacionalidad) {
@@ -952,41 +990,73 @@
             let edad = hoy.getFullYear() - nacimiento.getFullYear();
             const mes = hoy.getMonth() - nacimiento.getMonth();
             if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
-                edad--;
+              edad--;
             }
-            if (edad < 18 || edad > 110) {
-                document.getElementById('fecha_nacimiento-error').textContent = 'Debe ser mayor de 18 años.';
-                isValid = false;
+            if (edad < 0 || edad > 110) {
+              document.getElementById('fecha_nacimiento-error').textContent = 'La fecha de nacimiento no es válida (edad máxima: 110 años).';
+              isValid = false;
             }
+        }
+        if (!sexo) {
+            document.getElementById('sexo-error').textContent = 'El sexo es obligatorio.';
+            isValid = false;
+        }
+        if (!calle) {
+            document.getElementById('calle-error').textContent = 'La calle es obligatoria.';
+            isValid = false;
+        }
+        if (!puerta) {
+            document.getElementById('num_puer-error').textContent = 'El número de puerta es obligatorio.';
+            isValid = false;
+        } else if (isNaN(puerta) || parseInt(puerta) <= 0) {
+            document.getElementById('num_puer-error').textContent = 'El número de puerta debe ser un valor numérico positivo.';
+            isValid = false;
+        }
+        if (!localidad) {
+            document.getElementById('localidad-error').textContent = 'La localidad es obligatoria.';
+            isValid = false;
+        }
+        if (!email) {
+            document.getElementById('email-error').textContent = 'El correo electrónico es obligatorio.';
+            isValid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            document.getElementById('email-error').textContent = 'El correo ingresado no tiene un formato válido.';
+            isValid = false;
+        }
+        if (!telefonoInput) {
+            document.getElementById('telefono-error').textContent = 'El teléfono es obligatorio.';
+            isValid = false;
+        } else if (telefonoInput.replace(/\D/g, '').length < 7) {
+            document.getElementById('telefono-error').textContent = 'El teléfono debe tener al menos 7 dígitos.';
+            isValid = false;
         }
         
         let passwordErrors = [];
-        if (password.length < 8) {
-            passwordErrors.push('Debe tener al menos 8 caracteres.');
-        }
-        if (!/[0-9]/.test(password)) {
-            passwordErrors.push('Debe incluir un número.');
-        }
-        if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-            passwordErrors.push('Debe incluir un carácter especial.');
+        if (!password) {
+            passwordErrors.push('La contraseña es obligatoria.');
+        } else {
+            if (password.length < 8) {
+                passwordErrors.push('Debe tener al menos 8 caracteres.');
+            }
+            if (!/[0-9]/.test(password)) {
+                passwordErrors.push('Debe incluir un número.');
+            }
+            if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+                passwordErrors.push('Debe incluir un carácter especial.');
+            }
         }
         if (passwordErrors.length > 0) {
             document.getElementById('password-error').textContent = passwordErrors.join(' ');
             isValid = false;
         }
 
-        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            document.getElementById('email-error').textContent = 'El correo no tiene un formato válido.';
-            isValid = false;
-        }
-        if (telefonoInput && telefonoInput.replace(/\D/g, '').length < 7) {
-            document.getElementById('telefono-error').textContent = 'El teléfono debe tener al menos 7 dígitos.';
-            isValid = false;
-        }
-
         if (!isValid) {
             return;
         }
+
+      document.getElementById('form_tutor').style.display = 'none';
+      document.getElementById('verificacion_2fa').style.display = 'block';
+
 
         const data = {
           CI: cedula,
