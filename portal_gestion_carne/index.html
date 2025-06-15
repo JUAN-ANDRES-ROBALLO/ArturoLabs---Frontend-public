@@ -757,24 +757,36 @@ form#form_login {
         </svg>
     </a>
 
-<script>
-  import { login } from "./auth.js";
+<script type="module">
+  import { login } from "./javascript/auth.js";
 
-  document.getElementById("form_login").addEventListener("submit", async function(e) {
-    e.preventDefault();
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("form_login").addEventListener("submit", async function (e) {
+      e.preventDefault();
 
-    const ci = document.getElementById("ci").value.trim();
-    const password = document.getElementById("password").value.trim();
+      const ci = document.getElementById("ci").value.trim();
+      const password = document.getElementById("password").value.trim();
 
-    const ok = await login(ci, password);
-    if (ok) {
-      alert("Inicio de sesión exitoso");
-      window.location.href = "inicio_portal_sin_login.html";
-    } else {
-      alert("Error en el inicio de sesión");
-    }
+      console.log("Intentando login con CI:", ci);
+
+      try {
+        const result = await login(ci, password);
+        console.log("Resultado login:", result);
+          
+        if (result.success) {
+          alert("Inicio de sesión exitoso");
+          window.location.href = "inicio_portal_sin_login.html";
+        } else {
+          alert("Error en el inicio de sesión: " + result.message);
+        }
+      } catch (error) {
+        console.error("Error en la función login:", error);
+        alert("Ocurrió un error inesperado en el inicio de sesión");
+      }
+    });
   });
 </script>
+
 <script>
   document.addEventListener("DOMContentLoaded", function() {
     const scrollTopBtn = document.getElementById("scrollTopBtn");
