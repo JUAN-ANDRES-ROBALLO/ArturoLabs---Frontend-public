@@ -86,12 +86,6 @@
     }
 
 
-    /* Removed main-nav-links CSS as the element is removed */
-
-
-    /* Removed user-menu and dropdown-content CSS as the element is removed */
-
-   
     form#form_tutor,
     div#verificacion_2fa form {
       background-color: #ffffff;
@@ -384,7 +378,6 @@
         justify-content: flex-end;
       }
 
-      /* Removed main-nav-links CSS related to responsive */
     
       form#form_tutor,
       div#verificacion_2fa form {
@@ -435,8 +428,6 @@
         top: 16px;
         right: 80px;
       }
-
-      /* Removed main-nav-links.responsive a CSS related to responsive */
 
       body {
         font-size: 14px;
@@ -643,12 +634,9 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      // Removed user menu icon and dropdown logic entirely
-      // Removed verTodosBtn logic as dropdown is removed
-
       const hamburgerBtn = document.getElementById('hamburgerBtn');
-      const mainMenu = document.getElementById('mainMenu'); // This element is now removed, but keeping a reference might cause issues if not handled. It will be undefined.
-      if (hamburgerBtn && mainMenu) { // This condition will likely be false now
+      const mainMenu = document.getElementById('mainMenu'); 
+      if (hamburgerBtn && mainMenu) { 
         hamburgerBtn.addEventListener('click', function (e) {
           e.stopPropagation();
           mainMenu.classList.toggle('responsive');
