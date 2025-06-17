@@ -61,7 +61,8 @@
     }
 
     .main-nav-links { display: flex; gap: 15px; }
-    .main-nav-links a {
+    .main-nav-links ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 15px;}
+    .main-nav-links ul li a {
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
       color: white;
@@ -71,7 +72,7 @@
       border-radius: 5px;
       transition: background-color 0.2s ease-in-out;
     }
-    .main-nav-links a:hover { background-color: rgba(255,255,255,0.15); }
+    .main-nav-links ul li a:hover { background-color: rgba(255,255,255,0.15); }
 
     .user-menu { position: relative; margin-left: 25px; }
     .user-icon {
@@ -123,6 +124,8 @@
       padding: 8px 0;
       font-size: 0.9em;
       color: #333;
+      list-style: none; /* Added for ul */
+      padding: 0; /* Added for ul */
     }
     .dropdown-body .child {
       padding: 10px 18px;
@@ -472,17 +475,18 @@
         padding: 10px 0;
         z-index: 1000;
       }
-      .main-nav-links.responsive a {
+      .main-nav-links.responsive ul { flex-direction: column; gap: 0; }
+      .main-nav-links.responsive ul li a {
         padding: 12px 20px;
         font-size: 1em;
         text-align: left;
         border-bottom: 1px solid rgba(255,255,255,0.2);
         color: #ffffff;
       }
-      .main-nav-links.responsive a:last-child {
+      .main-nav-links.responsive ul li:last-child a {
         border-bottom: none;
       }
-      .main-nav-links.responsive a:hover {
+      .main-nav-links.responsive ul li a:hover {
         background-color: rgba(255,255,255,0.2);
       }
 
@@ -583,10 +587,12 @@
       </button>
 
       <nav class="main-nav-links" id="mainMenu">
-        <a href="inicio_portal_sin_login.html">Inicio</a>
-        <a href="form_datos.html">Carné</a>
-        <a href="consultas_vacunas.html">Consultas y Vacunas</a>
-        <a href="form_madre.html">Datos del nacimiento</a>
+        <ul>
+          <li><a href="inicio_portal_sin_login.html">Inicio</a></li>
+          <li><a href="form_datos.html">Carné</a></li>
+          <li><a href="consultas_vacunas.html">Consultas y Vacunas</a></li>
+          <li><a href="form_madre.html">Datos del nacimiento</a></li>
+        </ul>
       </nav>
 
       <div class="user-menu">
@@ -596,25 +602,25 @@
             <h4>{{tutorFullName}}</h4>
             <p>CI: {{tutorCI_dropdown}}</p>
           </div>
-          <div class="dropdown-body" style="color:#047B97;">
-            <div class="child">
+          <ul class="dropdown-body" style="color:#047B97;">
+            <li class="child">
               <strong>{{child1FullName}}</strong>
               <span>CI: {{child1CI}} - Edad: {{child1Age}} años</span>
-            </div>
-            <div class="child">
+            </li>
+            <li class="child">
               <strong>{{child2FullName}}</strong>
               <span>CI: {{child2CI}} - Edad: {{child2Age}} años</span>
-            </div>
-            <div class="child">
+            </li>
+            <li class="child">
               <strong>{{child3FullName}}</strong>
               <span>CI: {{child3CI}} - Edad: {{child3Age}} años</span>
-            </div>
-            <div class="child" style="display: none;">
+            </li>
+            <li class="child" style="display: none;">
               <strong>{{child4FullName}}</strong>
               <span>CI: {{child4CI}} - Edad: {{child4Age}} años</span>
-            </div>
+            </li>
             <a href="#" id="verTodosBtn">Ver todos</a>
-          </div>
+          </ul>
           <div class="dropdown-actions">
             <a href="form_tutor.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar otro tutor</a>
             <a href="form_nino.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar niño</a>
