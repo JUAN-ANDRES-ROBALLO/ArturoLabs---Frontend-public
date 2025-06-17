@@ -833,23 +833,7 @@
             <p>CI: {{tutorCI_dropdown}}</p>
           </div>
           <ul class="dropdown-body">
-            <li class="child">
-              <strong>{{child1FullName}}</strong>
-              <span>CI: {{child1CI}} - Edad: {{child1Age}} años</span>
-            </li>
-            <li class="child">
-              <strong>{{child2FullName}}</strong>
-              <span>CI: {{child2CI}} - Edad: {{child2Age}} años</span>
-            </li>
-            <li class="child">
-              <strong>{{child3FullName}}</strong>
-              <span>CI: {{child3CI}} - Edad: {{child3Age}} años</span>
-            </li>
-            <li class="child" style="display: none;">
-              <strong>{{child4FullName}}</strong>
-              <span>CI: {{child4CI}} - Edad: {{child4Age}} años</span>
-            </li>
-            <a href="#" id="verTodosBtn">Ver todos</a>
+            
           </ul>
           <div class="dropdown-actions">
             <a href="form_tutor.html" class="action-bold-link">➕ Agregar otro tutor</a>
@@ -1006,6 +990,14 @@
         </svg>
     </a>
   </footer>
+
+    <script type="module">
+  import { cargarHijos } from './javascript/auth.js';
+
+  document.addEventListener("DOMContentLoaded", () => {
+    cargarHijos();
+  });
+  </script> 
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {

@@ -96,9 +96,9 @@ export async function fetchConToken(url, options = {}) {
 
 
 export async function cargarHijos() {
-  const hijosContainer = document.getElementById("hijosContainer");
+  const hijosContainer = document.querySelector(".dropdown-body");
   if (!hijosContainer) {
-    console.warn("⚠️ No se encontró el contenedor de hijos: #hijosContainer");
+    console.warn("⚠️ No se encontró el contenedor de hijos: .dropdown-body");
     return;
   }
 
@@ -112,39 +112,49 @@ export async function cargarHijos() {
     hijosContainer.innerHTML = "";
 
     if (hijos.length === 0) {
-      hijosContainer.innerHTML = "<p>No se encontraron hijos registrados.</p>";
+      hijosContainer.innerHTML = "<li>No se encontraron hijos registrados.</li>";
       return;
     }
 
     const maxInicial = 3;
-    const mostrarHijos = (cantidad) => {
-      hijosContainer.innerHTML = "";
-      hijos.slice(0, cantidad).forEach((hijo) => {
-        const childDiv = document.createElement("div");
-        childDiv.classList.add("child");
-        childDiv.innerHTML = `
-          <strong>${hijo.full_name}</strong>
-          <span>CI: ${hijo.ci} - Edad: ${hijo.edad} años</span>
-        `;
-        hijosContainer.appendChild(childDiv);
-      });
-    };
 
-    mostrarHijos(maxInicial);
+    hijos.forEach((hijo, index) => {
+      const li = document.createElement("li");
+      li.classList.add("child");
+
+      if (index >= maxInicial) {
+        li.style.display = "none";
+        li.classList.add("extra-child");
+      }
+
+      li.innerHTML = `
+        <strong>${hijo.full_name}</strong>
+        <span>CI: ${hijo.ci} - Edad: ${hijo.edad} años</span>
+      `;
+
+      hijosContainer.appendChild(li);
+    });
 
     if (hijos.length > maxInicial) {
-      const mostrarMasBtn = document.createElement("button");
-      mostrarMasBtn.textContent = "Mostrar más";
-      mostrarMasBtn.classList.add("btn-mostrar-mas");
-      mostrarMasBtn.addEventListener("click", () => {
-        mostrarHijos(hijos.length);
-        mostrarMasBtn.remove();
+      const verTodosBtn = document.createElement("a");
+      verTodosBtn.href = "#";
+      verTodosBtn.id = "verTodosBtn";
+      verTodosBtn.textContent = "Ver todos";
+
+      verTodosBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.querySelectorAll(".extra-child").forEach((li) => {
+          li.style.display = "list-item";
+        });
+        verTodosBtn.remove(); // Ocultar el enlace una vez mostrado
       });
-      hijosContainer.appendChild(mostrarMasBtn);
+
+      hijosContainer.appendChild(verTodosBtn);
     }
 
   } catch (error) {
     console.error("❌ Error al cargar hijos:", error);
-    hijosContainer.innerHTML = "<p>Error al cargar hijos.</p>";
+    hijosContainer.innerHTML = "<li>Error al cargar hijos.</li>";
   }
 }
+
