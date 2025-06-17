@@ -33,12 +33,12 @@
     .header-portal {
       background-color: #047B97;
       color: white;
+      padding: 12px 30px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 30px;
-      position: relative;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: relative;
       z-index: 1000;
     }
  
@@ -86,114 +86,10 @@
     }
 
 
-    .main-nav-links {
-      display: flex;
-      gap: 15px;
-    }
-    .main-nav-links a {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      color: white;
-      font-size: 0.95em;
-      padding: 10px 15px;
-      border-radius: 5px;
-      transition: background-color 0.2s ease-in-out;
-    }
-    .main-nav-links a:hover {
-      background-color: rgba(255, 255, 255, 0.15);
-    }
+    /* Removed main-nav-links CSS as the element is removed */
 
 
-    .user-menu {
-      position: relative;
-      margin-left: 25px;
-    }
-    .user-icon {
-      background-color: white;
-      border: 1px solid #047B97;
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 1em;
-      color: #047B97;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-      z-index: 1100;
-    }
-    .dropdown-content {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: 55px;
-      background-color: #ffffff;
-      min-width: 240px;
-      border-radius: 8px;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-      overflow: hidden;
-      z-index: 1200;
-      border: 1px solid #e0e0e0;
-    }
-    .dropdown-header {
-      background-color: #047B97;
-      color: white;
-      padding: 12px 18px;
-      font-family: 'Montserrat', sans-serif;
-    }
-    .dropdown-header h4 {
-      margin: 0 0 3px 0;
-      font-size: 1.05em;
-      font-weight: 600;
-    }
-    .dropdown-header p {
-      margin: 0;
-      font-size: 0.85em;
-      opacity: 0.9;
-    }
-    .dropdown-body {
-      padding: 8px 0;
-      font-size: 0.9em;
-      color: #333;
-    }
-    .dropdown-body .child {
-      padding: 10px 18px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #eee;
-    }
-    .dropdown-body .child:last-child {
-      border-bottom: none;
-    }
-    #verTodosBtn {
-      display: block;
-      text-align: center;
-      color: #047B97;
-      font-weight: bold;
-      margin-top: 10px;
-      text-decoration: underline;
-      padding: 8px 18px;
-      font-size: 0.9em;
-      font-family: 'Montserrat', sans-serif;
-    }
-    #verTodosBtn:hover {
-      background-color: #f5f5f5;
-    }
-    .dropdown-actions a {
-      display: block;
-      padding: 10px 18px;
-      text-decoration: none;
-      color: #047B97;
-      font-weight: 600;
-      border-top: 1px solid #f0f0f0;
-      font-size: 0.9em;
-      font-family: 'Montserrat', sans-serif;
-    }
-    .dropdown-actions a:hover {
-      background-color: #f5f5f5;
-    }
+    /* Removed user-menu and dropdown-content CSS as the element is removed */
 
    
     form#form_tutor,
@@ -269,6 +165,14 @@
     form button[type="button"]:hover {
       background-color: #036a84;
     }
+    .error-text {
+        color: #D8000C;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 14px;
+        margin-top: 6px;
+        min-height: 1em;
+    }
+
     .page-footer {
       background-color: #1e8197;
       padding: 40px 20px 20px 20px;
@@ -457,14 +361,6 @@
       transform: translateY(0);
     }
 
-    .error-text {
-        color: #D8000C;
-        font-family: 'Segoe UI', Arial, sans-serif;
-        font-size: 14px;
-        margin-top: 6px;
-        min-height: 1em;
-    }
-  
     @media screen and (max-width: 992px) {
       .header-portal {
         flex-direction: column;
@@ -488,47 +384,7 @@
         justify-content: flex-end;
       }
 
-
-      .main-nav-links {
-        display: none;
-      }
-
-      .hamburger {
-        display: flex;
-        position: absolute;
-        top: 16px;
-        right: 80px; 
-      }
-
-      
-      .main-nav-links.responsive {
-        display: flex;
-        position: absolute;
-        top: 100%;          
-        right: 80px;       
-        width: 260px;       
-        flex-direction: column;
-        background-color: #047B97;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-        padding: 10px 0;
-        z-index: 1000;
-      }
-      .main-nav-links.responsive a {
-        padding: 12px 20px;
-        font-size: 1em;
-        text-align: left;
-        border-bottom: 1px solid rgba(255,255,255,0.2);
-        color: #ffffff;
-      }
-      .main-nav-links.responsive a:last-child {
-        border-bottom: none;
-      }
-      .main-nav-links.responsive a:hover {
-        background-color: rgba(255,255,255,0.2);
-      }
-
+      /* Removed main-nav-links CSS related to responsive */
     
       form#form_tutor,
       div#verificacion_2fa form {
@@ -580,25 +436,7 @@
         right: 80px;
       }
 
-
-      .main-nav-links.responsive {
-        display: flex;
-        position: absolute;
-        top: 100%;
-        right: 80px;
-        width: 260px;
-        flex-direction: column;
-        background-color: #047B97;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-        padding: 10px 0;
-        z-index: 1000;
-      }
-      .main-nav-links.responsive a {
-        padding: 12px 15px;
-        color: #ffffff;
-      }
+      /* Removed main-nav-links.responsive a CSS related to responsive */
 
       body {
         font-size: 14px;
@@ -645,54 +483,7 @@
     </div>
 
     <div class="header-right-section">
-      <button class="hamburger" id="hamburgerBtn" aria-label="Menú móvil">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </button>
-
-      <nav class="main-nav-links" id="mainMenu">
-        <a href="inicio_portal_sin_login.html">Inicio</a>
-        <a href="form_datos.html">Carné</a>
-        <a href="consultas_vacunas.html">Consultas y Vacunas</a>
-        <a href="form_madre.html">Datos del nacimiento</a>
-      </nav>
-
-      <div class="user-menu">
-        <button class="user-icon" id="userIcon" title="Menú de usuario">UI</button>
-        <div class="dropdown-content" id="userDropdown">
-          <div class="dropdown-header">
-            <h4>{{tutorFullName}}</h4>
-            <p>CI: {{tutorCI_dropdown}}</p>
-          </div>
-          <div class="dropdown-body">
-            <div class="child">
-              <strong>{{child1FullName}}</strong>
-              <span>CI: {{child1CI}} – Edad: {{child1Age}} años</span>
-            </div>
-            <div class="child">
-              <strong>{{child2FullName}}</strong>
-              <span>CI: {{child2CI}} – Edad: {{child2Age}} años</span>
-            </div>
-            <div class="child">
-              <strong>{{child3FullName}}</strong>
-              <span>CI: {{child3CI}} – Edad: {{child3Age}} años</span>
-            </div>
-            <div class="child" style="display: none;">
-              <strong>{{child4FullName}}</strong>
-              <span>CI: {{child4CI}} – Edad: {{child4Age}} años</span>
-            </div>
-            <a href="#" id="verTodosBtn">Ver todos</a>
-          </div>
-          <div class="dropdown-actions">
-            <a href="form_tutor.html">➕ Agregar otro tutor</a>
-            <a href="form_nino.html">➕ Agregar niño</a>
-            <a href="perfil_tutor.html" target="_blank">Ver perfil completo</a>
-            <a href="#">Cerrar sesión</a>
-          </div>
-        </div>
       </div>
-    </div>
   </header>
 
   <form id="form_tutor" novalidate>
@@ -852,81 +643,12 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const icon = document.getElementById('userIcon');
-      const dropdown = document.getElementById('userDropdown');
-      if (icon && dropdown) {
-        icon.addEventListener('click', function (e) {
-          e.stopPropagation();
-          dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
-        });
-        document.addEventListener('click', function (e) {
-          if (dropdown && !e.target.closest('.user-menu')) {
-            dropdown.style.display = 'none';
-          }
-        });
-      }
-
-      const verBtn = document.getElementById('verTodosBtn');
-      const childrenInDropdown = dropdown
-        ? Array.from(dropdown.querySelectorAll('.dropdown-body .child'))
-        : [];
-      let expanded = false;
-      function applyBorders() {
-        if (!dropdown) return;
-        childrenInDropdown.forEach((el, index) => {
-          el.style.borderBottom = '1px solid #eee';
-        });
-        if (expanded) {
-          if (childrenInDropdown.length > 0) {
-            childrenInDropdown[childrenInDropdown.length - 1].style.borderBottom = 'none';
-          }
-        } else {
-          if (childrenInDropdown.length > 3) {
-            childrenInDropdown[2].style.borderBottom = 'none';
-            for (let i = 3; i < childrenInDropdown.length; i++) {
-              childrenInDropdown[i].style.borderBottom = '1px solid #eee';
-            }
-          } else if (childrenInDropdown.length > 0) {
-            childrenInDropdown[childrenInDropdown.length - 1].style.borderBottom = 'none';
-          }
-        }
-      }
-      function colapsar() {
-        if (!dropdown) return;
-        childrenInDropdown.forEach((el, i) => {
-          el.style.display = i < 3 ? 'block' : 'none';
-        });
-        if (verBtn) verBtn.textContent = 'Ver todos';
-        expanded = false;
-        applyBorders();
-      }
-      function expandir() {
-        if (!dropdown) return;
-        childrenInDropdown.forEach((el) => {
-          el.style.display = 'block';
-        });
-        if (verBtn) verBtn.textContent = 'Ver menos';
-        expanded = true;
-        applyBorders();
-      }
-      if (verBtn) {
-        if (childrenInDropdown.length > 3) {
-          colapsar();
-          verBtn.style.display = 'block';
-        } else {
-          verBtn.style.display = 'none';
-          applyBorders();
-          expanded = false;
-        }
-        verBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          expanded ? colapsar() : expandir();
-        });
-      }
+      // Removed user menu icon and dropdown logic entirely
+      // Removed verTodosBtn logic as dropdown is removed
 
       const hamburgerBtn = document.getElementById('hamburgerBtn');
-      const mainMenu = document.getElementById('mainMenu');
-      if (hamburgerBtn && mainMenu) {
+      const mainMenu = document.getElementById('mainMenu'); // This element is now removed, but keeping a reference might cause issues if not handled. It will be undefined.
+      if (hamburgerBtn && mainMenu) { // This condition will likely be false now
         hamburgerBtn.addEventListener('click', function (e) {
           e.stopPropagation();
           mainMenu.classList.toggle('responsive');
@@ -1156,4 +878,3 @@
     });
   </script>
 </body>
-</html>
