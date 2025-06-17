@@ -93,3 +93,58 @@ export async function fetchConToken(url, options = {}) {
 
   return response;
 }
+
+
+export async function cargarHijos() {
+  const hijosContainer = document.getElementById("hijosContainer");
+  if (!hijosContainer) {
+    console.warn("⚠️ No se encontró el contenedor de hijos: #hijosContainer");
+    return;
+  }
+
+  try {
+    const response = await fetchConToken("http://localhost:8000/api/hijos/");
+    if (!response.ok) {
+      throw new Error("No se pudo obtener la información de los hijos.");
+    }
+
+    const hijos = await response.json();
+    hijosContainer.innerHTML = "";
+
+    if (hijos.length === 0) {
+      hijosContainer.innerHTML = "<p>No se encontraron hijos registrados.</p>";
+      return;
+    }
+
+    const maxInicial = 3;
+    const mostrarHijos = (cantidad) => {
+      hijosContainer.innerHTML = "";
+      hijos.slice(0, cantidad).forEach((hijo) => {
+        const childDiv = document.createElement("div");
+        childDiv.classList.add("child");
+        childDiv.innerHTML = `
+          <strong>${hijo.full_name}</strong>
+          <span>CI: ${hijo.ci} - Edad: ${hijo.edad} años</span>
+        `;
+        hijosContainer.appendChild(childDiv);
+      });
+    };
+
+    mostrarHijos(maxInicial);
+
+    if (hijos.length > maxInicial) {
+      const mostrarMasBtn = document.createElement("button");
+      mostrarMasBtn.textContent = "Mostrar más";
+      mostrarMasBtn.classList.add("btn-mostrar-mas");
+      mostrarMasBtn.addEventListener("click", () => {
+        mostrarHijos(hijos.length);
+        mostrarMasBtn.remove();
+      });
+      hijosContainer.appendChild(mostrarMasBtn);
+    }
+
+  } catch (error) {
+    console.error("❌ Error al cargar hijos:", error);
+    hijosContainer.innerHTML = "<p>Error al cargar hijos.</p>";
+  }
+}
