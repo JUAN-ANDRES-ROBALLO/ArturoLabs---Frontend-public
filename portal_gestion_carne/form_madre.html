@@ -61,7 +61,8 @@
   }
 
   .main-nav-links { display: flex; gap: 15px; }
-  .main-nav-links a {
+  .main-nav-links ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 15px;}
+  .main-nav-links ul li a {
     font-family: 'Montserrat', sans-serif;
     font-weight: 600;
     color: white;
@@ -71,7 +72,7 @@
     border-radius: 5px;
     transition: background-color 0.2s ease-in-out;
   }
-  .main-nav-links a:hover { background-color: rgba(255,255,255,0.15); }
+  .main-nav-links ul li a:hover { background-color: rgba(255,255,255,0.15); }
 
   .user-menu { position: relative; margin-left: 25px; }
   .user-icon {
@@ -123,6 +124,8 @@
     padding: 8px 0;
     font-size: 0.9em;
     color: #333;
+    list-style: none; /* Added for ul */
+    padding: 0; /* Added for ul */
   }
   .dropdown-body .child {
     padding: 10px 18px;
@@ -560,17 +563,18 @@
       padding: 10px 0;
       z-index: 1000;
     }
-    .main-nav-links.responsive a {
+    .main-nav-links.responsive ul { flex-direction: column; gap: 0; }
+    .main-nav-links.responsive ul li a {
       padding: 12px 20px;
       font-size: 1em;
       text-align: left;
       border-bottom: 1px solid rgba(255,255,255,0.2);
       color: #ffffff;
     }
-    .main-nav-links.responsive a:last-child {
+    .main-nav-links.responsive ul li:last-child a {
       border-bottom: none;
     }
-    .main-nav-links.responsive a:hover {
+    .main-nav-links.responsive ul li a:hover {
       background-color: rgba(255,255,255,0.2);
     }
 
@@ -691,10 +695,12 @@
       </button>
 
       <nav class="main-nav-links" id="mainMenu">
-        <a href="inicio_portal_sin_login.html">Inicio</a>
-        <a href="form_datos.html">Carné</a>
-        <a href="consultas_vacunas.html">Consultas y Vacunas</a>
-        <a href="form_madre.html">Datos del nacimiento</a>
+        <ul>
+          <li><a href="inicio_portal_sin_login.html">Inicio</a></li>
+          <li><a href="form_datos.html">Carné</a></li>
+          <li><a href="consultas_vacunas.html">Consultas y Vacunas</a></li>
+          <li><a href="form_madre.html">Datos del nacimiento</a></li>
+        </ul>
       </nav>
 
       <div class="user-menu">
@@ -704,25 +710,25 @@
             <h4>{{tutorFullName}}</h4>
             <p>CI: {{tutorCI_dropdown}}</p>
           </div>
-          <div class="dropdown-body" style="color:#047B97;">
-            <div class="child">
+          <ul class="dropdown-body" style="color:#047B97;">
+            <li class="child">
               <strong>{{child1FullName}}</strong>
               <span>CI: {{child1CI}} - Edad: {{child1Age}} años</span>
-            </div>
-            <div class="child">
+            </li>
+            <li class="child">
               <strong>{{child2FullName}}</strong>
               <span>CI: {{child2CI}} - Edad: {{child2Age}} años</span>
-            </div>
-            <div class="child">
+            </li>
+            <li class="child">
               <strong>{{child3FullName}}</strong>
               <span>CI: {{child3CI}} - Edad: {{child3Age}} años</span>
-            </div>
-            <div class="child" style="display: none;">
+            </li>
+            <li class="child" style="display: none;">
               <strong>{{child4FullName}}</strong>
               <span>CI: {{child4CI}} - Edad: {{child4Age}} años</span>
-            </div>
+            </li>
             <a href="#" id="verTodosBtn">Ver todos</a>
-          </div>
+          </ul>
           <div class="dropdown-actions">
             <a href="form_tutor.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar otro tutor</a>
             <a href="form_nino.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar niño</a>
@@ -735,93 +741,101 @@
   </header>
 
   <form id="form_neonatal" action="api/generate/form-madre/" method="POST" >
-    <h2>Datos del embarazo y parto</h2>
-    <div class="field" style="margin-top: 25px;">
-      <label for="ci_busqueda">Buscar por cédula del niño:</label>
-      <input type="text" id="ci_busqueda" placeholder="Ej: 12345678" name="ci_busqueda_madre">
-      <button type="button" id="btn_buscar_datos">Visualizar datos</button>
-    </div>
+    <section>
+      <h2>Datos del embarazo y parto</h2>
+      <div class="field" style="margin-top: 25px;">
+        <label for="ci_busqueda">Buscar por cédula del niño:</label>
+        <input type="text" id="ci_busqueda" placeholder="Ej: 12345678" name="ci_busqueda_madre">
+        <button type="button" id="btn_buscar_datos">Visualizar datos</button>
+      </div>
 
-    <div class="field">
-      <div class="radio-group">
-        <span class="radio-group-label">Múltiple:</span>
-        <input type="radio" name="multiple" id="multiple_si" value="si"><label for="multiple_si">Sí</label>
-        <input type="radio" name="multiple" id="multiple_no" value="no"><label for="multiple_no">No</label>
+      <div class="field">
+        <div class="radio-group">
+          <span class="radio-group-label">Múltiple:</span>
+          <input type="radio" name="multiple" id="multiple_si" value="si"><label for="multiple_si">Sí</label>
+          <input type="radio" name="multiple" id="multiple_no" value="no"><label for="multiple_no">No</label>
+        </div>
       </div>
-    </div>
-    <div class="field">
-      <label for="nro_controles">Nº de controles prenatales:</label>
-      <input type="number" id="nro_controles" name="nro_controles">
-    </div>
+      <div class="field">
+        <label for="nro_controles">Nº de controles prenatales:</label>
+        <input type="number" id="nro_controles" name="nro_controles">
+      </div>
+    </section>
 
-    <h2>Enfermedades de transmisión</h2>
-    <div class="field">
-      <div class="radio-group">
-        <span class="radio-group-label">ITS:</span>
-        <input type="radio" name="its" id="its_si" value="si"><label for="its_si">Sí</label>
-        <input type="radio" name="its" id="its_no" value="no"><label for="its_no">No</label>
+    <section>
+      <h2>Enfermedades de transmisión</h2>
+      <div class="field">
+        <div class="radio-group">
+          <span class="radio-group-label">ITS:</span>
+          <input type="radio" name="its" id="its_si" value="si"><label for="its_si">Sí</label>
+          <input type="radio" name="its" id="its_no" value="no"><label for="its_no">No</label>
+        </div>
       </div>
-    </div>
-    <div class="field">
-      <label for="resultado_its">Resultado:</label>
-      <input type="text" id="resultado_its" name="resultado_its">
-    </div>
-    <div class="field">
-      <label for="tratamiento_its">Tratamiento:</label>
-      <input type="text" id="tratamiento_its" name="tratamiento_its">
-    </div>
+      <div class="field">
+        <label for="resultado_its">Resultado:</label>
+        <input type="text" id="resultado_its" name="resultado_its">
+      </div>
+      <div class="field">
+        <label for="tratamiento_its">Tratamiento:</label>
+        <input type="text" id="tratamiento_its" name="tratamiento_its">
+      </div>
+    </section>
 
-    <h2>Tipo de parto</h2>
-    <div class="field">
-      <div class="radio-group">
-        <span class="radio-group-label">Vaginal:</span>
-        <input type="radio" name="vaginal" id="vaginal_si" value="si"><label for="vaginal_si">Sí</label>
-        <input type="radio" name="vaginal" id="vaginal_no" value="no"><label for="vaginal_no">No</label>
+    <section>
+      <h2>Tipo de parto</h2>
+      <div class="field">
+        <div class="radio-group">
+          <span class="radio-group-label">Vaginal:</span>
+          <input type="radio" name="vaginal" id="vaginal_si" value="si"><label for="vaginal_si">Sí</label>
+          <input type="radio" name="vaginal" id="vaginal_no" value="no"><label for="vaginal_no">No</label>
+        </div>
       </div>
-    </div>
-    <div class="field">
-      <div class="radio-group">
-        <span class="radio-group-label">Cesárea:</span>
-        <input type="radio" name="cesarea" id="cesarea_si" value="si"><label for="cesarea_si">Sí</label>
-        <input type="radio" name="cesarea" id="cesarea_no" value="no"><label for="cesarea_no">No</label>
+      <div class="field">
+        <div class="radio-group">
+          <span class="radio-group-label">Cesárea:</span>
+          <input type="radio" name="cesarea" id="cesarea_si" value="si"><label for="cesarea_si">Sí</label>
+          <input type="radio" name="cesarea" id="cesarea_no" value="no"><label for="cesarea_no">No</label>
+        </div>
       </div>
-    </div>
-    <div class="field">
-      <div class="radio-group">
-        <span class="radio-group-label">Institucional:</span>
-        <input type="radio" name="institucional" id="institucional_si" value="si"><label for="institucional_si">Sí</label>
-        <input type="radio" name="institucional" id="institucional_no" value="no"><label for="institucional_no">No</label>
+      <div class="field">
+        <div class="radio-group">
+          <span class="radio-group-label">Institucional:</span>
+          <input type="radio" name="institucional" id="institucional_si" value="si"><label for="institucional_si">Sí</label>
+          <input type="radio" name="institucional" id="institucional_no" value="no"><label for="institucional_no">No</label>
+        </div>
       </div>
-    </div>
-    <div class="field">
-      <label for="otro_tipo">Otro tipo de parto:</label>
-      <input type="text" id="otro_tipo" name="otro_tipo">
-    </div>
+      <div class="field">
+        <label for="otro_tipo">Otro tipo de parto:</label>
+        <input type="text" id="otro_tipo" name="otro_tipo">
+      </div>
+    </section>
 
-    <h2>Acompañamiento durante el parto</h2>
-    <div class="field">
-      <div class="radio-group">
-        <span class="radio-group-label">Acompañamiento:</span>
-        <input type="radio" name="acomp" id="acomp_si" value="si"><label for="acomp_si">Sí</label>
-        <input type="radio" name="acomp" id="acomp_no" value="no"><label for="acomp_no">No</label>
+    <section>
+      <h2>Acompañamiento durante el parto</h2>
+      <div class="field">
+        <div class="radio-group">
+          <span class="radio-group-label">Acompañamiento:</span>
+          <input type="radio" name="acomp" id="acomp_si" value="si"><label for="acomp_si">Sí</label>
+          <input type="radio" name="acomp" id="acomp_no" value="no"><label for="acomp_no">No</label>
+        </div>
       </div>
-    </div>
-    <div class="field">
-      <label for="acomp_nom">Nombre del acompañante:</label>
-      <input type="text" id="acomp_nom" name="acomp_nom">
-    </div>
-    <div class="field">
-      <label for="acomp_ap">Apellido del acompañante:</label>
-      <input type="text" id="acomp_ap" name="acomp_ap">
-    </div>
-    <div class="field">
-      <label for="edad_gestacional">Edad gestacional (semanas):</label>
-      <input type="number" id="edad_gestacional" name="edad_gestacional">
-    </div>
-    <div class="field">
-      <label for="peso_nacer">Peso al nacer (g):</label>
-      <input type="number" id="peso_nacer" name="peso_nacer">
-    </div>
+      <div class="field">
+        <label for="acomp_nom">Nombre del acompañante:</label>
+        <input type="text" id="acomp_nom" name="acomp_nom">
+      </div>
+      <div class="field">
+        <label for="acomp_ap">Apellido del acompañante:</label>
+        <input type="text" id="acomp_ap" name="acomp_ap">
+      </div>
+      <div class="field">
+        <label for="edad_gestacional">Edad gestacional (semanas):</label>
+        <input type="number" id="edad_gestacional" name="edad_gestacional">
+      </div>
+      <div class="field">
+        <label for="peso_nacer">Peso al nacer (g):</label>
+        <input type="number" id="peso_nacer" name="peso_nacer">
+      </div>
+    </section>
     <button type="button" id="btnEnviar">Visualizar datos</button>
   </form>
 
