@@ -829,8 +829,7 @@
         <button class="user-icon" id="userIcon" title="Menú de usuario">UI</button>
         <div class="dropdown-content" id="userDropdown">
           <div class="dropdown-header">
-            <h4>{{tutorFullName}}</h4>
-            <p>CI: {{tutorCI_dropdown}}</p>
+            <!-- El contenido se va a llenar dinámicamente -->
           </div>
           <ul class="dropdown-body">
             
@@ -838,8 +837,8 @@
           <div class="dropdown-actions">
             <a href="form_tutor.html" class="action-bold-link">➕ Agregar otro tutor</a>
             <a href="form_nino.html" class="action-bold-link">➕ Agregar niño</a>
-            <a href="perfil_tutor.html" target="_blank">Ver perfil completo</a>
-            <a href="#">Cerrar sesión</a>
+            <a href="perfil_tutor.html" >Ver perfil completo</a>
+            <a href="#" id="cerrarSesionBtn">Cerrar sesión</a>
           </div>
         </div>
       </div>
@@ -991,13 +990,28 @@
     </a>
   </footer>
 
-    <script type="module">
-  import { cargarHijos } from './javascript/auth.js';
+  <script type="module">
+    import { cargarHijos, cargarTutor } from './javascript/auth.js';
 
-  document.addEventListener("DOMContentLoaded", () => {
-    cargarHijos();
-  });
-  </script> 
+    document.addEventListener("DOMContentLoaded", () => {
+      cargarHijos();
+      cargarTutor();
+    });
+
+    import { logout } from './javascript/auth.js';
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const cerrarSesionBtn = document.getElementById("cerrarSesionBtn");
+      if (cerrarSesionBtn) {
+        cerrarSesionBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          logout();
+          window.location.href = "index.html"; // redirige al inicio
+        });
+      }
+    });
+
+  </script>
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {

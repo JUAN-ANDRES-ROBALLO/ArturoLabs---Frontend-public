@@ -707,33 +707,16 @@
         <button class="user-icon" id="userIcon" title="Menú de usuario">UI</button>
         <div class="dropdown-content" id="userDropdown">
           <div class="dropdown-header">
-            <h4>{{tutorFullName}}</h4>
-            <p>CI: {{tutorCI_dropdown}}</p>
+            
           </div>
           <ul class="dropdown-body" style="color:#047B97;">
-            <li class="child">
-              <strong>{{child1FullName}}</strong>
-              <span>CI: {{child1CI}} - Edad: {{child1Age}} años</span>
-            </li>
-            <li class="child">
-              <strong>{{child2FullName}}</strong>
-              <span>CI: {{child2CI}} - Edad: {{child2Age}} años</span>
-            </li>
-            <li class="child">
-              <strong>{{child3FullName}}</strong>
-              <span>CI: {{child3CI}} - Edad: {{child3Age}} años</span>
-            </li>
-            <li class="child" style="display: none;">
-              <strong>{{child4FullName}}</strong>
-              <span>CI: {{child4CI}} - Edad: {{child4Age}} años</span>
-            </li>
-            <a href="#" id="verTodosBtn">Ver todos</a>
+            
           </ul>
           <div class="dropdown-actions">
             <a href="form_tutor.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar otro tutor</a>
             <a href="form_nino.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar niño</a>
-            <a href="perfil_tutor.html" target="_blank">Ver perfil completo</a>
-            <a href="#">Cerrar sesión</a>
+            <a href="perfil_tutor.html" >Ver perfil completo</a>
+            <a href="#" id="cerrarSesionBtn">Cerrar sesión</a>
           </div>
         </div>
       </div>
@@ -912,6 +895,30 @@
         <path d="M12 4l-8 8h5v6h6v-6h5z" />
       </svg>
   </a>
+
+
+  <script type="module">
+    import { cargarHijos, cargarTutor } from './javascript/auth.js';
+
+    document.addEventListener("DOMContentLoaded", () => {
+      cargarHijos();
+      cargarTutor();
+    });
+
+    import { logout } from './javascript/auth.js';
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const cerrarSesionBtn = document.getElementById("cerrarSesionBtn");
+      if (cerrarSesionBtn) {
+        cerrarSesionBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          logout();
+          window.location.href = "index.html"; // redirige al inicio
+        });
+      }
+    });
+
+  </script>
 
   <script>
   document.addEventListener("DOMContentLoaded", function () {

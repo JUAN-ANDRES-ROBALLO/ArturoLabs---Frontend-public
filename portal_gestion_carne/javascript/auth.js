@@ -158,3 +158,30 @@ export async function cargarHijos() {
   }
 }
 
+export async function cargarTutor() {
+  const header = document.querySelector(".dropdown-header");
+  if (!header) {
+    console.warn("⚠️ No se encontró el contenedor del tutor: .dropdown-header");
+    return;
+  }
+
+  try {
+    const response = await fetchConToken("http://localhost:8000/api/tutorDatos/");
+    if (!response.ok) {
+      throw new Error("No se pudo obtener la información del tutor.");
+    }
+
+    const tutor = await response.json();
+
+    header.innerHTML = `
+      <h4>${tutor.full_name}</h4>
+      <p>CI: ${tutor.ci}</p>
+    `;
+  } catch (error) {
+    console.error("❌ Error al cargar tutor:", error);
+    header.innerHTML = `
+      <h4>Error al cargar</h4>
+      <p>CI: —</p>
+    `;
+  }
+}
