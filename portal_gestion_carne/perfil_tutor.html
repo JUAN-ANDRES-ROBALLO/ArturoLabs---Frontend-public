@@ -375,19 +375,8 @@
             <th style="text-align: center;">Acciones</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td data-label="Nombres">{{childInTable1Nombres}}</td>
-            <td data-label="Apellidos">{{childInTable1Apellidos}}</td>
-            <td data-label="Cédula de Identidad">{{childInTable1CI}}</td>
-            <td data-label="Fecha de Nacimiento">{{childInTable1FechaNac}}</td>
-            <td data-label="Acciones" class="actions-cell"><a href="#">Ver Carné</a></td>
-          </tr>
-          <tr>
-            <td colspan="5" style="text-align:center; padding: 20px; font-style: italic; background-color: #eaf6fb; color: #555;">
-              (Fin de la lista o No hay más niños registrados)
-            </td>
-          </tr>
+        <tbody id="tablaHijosBody">
+          <!-- El contenido se va a llenar dinámicamente -->
         </tbody>
       </table>
     </section>
@@ -488,6 +477,19 @@
       }
     });
 
+  </script>
+
+
+
+
+  <script type="module">
+    import { cargarPerfilTutor } from './javascript/perfil_tutor.js';
+    import { cargarTablaHijos } from './javascript/perfil_tutor.js';
+
+    document.addEventListener("DOMContentLoaded", () => {
+      cargarPerfilTutor();
+      cargarTablaHijos();
+    });
   </script>
 
   <script>
