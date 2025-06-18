@@ -330,33 +330,16 @@
         <button class="user-icon" id="userIcon" title="Menú de usuario">UI</button>
         <div class="dropdown-content" id="userDropdown">
           <div class="dropdown-header">
-            <h4 id="dropdownUserName">{{tutorFullName}}</h4>
-            <p id="dropdownUserCI">CI: {{tutorCI_dropdown}}</p>
+            
           </div>
           <ul class="dropdown-body" style="color:#047B97;">
-            <li class="child">
-              <strong>{{child1FullName}}</strong>
-              <span>CI: {{child1CI}} - Edad: {{child1Age}} años</span>
-            </li>
-            <li class="child">
-              <strong>{{child2FullName}}</strong>
-              <span>CI: {{child2CI}} - Edad: {{child2Age}} años</span>
-            </li>
-            <li class="child">
-              <strong>{{child3FullName}}</strong>
-              <span>CI: {{child3CI}} - Edad: {{child3Age}} años</span>
-            </li>
-            <li class="child">
-              <strong>{{child4FullName}}</strong>
-              <span>CI: {{child4CI}} - Edad: {{child4Age}} años</span>
-            </li>
-            <a href="#" id="verTodosBtn">Ver todos</a>
+            
           </ul>
           <div class="dropdown-actions">
             <a href="form_tutor.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar otro tutor</a>
             <a href="form_nino.html" style="font-weight: bold; color: #047B97; text-decoration: none;">➕ Agregar niño</a>
             <a href="perfil_tutor.html">Ver perfil completo</a>
-            <a href="#">Cerrar sesión</a>
+            <a href="#" id="cerrarSesionBtn">Cerrar sesión</a>
           </div>
         </div>
       </div>
@@ -392,19 +375,8 @@
             <th style="text-align: center;">Acciones</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td data-label="Nombres">{{childInTable1Nombres}}</td>
-            <td data-label="Apellidos">{{childInTable1Apellidos}}</td>
-            <td data-label="Cédula de Identidad">{{childInTable1CI}}</td>
-            <td data-label="Fecha de Nacimiento">{{childInTable1FechaNac}}</td>
-            <td data-label="Acciones" class="actions-cell"><a href="#">Ver Carné</a></td>
-          </tr>
-          <tr>
-            <td colspan="5" style="text-align:center; padding: 20px; font-style: italic; background-color: #eaf6fb; color: #555;">
-              (Fin de la lista o No hay más niños registrados)
-            </td>
-          </tr>
+        <tbody id="tablaHijosBody">
+          <!-- El contenido se va a llenar dinámicamente -->
         </tbody>
       </table>
     </section>
@@ -483,6 +455,42 @@
         </svg>
     </a>
   </footer>
+
+  <script type="module">
+    import { cargarHijos, cargarTutor } from './javascript/auth.js';
+
+    document.addEventListener("DOMContentLoaded", () => {
+      cargarHijos();
+      cargarTutor();
+    });
+
+    import { logout } from './javascript/auth.js';
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const cerrarSesionBtn = document.getElementById("cerrarSesionBtn");
+      if (cerrarSesionBtn) {
+        cerrarSesionBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          logout();
+          window.location.href = "index.html"; // redirige al inicio
+        });
+      }
+    });
+
+  </script>
+
+
+
+
+  <script type="module">
+    import { cargarPerfilTutor } from './javascript/perfil_tutor.js';
+    import { cargarTablaHijos } from './javascript/perfil_tutor.js';
+
+    document.addEventListener("DOMContentLoaded", () => {
+      cargarPerfilTutor();
+      cargarTablaHijos();
+    });
+  </script>
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
