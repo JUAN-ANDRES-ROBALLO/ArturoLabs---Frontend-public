@@ -60,7 +60,7 @@ export async function cargarTablaHijos() {
           <br>
           <a href="consultas_vacunas.html?ci=${hijo.ci}">Ver Consultas y Vacunas</a>
           <br>
-          <a href="form_madre.html?ci=${hijo.ci}">Ver Datos del embarazo</a>
+          <a href="form_madre.html?ci=${hijo.ci}">Ver Datos del nacimiento</a>
         </td>
       `;
       tbody.appendChild(tr);
