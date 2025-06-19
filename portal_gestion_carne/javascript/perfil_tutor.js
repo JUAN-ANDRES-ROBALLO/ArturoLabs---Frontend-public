@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8000/api"; // Ajusta la URL según sea necesario
+const API_URL = "http://localhost:8000/api"; 
 
 import { fetchConToken } from "./auth.js";
 
@@ -37,7 +37,7 @@ export async function cargarTablaHijos() {
     if (!response.ok) throw new Error("No se pudo obtener la información de los hijos.");
 
     const hijos = await response.json();
-    tbody.innerHTML = ""; // Limpia tabla
+    tbody.innerHTML = ""; 
 
     if (hijos.length === 0) {
       const tr = document.createElement("tr");
@@ -57,12 +57,15 @@ export async function cargarTablaHijos() {
         <td data-label="Fecha de Nacimiento">${hijo.fecha_nac || "—"}</td>
         <td data-label="Acciones" class="actions-cell">
           <a href="form_datos.html?ci=${hijo.ci}">Ver Carné</a>
+          <br>
+          <a href="consultas_vacunas.html?ci=${hijo.ci}">Ver Consultas y Vacunas</a>
+          <br>
+          <a href="form_madre.html?ci=${hijo.ci}">Ver Datos del embarazo</a>
         </td>
       `;
       tbody.appendChild(tr);
     });
 
-    // Fila de cierre al final
     const trFinal = document.createElement("tr");
     trFinal.innerHTML = `<td colspan="5" style="text-align:center; padding: 20px; font-style: italic; background-color: #eaf6fb; color: #555;">
                           (Fin de la lista)
