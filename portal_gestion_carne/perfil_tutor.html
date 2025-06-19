@@ -321,10 +321,8 @@
       <nav class="main-nav-links" id="mainMenu">
         <ul>
           <li><a href="inicio_portal_sin_login.html">Inicio</a></li>
-          <li><a href="form_datos.html">Carné</a></li>
-          <li><a href="consultas_vacunas.html">Consultas y Vacunas</a></li>
-          <li><a href="form_madre.html">Datos del nacimiento</a></li>
-        </ul>
+          <li><a href="perfil_tutor.html">Niños a Cargo</a></li>
+          </ul>
       </nav>
       <div class="user-menu">
         <button class="user-icon" id="userIcon" title="Menú de usuario">UI</button>
@@ -376,8 +374,7 @@
           </tr>
         </thead>
         <tbody id="tablaHijosBody">
-          <!-- El contenido se va a llenar dinámicamente -->
-        </tbody>
+          </tbody>
       </table>
     </section>
   </div>
@@ -458,10 +455,12 @@
 
   <script type="module">
     import { cargarHijos, cargarTutor } from './javascript/auth.js';
+    import { updateMainMenu } from './javascript/menuhandler.js'; 
 
     document.addEventListener("DOMContentLoaded", () => {
       cargarHijos();
       cargarTutor();
+      updateMainMenu(); 
     });
 
     import { logout } from './javascript/auth.js';
@@ -472,15 +471,14 @@
         cerrarSesionBtn.addEventListener("click", (e) => {
           e.preventDefault();
           logout();
-          window.location.href = "index.html"; // redirige al inicio
+          localStorage.removeItem('selectedChildCI'); 
+          localStorage.removeItem('selectedChildName'); 
+          window.location.href = "index.html"; 
         });
       }
     });
 
   </script>
-
-
-
 
   <script type="module">
     import { cargarPerfilTutor } from './javascript/perfil_tutor.js';
