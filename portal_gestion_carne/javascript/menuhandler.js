@@ -6,11 +6,15 @@ export function updateMainMenu() {
   const childSpecificItems = mainMenuUl.querySelectorAll('.child-specific-menu-item');
   childSpecificItems.forEach(item => item.remove());
 
-  let ninosACargoLi = mainMenuUl.querySelector('a[href="perfil_tutor.html"]').parentNode;
-  if (!ninosACargoLi) {
-      ninosACargoLi = document.createElement('li');
-      ninosACargoLi.innerHTML = `<a href="perfil_tutor.html">Niños a Cargo</a>`;
-      mainMenuUl.appendChild(ninosACargoLi);
+  let ninosACargoLink = mainMenuUl.querySelector('a[href="perfil_tutor.html"]');
+  if (ninosACargoLink && ninosACargoLink.parentNode.tagName !== 'LI') {
+      const li = document.createElement('li');
+      ninosACargoLink.parentNode.insertBefore(li, ninosACargoLink);
+      li.appendChild(ninosACargoLink);
+  } else if (!ninosACargoLink) {
+      const li = document.createElement('li');
+      li.innerHTML = `<a href="perfil_tutor.html">Niños a Cargo</a>`;
+      mainMenuUl.appendChild(li);
   }
 
   if (selectedChildCI) {
