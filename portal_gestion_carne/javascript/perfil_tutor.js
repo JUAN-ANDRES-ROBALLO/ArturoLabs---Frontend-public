@@ -80,8 +80,7 @@ export async function cargarTablaHijos() {
         localStorage.setItem('selectedChildCI', childCI);
         localStorage.setItem('selectedChildName', `${childName} ${childLastName}`);
 
-        updateMainMenu(); // Opcional: para que el menú se actualice en la misma página de perfil antes de la redirección.
-                          // De todas formas, se actualizará al cargar form_datos.html
+        updateMainMenu(); 
 
         window.location.href = `form_datos.html?ci=${childCI}`;
       });
