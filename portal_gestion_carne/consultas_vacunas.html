@@ -463,7 +463,7 @@
     }
     #healthTable th,
     #healthTable td {
-      width: 11.11%;
+      width: 7.7%;
       border: 1px solid #dee2e6;
       vertical-align: middle;
       text-align: center;
@@ -486,7 +486,7 @@
       padding: 10px 5px;
       line-height: 1.2;
       vertical-align: middle;
-      width: 11.11%;
+      width: 7.7%;
     }
     #healthTable input[type="text"] {
       width: 100%;
@@ -848,19 +848,27 @@
         line-height: 35px;
       }
       #healthTable {
-        font-size: 0.9em;
+        display: block;
+        overflow-x: auto;
+        width: 100%;
+        min-width: 700px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        background: #fff;
       }
-      #healthTable thead tr:first-child th,
-      #healthTable thead tr:nth-child(2) th {
-        writing-mode: horizontal-tb;
-        transform: none;
-        white-space: normal;
-        padding: 7px 5px;
-        font-size: 12px;
+      #healthTable table {
+        min-width: 900px;
       }
-      #healthTable td {
-        padding: 5px 3px;
+      #healthTable thead tr th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #186f8e;
+      }
+      #healthTable th, #healthTable td {
         font-size: 11px;
+        padding: 6px 2px;
+        min-width: 90px;
       }
       .newsletter-input-group { 
         flex-direction: column; 
@@ -904,6 +912,82 @@
         padding: 4px 2px;
       }
     }
+    .health-cards-mobile {
+      display: none;
+    }
+    @media screen and (max-width: 768px) {
+      #healthTable {
+        display: none;
+      }
+      .health-cards-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 30px;
+      }
+      .health-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        padding: 18px 14px 10px 14px;
+        color: #003865;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .health-card-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+      }
+      .health-card-row label {
+        flex: 0 0 140px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #047B97;
+        font-family: 'Montserrat', sans-serif;
+      }
+      .health-card-row input[type="text"] {
+        flex: 1 1 auto;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        padding: 7px 8px;
+        font-size: 13px;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #f8f9fa;
+        color: #003865;
+        transition: border-color 0.2s;
+      }
+      .health-card-row input[type="text"]:focus {
+        border-color: #7fbcd2;
+        outline: none;
+        background: #e6f3fa;
+      }
+    }
+    .add-health-card-btn {
+      display: none;
+      margin: 0 auto 20px auto;
+      background: #047B97;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1em;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 24px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-health-card-btn:hover {
+      background: #005f79;
+    }
+    @media screen and (max-width: 768px) {
+      .add-health-card-btn {
+        display: block;
+      }
+    }
   </style>
 </head>
 <body>
@@ -912,20 +996,20 @@
       <img class="logo-msp" src="escudonacional.png" alt="Escudo Nacional de Uruguay" />
       <h1 class="site-name">Ministerio<br />de Salud Pública</h1>
     </div>
-    <nav class="main-nav-links" id="mainMenu">
-      <ul>
-        <li><a href="inicio_portal_sin_login.html">Inicio</a></li>
-        <li><a href="form_datos.html">Carné</a></li>
-        <li><a href="consultas_vacunas.html">Consultas y Vacunas</a></li>
-        <li><a href="form_madre.html">Datos del nacimiento</a></li>
-      </ul>
-    </nav>
     <div class="header-right-section">
       <button class="hamburger" id="hamburgerBtn" aria-label="Menú móvil">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
       </button>
+      <nav class="main-nav-links" id="mainMenu">
+        <ul>
+          <li><a href="inicio_portal_sin_login.html">Inicio</a></li>
+          <li><a href="form_datos.html">Carné</a></li>
+          <li><a href="consultas_vacunas.html">Consultas y Vacunas</a></li>
+          <li><a href="form_madre.html">Datos del nacimiento</a></li>
+        </ul>
+      </nav>
       <div class="user-menu">
         <button class="user-icon" id="userIcon" title="Menú de usuario">UI</button>
         <div class="dropdown-content" id="userDropdown">
@@ -958,6 +1042,9 @@
             <th>PC (cm)</th>
             <th colspan="2">Alimentación</th>
             <th>Hierro Vit. D</th>
+            <th>Circunferencia de cintura (cm)</th>
+            <th>IMC (peso/talla)</th>
+            <th colspan="2">Presión Arterial</th>
             <th>Fecha próxima consulta</th>
           </tr>
           <tr>
@@ -969,6 +1056,10 @@
             <th>PD</th>
             <th>PPL</th>
             <th></th>
+            <th></th>
+            <th></th>
+            <th>PAS</th>
+            <th>PAD</th>
             <th></th>
           </tr>
         </thead>
@@ -982,6 +1073,10 @@
             <td><input type="text" placeholder="Compl."></td>
             <td><input type="text" placeholder="Mental"></td>
             <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text" placeholder="PAS"></td>
+            <td><input type="text" placeholder="PAD"></td>
             <td><input type="text" placeholder="dd/mm/aaaa"></td>
           </tr>
           <tr>
@@ -993,6 +1088,10 @@
             <td><input type="text" placeholder="Compl."></td>
             <td><input type="text" placeholder="Mental"></td>
             <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text" placeholder="PAS"></td>
+            <td><input type="text" placeholder="PAD"></td>
             <td><input type="text" placeholder="dd/mm/aaaa"></td>
           </tr>
           <tr>
@@ -1004,6 +1103,10 @@
             <td><input type="text" placeholder="Compl."></td>
             <td><input type="text" placeholder="Mental"></td>
             <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text" placeholder="PAS"></td>
+            <td><input type="text" placeholder="PAD"></td>
             <td><input type="text" placeholder="dd/mm/aaaa"></td>
           </tr>
           <tr>
@@ -1015,6 +1118,10 @@
             <td><input type="text" placeholder="Compl."></td>
             <td><input type="text" placeholder="Mental"></td>
             <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text" placeholder="PAS"></td>
+            <td><input type="text" placeholder="PAD"></td>
             <td><input type="text" placeholder="dd/mm/aaaa"></td>
           </tr>
           <tr>
@@ -1026,6 +1133,10 @@
             <td><input type="text" placeholder="Compl."></td>
             <td><input type="text" placeholder="Mental"></td>
             <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text" placeholder="PAS"></td>
+            <td><input type="text" placeholder="PAD"></td>
             <td><input type="text" placeholder="dd/mm/aaaa"></td>
           </tr>
           <tr>
@@ -1037,6 +1148,10 @@
             <td><input type="text" placeholder="Compl."></td>
             <td><input type="text" placeholder="Mental"></td>
             <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text" placeholder="PAS"></td>
+            <td><input type="text" placeholder="PAD"></td>
             <td><input type="text" placeholder="dd/mm/aaaa"></td>
           </tr>
           <tr>
@@ -1048,6 +1163,10 @@
             <td><input type="text" placeholder="Compl."></td>
             <td><input type="text" placeholder="Mental"></td>
             <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text" placeholder="PAS"></td>
+            <td><input type="text" placeholder="PAD"></td>
             <td><input type="text" placeholder="dd/mm/aaaa"></td>
           </tr>
           <tr>
@@ -1059,6 +1178,10 @@
             <td><input type="text" placeholder="Compl."></td>
             <td><input type="text" placeholder="Mental"></td>
             <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text" placeholder="PAS"></td>
+            <td><input type="text" placeholder="PAD"></td>
             <td><input type="text" placeholder="dd/mm/aaaa"></td>
           </tr>
           <tr>
@@ -1070,6 +1193,10 @@
             <td><input type="text" placeholder="Compl."></td>
             <td><input type="text" placeholder="Mental"></td>
             <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text" placeholder="PAS"></td>
+            <td><input type="text" placeholder="PAD"></td>
             <td><input type="text" placeholder="dd/mm/aaaa"></td>
           </tr>
           <tr>
@@ -1081,10 +1208,33 @@
             <td><input type="text" placeholder="Compl."></td>
             <td><input type="text" placeholder="Mental"></td>
             <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text" placeholder="PAS"></td>
+            <td><input type="text" placeholder="PAD"></td>
             <td><input type="text" placeholder="dd/mm/aaaa"></td>
           </tr>
         </tbody>
       </table>
+      <!-- Fichas móviles para control de salud -->
+      <div class="health-cards-mobile">
+        <div class="health-card">
+          <div class="health-card-row"><label>Fecha</label><input type="text" placeholder="dd/mm/aaaa"></div>
+          <div class="health-card-row"><label>Edad</label><input type="text"></div>
+          <div class="health-card-row"><label>Peso (kg)</label><input type="text"></div>
+          <div class="health-card-row"><label>Talla (cm)</label><input type="text"></div>
+          <div class="health-card-row"><label>PC (cm)</label><input type="text"></div>
+          <div class="health-card-row"><label>Alimentación PD</label><input type="text" placeholder="Compl."></div>
+          <div class="health-card-row"><label>Alimentación PPL</label><input type="text" placeholder="Mental"></div>
+          <div class="health-card-row"><label>Hierro Vit. D</label><input type="text"></div>
+          <div class="health-card-row"><label>Circunferencia de cintura (cm)</label><input type="text"></div>
+          <div class="health-card-row"><label>IMC (peso/talla)</label><input type="text"></div>
+          <div class="health-card-row"><label>Presión Arterial PAS</label><input type="text" placeholder="PAS"></div>
+          <div class="health-card-row"><label>Presión Arterial PAD</label><input type="text" placeholder="PAD"></div>
+          <div class="health-card-row"><label>Fecha próxima consulta</label><input type="text" placeholder="dd/mm/aaaa"></div>
+        </div>
+        <button type="button" class="add-health-card-btn">Agregar más</button>
+      </div>
     </section>
     <section>
       <h1>Vacunas</h1>
@@ -1544,6 +1694,21 @@
         scrollTopBtn.addEventListener("click", function(e) {
           e.preventDefault();
           window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+      // Agregar funcionalidad para agregar más tarjetas de control de salud en móvil
+      const cardsContainer = document.querySelector('.health-cards-mobile');
+      if (cardsContainer) {
+        cardsContainer.addEventListener('click', function(e) {
+          if (e.target.classList.contains('add-health-card-btn')) {
+            const firstCard = cardsContainer.querySelector('.health-card');
+            if (firstCard) {
+              const newCard = firstCard.cloneNode(true);
+              newCard.querySelectorAll('input').forEach(input => input.value = '');
+              // Insertar antes del botón
+              cardsContainer.insertBefore(newCard, cardsContainer.querySelector('.add-health-card-btn'));
+            }
+          }
         });
       }
     });
