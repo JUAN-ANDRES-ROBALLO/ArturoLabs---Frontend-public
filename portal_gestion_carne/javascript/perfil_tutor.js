@@ -1,6 +1,7 @@
 const API_URL = "http://localhost:8000/api"; 
 
 import { fetchConToken } from "./auth.js";
+import { updateMainMenu } from './menuhandler.js'; 
 
 export async function cargarPerfilTutor() {
   try {
@@ -26,7 +27,6 @@ export async function cargarPerfilTutor() {
     console.error("❌ Error al cargar perfil del tutor:", error);
   }
 }
-
 
 export async function cargarTablaHijos() {
   const tbody = document.getElementById("tablaHijosBody");
@@ -56,21 +56,35 @@ export async function cargarTablaHijos() {
         <td data-label="Cédula de Identidad">${hijo.ci}</td>
         <td data-label="Fecha de Nacimiento">${hijo.fecha_nac || "—"}</td>
         <td data-label="Acciones" class="actions-cell">
-          <a href="form_datos.html?ci=${hijo.ci}">Ver Carné</a>
-          <br>
-          <a href="consultas_vacunas.html?ci=${hijo.ci}">Ver Consultas y Vacunas</a>
-          <br>
-          <a href="form_madre.html?ci=${hijo.ci}">Ver Datos del nacimiento</a>
+          <a href="#" class="select-child-link" data-child-ci="${hijo.ci}" data-child-name="${hijo.nombre}" data-child-lastname="${hijo.apellido}">Seleccionar Niño</a>
         </td>
-      `;
+      `; 
       tbody.appendChild(tr);
     });
 
+    // Fila de cierre al final
     const trFinal = document.createElement("tr");
     trFinal.innerHTML = `<td colspan="5" style="text-align:center; padding: 20px; font-style: italic; background-color: #eaf6fb; color: #555;">
                           (Fin de la lista)
                         </td>`;
     tbody.appendChild(trFinal);
+
+    const selectChildLinks = tbody.querySelectorAll('.select-child-link');
+    selectChildLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault(); // Previene la navegación por defecto del enlace
+        const childCI = e.target.dataset.childCi;
+        const childName = e.target.dataset.childName;
+        const childLastName = e.target.dataset.childLastname;
+
+        localStorage.setItem('selectedChildCI', childCI);
+        localStorage.setItem('selectedChildName', `${childName} ${childLastName}`);
+
+        updateMainMenu();
+
+        window.location.href = `form_datos.html?ci=${childCI}`;
+      });
+    });
 
   } catch (error) {
     console.error("❌ Error al cargar tabla de hijos:", error);
