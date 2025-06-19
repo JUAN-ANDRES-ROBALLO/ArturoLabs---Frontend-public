@@ -1,3 +1,8 @@
+const token = localStorage.getItem("accessToken");
+const headers = {
+  Authorization: `Bearer ${token}`,
+};
+
 document.addEventListener("DOMContentLoaded", async () => {
   const params = new URLSearchParams(window.location.search);
   const ci = params.get("ci");
