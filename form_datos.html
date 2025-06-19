@@ -699,12 +699,6 @@
     <section>
       <h2>Este carné pertenece a</h2>
 
-      <div class="field">
-        <label for="ci_busqueda">Buscar por cédula del niño:</label>
-        <input type="text" id="ci_busqueda" placeholder="Ej: 12345678">
-        <button type="button" id="btn_buscar_datos" style="margin-top: 10px;">Visualizar datos</button>
-      </div>
-
       <div class="field" id="field_nombres">
         <label for="nombres">Nombres:</label>
         <input type="text" id="nombres" name="nombres">
@@ -809,9 +803,7 @@
         </tbody>
       </table>
     </section>
-    <div class="actions">
-      <button type="submit" id="btn_submit">Visualizar datos</button>
-    </div>
+    
   </form>
 
   <footer class="page-footer">
@@ -884,6 +876,8 @@
         <path d="M12 4l-8 8h5v6h6v-6h5z"></path>
       </svg>
   </a>
+
+  <script src="./javascript/nino_datos.js"></script>
 
   <script type="module">
     import { cargarHijos, cargarTutor } from './javascript/auth.js';
