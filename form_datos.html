@@ -701,43 +701,43 @@
 
       <div class="field" id="field_nombres">
         <label for="nombres">Nombres:</label>
-        <input type="text" id="nombres" name="nombres">
+        <input type="text" id="nombres" name="nombres" readonly>
       </div>
       <div class="field" id="field_apellidos">
         <label for="apellidos">Apellidos:</label>
-        <input type="text" id="apellidos" name="apellidos">
+        <input type="text" id="apellidos" name="apellidos"readonly>
       </div>
       <div class="field" id="field_etnia">
         <label for="etnia">Etnia/Raza:</label>
-        <input type="text" id="etnia" name="etnia">
+        <input type="text" id="etnia" name="etnia"readonly>
       </div>
       <div class="field" id="field_sexo">
         <label for="sexo">Sexo:</label>
-        <input type="text" id="sexo" name="sexo">
+        <input type="text" id="sexo" name="sexo"readonly>
       </div>
       <div class="field" id="field_fecha_nacimiento">
         <label for="fecha_nacimiento">Fecha de nacimiento:</label>
-        <input type="date" id="fecha_nacimiento" name="fecha_nacimiento">
+        <input type="date" id="fecha_nacimiento" name="fecha_nacimiento"readonly>
       </div>
       <div class="field" id="field_codigo_identidad">
         <label for="codigo_identidad">Cédula de identidad:</label>
-        <input type="text" id="codigo_identidad" name="codigo_identidad">
+        <input type="text" id="codigo_identidad" name="codigo_identidad"readonly>
       </div>
       <div class="field" id="field_domicilio">
         <label for="domicilio">Domicilio:</label>
-        <input type="text" id="domicilio" name="domicilio">
+        <input type="text" id="domicilio" name="domicilio"readonly>
       </div>
       <div class="field" id="field_telefono">
         <label for="telefono">Teléfono:</label>
-        <input type="tel" id="telefono" name="telefono">
+        <input type="tel" id="telefono" name="telefono"readonly>
       </div>
       <div class="field" id="field_servicio_salud">
         <label for="servicio_salud">Servicio de salud:</label>
-        <input type="text" id="servicio_salud" name="servicio_salud">
+        <input type="text" id="servicio_salud" name="servicio_salud"readonly>
       </div>
       <div class="field" id="field_emergencia_movil">
         <label for="emergencia_movil">Emergencia móvil:</label>
-        <input type="text" id="emergencia_movil" name="emergencia_movil">
+        <input type="text" id="emergencia_movil" name="emergencia_movil"readonly>
       </div>
     </section>
     <section>
@@ -753,51 +753,51 @@
           <tr>
             <td>
               <label for="c1_nombres">Nombres:</label>
-              <input type="text" id="c1_nombres" name="c1_nombres">
+              <input type="text" id="c1_nombres" name="c1_nombres"readonly>
             </td>
             <td>
               <label for="c2_nombres">Nombres:</label>
-              <input type="text" id="c2_nombres" name="c2_nombres">
+              <input type="text" id="c2_nombres" name="c2_nombres"readonly>
             </td>
           </tr>
           <tr>
             <td>
               <label for="c1_apellidos">Apellidos:</label>
-              <input type="text" id="c1_apellidos" name="c1_apellidos">
+              <input type="text" id="c1_apellidos" name="c1_apellidos"readonly>
             </td>
             <td>
               <label for="c2_apellidos">Apellidos:</label>
-              <input type="text" id="c2_apellidos" name="c2_apellidos">
+              <input type="text" id="c2_apellidos" name="c2_apellidos"readonly>
             </td>
           </tr>
           <tr>
             <td>
               <label for="c1_cedula">Cédula de identidad:</label>
-              <input type="text" id="c1_cedula" name="c1_cedula">
+              <input type="text" id="c1_cedula" name="c1_cedula"readonly>
             </td>
             <td>
               <label for="c2_cedula">Cédula de identidad:</label>
-              <input type="text" id="c2_cedula" name="c2_cedula">
+              <input type="text" id="c2_cedula" name="c2_cedula"readonly>
             </td>
           </tr>
           <tr>
             <td>
               <label for="c1_fecha_nac">Fecha de nacimiento:</label>
-              <input type="date" id="c1_fecha_nac" name="c1_fecha_nac">
+              <input type="date" id="c1_fecha_nac" name="c1_fecha_nac"readonly>
             </td>
             <td>
               <label for="c2_fecha_nac">Fecha de nacimiento:</label>
-              <input type="date" id="c2_fecha_nac" name="c2_fecha_nac">
+              <input type="date" id="c2_fecha_nac" name="c2_fecha_nac"readonly>
             </td>
           </tr>
           <tr>
             <td>
               <label for="c1_telefono_contacto">Teléfono de contacto:</label>
-              <input type="tel" id="c1_telefono_contacto" name="c1_telefono_contacto">
+              <input type="tel" id="c1_telefono_contacto" name="c1_telefono_contacto"readonly>
             </td>
             <td>
               <label for="c2_telefono_contacto">Teléfono de contacto:</label>
-              <input type="tel" id="c2_telefono_contacto" name="c2_telefono_contacto">
+              <input type="tel" id="c2_telefono_contacto" name="c2_telefono_contacto"readonly>
             </td>
           </tr>
         </tbody>
@@ -819,7 +819,7 @@
           <div class="newsletter-section">
             <label for="email-newsletter">Suscribirse al boletín:</label>
             <div class="newsletter-input-group">
-              <input type="email" id="email-newsletter" class="newsletter-input" placeholder="Correo electrónico">
+              <input type="email" id="email-newsletter" class="newsletter-input" placeholder="Correo electrónico"readonly>
               <button type="submit" class="newsletter-button">Suscribirse</button>
             </div>
           </div>
@@ -1010,36 +1010,7 @@
   });
   </script>
 
-  <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const btnBuscar = document.getElementById("btn_buscar_datos");
-
-    btnBuscar.addEventListener("click", function () {
-      const ci = document.getElementById("ci_busqueda").value.trim();
-
-      if (!/^\d{8}$/.test(ci)) {
-        alert("Ingrese una cédula válida de 8 dígitos.");
-        return;
-      }
-
-      fetch(`http://localhost:8000/api/nino/${ci}/`)
-        .then(res => {
-          if (!res.ok) throw new Error("Niño no encontrado");
-          return res.json();
-        })
-        .then(data => {
-          document.getElementById("nombres").value = data.nombre;
-          document.getElementById("apellidos").value = data.apellido;
-          document.getElementById("sexo").value = data.sexo;
-          document.getElementById("fecha_nacimiento").value = data.fec_nac;
-          document.getElementById("codigo_identidad").value = data.ci;
-        })
-        .catch(err => {
-          alert(err.message);
-        });
-    });
-  });
-  </script>
+  
 
 </body>
 </html>
