@@ -56,7 +56,9 @@ export async function cargarTablaHijos() {
         <td data-label="Cédula de Identidad">${hijo.ci}</td>
         <td data-label="Fecha de Nacimiento">${hijo.fecha_nac || "—"}</td>
         <td data-label="Acciones" class="actions-cell">
-          <a href="#" class="select-child-link" data-child-ci="${hijo.ci}" data-child-name="${hijo.nombre}" data-child-lastname="${hijo.apellido}">Seleccionar Niño</a>
+          <a href="form_datos.html?ci=${hijo.ci}">Ver Carné</a> |
+          <a href="consultas_vacunas.html?ci=${hijo.ci}">Consultas y Vacunas</a> |
+          <a href="form_madre.html?ci=${hijo.ci}">Ver Madre</a>
         </td>
       `;
       tbody.appendChild(tr);
