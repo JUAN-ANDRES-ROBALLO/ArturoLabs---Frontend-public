@@ -679,6 +679,18 @@
     table { font-size: 0.8em; }
     th, td { padding: 4px; }
   }
+
+  input[type="radio"][disabled] {
+    opacity: 1;
+    pointer-events: none;
+    accent-color: #333; /* Gris oscuro, casi negro */
+  }
+  
+  /* Mejorar visibilidad del seleccionado */
+  input[type="radio"][disabled]:checked {
+  accent-color: #000; /* Negro bien visible para el botón marcado */
+  } 
+
 </style>
 </head>
 <body>
@@ -724,22 +736,17 @@
   <form id="form_neonatal" action="api/generate/form-madre/" method="POST" >
     <section>
       <h2>Datos del embarazo y parto</h2>
-      <div class="field" style="margin-top: 25px;">
-        <label for="ci_busqueda">Buscar por cédula del niño:</label>
-        <input type="text" id="ci_busqueda" placeholder="Ej: 12345678" name="ci_busqueda_madre">
-        <button type="button" id="btn_buscar_datos">Visualizar datos</button>
-      </div>
 
       <div class="field">
         <div class="radio-group">
           <span class="radio-group-label">Múltiple:</span>
-          <input type="radio" name="multiple" id="multiple_si" value="si"><label for="multiple_si">Sí</label>
-          <input type="radio" name="multiple" id="multiple_no" value="no"><label for="multiple_no">No</label>
+          <input type="radio" name="multiple" id="multiple_si" value="si"disabled><label for="multiple_si">Sí</label>
+          <input type="radio" name="multiple" id="multiple_no" value="no"disabled><label for="multiple_no">No</label>
         </div>
       </div>
       <div class="field">
         <label for="nro_controles">Nº de controles prenatales:</label>
-        <input type="number" id="nro_controles" name="nro_controles">
+        <input type="number" id="nro_controles" name="nro_controles"readonly>
       </div>
     </section>
 
@@ -748,17 +755,17 @@
       <div class="field">
         <div class="radio-group">
           <span class="radio-group-label">ITS:</span>
-          <input type="radio" name="its" id="its_si" value="si"><label for="its_si">Sí</label>
-          <input type="radio" name="its" id="its_no" value="no"><label for="its_no">No</label>
+          <input type="radio" name="its" id="its_si" value="si"disabled><label for="its_si">Sí</label>
+          <input type="radio" name="its" id="its_no" value="no"disabled><label for="its_no">No</label>
         </div>
       </div>
       <div class="field">
         <label for="resultado_its">Resultado:</label>
-        <input type="text" id="resultado_its" name="resultado_its">
+        <input type="text" id="resultado_its" name="resultado_its"readonly>
       </div>
       <div class="field">
         <label for="tratamiento_its">Tratamiento:</label>
-        <input type="text" id="tratamiento_its" name="tratamiento_its">
+        <input type="text" id="tratamiento_its" name="tratamiento_its"readonly>
       </div>
     </section>
 
@@ -767,27 +774,27 @@
       <div class="field">
         <div class="radio-group">
           <span class="radio-group-label">Vaginal:</span>
-          <input type="radio" name="vaginal" id="vaginal_si" value="si"><label for="vaginal_si">Sí</label>
-          <input type="radio" name="vaginal" id="vaginal_no" value="no"><label for="vaginal_no">No</label>
+          <input type="radio" name="vaginal" id="vaginal_si" value="si"disabled><label for="vaginal_si">Sí</label>
+          <input type="radio" name="vaginal" id="vaginal_no" value="no"disabled><label for="vaginal_no">No</label>
         </div>
       </div>
       <div class="field">
         <div class="radio-group">
           <span class="radio-group-label">Cesárea:</span>
-          <input type="radio" name="cesarea" id="cesarea_si" value="si"><label for="cesarea_si">Sí</label>
-          <input type="radio" name="cesarea" id="cesarea_no" value="no"><label for="cesarea_no">No</label>
+          <input type="radio" name="cesarea" id="cesarea_si" value="si"disabled><label for="cesarea_si">Sí</label>
+          <input type="radio" name="cesarea" id="cesarea_no" value="no"disabled><label for="cesarea_no">No</label>
         </div>
       </div>
       <div class="field">
         <div class="radio-group">
           <span class="radio-group-label">Institucional:</span>
-          <input type="radio" name="institucional" id="institucional_si" value="si"><label for="institucional_si">Sí</label>
-          <input type="radio" name="institucional" id="institucional_no" value="no"><label for="institucional_no">No</label>
+          <input type="radio" name="institucional" id="institucional_si" value="si"disabled><label for="institucional_si">Sí</label>
+          <input type="radio" name="institucional" id="institucional_no" value="no"disabled><label for="institucional_no">No</label>
         </div>
       </div>
       <div class="field">
         <label for="otro_tipo">Otro tipo de parto:</label>
-        <input type="text" id="otro_tipo" name="otro_tipo">
+        <input type="text" id="otro_tipo" name="otro_tipo"readonly>
       </div>
     </section>
 
@@ -796,28 +803,28 @@
       <div class="field">
         <div class="radio-group">
           <span class="radio-group-label">Acompañamiento:</span>
-          <input type="radio" name="acomp" id="acomp_si" value="si"><label for="acomp_si">Sí</label>
-          <input type="radio" name="acomp" id="acomp_no" value="no"><label for="acomp_no">No</label>
+          <input type="radio" name="acomp" id="acomp_si" value="si"disabled><label for="acomp_si">Sí</label>
+          <input type="radio" name="acomp" id="acomp_no" value="no"disabled><label for="acomp_no">No</label>
         </div>
       </div>
       <div class="field">
         <label for="acomp_nom">Nombre del acompañante:</label>
-        <input type="text" id="acomp_nom" name="acomp_nom">
+        <input type="text" id="acomp_nom" name="acomp_nom"readonly>
       </div>
       <div class="field">
         <label for="acomp_ap">Apellido del acompañante:</label>
-        <input type="text" id="acomp_ap" name="acomp_ap">
+        <input type="text" id="acomp_ap" name="acomp_ap"readonly>
       </div>
       <div class="field">
         <label for="edad_gestacional">Edad gestacional (semanas):</label>
-        <input type="number" id="edad_gestacional" name="edad_gestacional">
+        <input type="number" id="edad_gestacional" name="edad_gestacional"readonly>
       </div>
       <div class="field">
         <label for="peso_nacer">Peso al nacer (g):</label>
-        <input type="number" id="peso_nacer" name="peso_nacer">
+        <input type="number" id="peso_nacer" name="peso_nacer"readonly>
       </div>
     </section>
-    <button type="button" id="btnEnviar">Visualizar datos</button>
+    
   </form>
 
   <footer class="page-footer">
@@ -894,6 +901,7 @@
       </svg>
   </a>
 
+  <script src="./javascript/madre.js"></script>
 
   <script type="module">
     import { cargarHijos, cargarTutor } from './javascript/auth.js';
@@ -1037,33 +1045,7 @@
   });
   </script>
 
-  <script>
-  document.getElementById('btnEnviar').addEventListener('click', async () => {
-    const form = document.getElementById('form_neonatal');
-    const formData = new FormData(form);
-    const data = {};
-    for (let [key, value] of formData.entries()) {
-      data[key] = value;
-    }
-    try {
-      const response = await fetch('http://localhost:8000/api/generate/form-madre/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
-      if (!response.ok) {
-        const error = await response.json();
-        alert('Error: ' + (error.message || 'Error desconocido'));
-        return;
-      }
-      const result = await response.json();
-      alert('XML generado exitosamente:\n' + result.file);
-    } catch (err) {
-      alert('Error de red o inesperado');
-      console.error(err);
-    }
-  });
-  </script>
+
 
 </body>
 </html>
