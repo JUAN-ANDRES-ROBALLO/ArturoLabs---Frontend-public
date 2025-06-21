@@ -988,6 +988,30 @@
         display: block;
       }
     }
+
+    #graficoIMC {
+      max-width: 100%;
+      height: auto;
+      width: 100%;
+      display: block;
+      margin: 20px auto 0 auto;
+      object-fit: contain;
+    }
+
+    #imcTitle {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      padding: 0 1rem;
+      word-break: break-word;
+    }
+
+    @media (max-width: 600px) {
+      #imcTitle {
+        font-size: 1.2rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1062,177 +1086,18 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="Compl."></td>
-            <td><input type="text" placeholder="Mental"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="PAS"></td>
-            <td><input type="text" placeholder="PAD"></td>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-          </tr>
-          <tr>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="Compl."></td>
-            <td><input type="text" placeholder="Mental"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="PAS"></td>
-            <td><input type="text" placeholder="PAD"></td>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-          </tr>
-          <tr>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="Compl."></td>
-            <td><input type="text" placeholder="Mental"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="PAS"></td>
-            <td><input type="text" placeholder="PAD"></td>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-          </tr>
-          <tr>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="Compl."></td>
-            <td><input type="text" placeholder="Mental"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="PAS"></td>
-            <td><input type="text" placeholder="PAD"></td>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-          </tr>
-          <tr>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="Compl."></td>
-            <td><input type="text" placeholder="Mental"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="PAS"></td>
-            <td><input type="text" placeholder="PAD"></td>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-          </tr>
-          <tr>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="Compl."></td>
-            <td><input type="text" placeholder="Mental"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="PAS"></td>
-            <td><input type="text" placeholder="PAD"></td>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-          </tr>
-          <tr>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="Compl."></td>
-            <td><input type="text" placeholder="Mental"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="PAS"></td>
-            <td><input type="text" placeholder="PAD"></td>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-          </tr>
-          <tr>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="Compl."></td>
-            <td><input type="text" placeholder="Mental"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="PAS"></td>
-            <td><input type="text" placeholder="PAD"></td>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-          </tr>
-          <tr>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="Compl."></td>
-            <td><input type="text" placeholder="Mental"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="PAS"></td>
-            <td><input type="text" placeholder="PAD"></td>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-          </tr>
-          <tr>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="Compl."></td>
-            <td><input type="text" placeholder="Mental"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text"></td>
-            <td><input type="text" placeholder="PAS"></td>
-            <td><input type="text" placeholder="PAD"></td>
-            <td><input type="text" placeholder="dd/mm/aaaa"></td>
-          </tr>
+          
         </tbody>
       </table>
       <!-- Fichas móviles para control de salud -->
       <div class="health-cards-mobile">
-        <div class="health-card">
-          <div class="health-card-row"><label>Fecha</label><input type="text" placeholder="dd/mm/aaaa"></div>
-          <div class="health-card-row"><label>Edad</label><input type="text"></div>
-          <div class="health-card-row"><label>Peso (kg)</label><input type="text"></div>
-          <div class="health-card-row"><label>Talla (cm)</label><input type="text"></div>
-          <div class="health-card-row"><label>PC (cm)</label><input type="text"></div>
-          <div class="health-card-row"><label>Alimentación PD</label><input type="text" placeholder="Compl."></div>
-          <div class="health-card-row"><label>Alimentación PPL</label><input type="text" placeholder="Mental"></div>
-          <div class="health-card-row"><label>Hierro Vit. D</label><input type="text"></div>
-          <div class="health-card-row"><label>Circunferencia de cintura (cm)</label><input type="text"></div>
-          <div class="health-card-row"><label>IMC (peso/talla)</label><input type="text"></div>
-          <div class="health-card-row"><label>Presión Arterial PAS</label><input type="text" placeholder="PAS"></div>
-          <div class="health-card-row"><label>Presión Arterial PAD</label><input type="text" placeholder="PAD"></div>
-          <div class="health-card-row"><label>Fecha próxima consulta</label><input type="text" placeholder="dd/mm/aaaa"></div>
-        </div>
-        <button type="button" class="add-health-card-btn">Agregar más</button>
+        <!-- Las tarjetas se insertarán dinámicamente acá con JS -->
+        <button type="button" class="add-health-card-btn">Mostrar más</button>
       </div>
+      
+      <h3 id="imcTitle">IMC para la edad del Niño - Percentiles (5 a 12 años)</h3>
+      <img id="graficoIMC" src="" alt="Gráfico IMC" style="max-width: 600px; margin-top: 20px;" />
+
     </section>
     <section>
       <h1>Vacunas</h1>
@@ -1422,6 +1287,7 @@
           </tr>
         </tbody>
       </table>
+
       <div class="additional-text">
         <p>
           La población inmigrante que llega al país debe adecuar sus vacunas al Certificado Esquema de Vacunación
@@ -1516,6 +1382,18 @@
     </a>
   </footer>
 
+  <script src="./javascript/consultas_vacunas.js"></script>
+
+  <script src="./javascript/consultas_vacunas_mobile.js"></script>  
+
+  <script src="./javascript/image_IMC.js"></script>
+
+  <script src="./javascript/vacunas.js"></script>
+
+  <script src="./javascript/vacunas_mobile.js"></script>
+
+
+
   <script type="module">
     import { cargarHijos, cargarTutor } from './javascript/auth.js';
 
@@ -1554,6 +1432,7 @@
       activarToggleEnTabla("vaccineTable-full");
       activarToggleEnTabla("vaccineTable-meses");
       activarToggleEnTabla("vaccineTable-anos");
+
       const icon = document.getElementById("userIcon");
       const dropdown = document.getElementById("userDropdown");
       if (icon && dropdown) {
@@ -1568,11 +1447,13 @@
           }
         });
       }
+
       const verBtn = document.getElementById("verTodosBtn");
       const childrenInDropdown = dropdown
         ? Array.from(dropdown.querySelectorAll(".dropdown-body .child"))
         : [];
       let expanded = false;
+
       function applyBorders() {
         if (!dropdown) return;
         childrenInDropdown.forEach((el, i) => {
@@ -1592,6 +1473,7 @@
           }
         }
       }
+
       function colapsar() {
         if (!dropdown) return;
         childrenInDropdown.forEach((el, i) => {
@@ -1601,6 +1483,7 @@
         expanded = false;
         applyBorders();
       }
+
       function expandir() {
         if (!dropdown) return;
         childrenInDropdown.forEach((el) => {
@@ -1610,6 +1493,7 @@
         expanded = true;
         applyBorders();
       }
+
       if (verBtn) {
         if (childrenInDropdown.length > 3) {
           colapsar();
@@ -1628,6 +1512,7 @@
           }
         });
       }
+
       const hamburgerBtn = document.getElementById("hamburgerBtn");
       const mainMenu = document.getElementById("mainMenu");
       if (hamburgerBtn && mainMenu) {
@@ -1644,28 +1529,33 @@
           }
         });
       }
+
       const btnMeses = document.getElementById("btn-meses");
       const btnAnos = document.getElementById("btn-anos");
       const tablaMeses = document.getElementById("vaccineTable-meses");
       const tablaAnos = document.getElementById("vaccineTable-anos");
+
       function activarMeses() {
         btnMeses.classList.add("active");
         btnAnos.classList.remove("active");
         tablaMeses.style.display = "table";
         tablaAnos.style.display = "none";
       }
+
       function activarAnos() {
         btnAnos.classList.add("active");
         btnMeses.classList.remove("active");
         tablaAnos.style.display = "table";
         tablaMeses.style.display = "none";
       }
+
       btnMeses.addEventListener("click", function () {
         activarMeses();
       });
       btnAnos.addEventListener("click", function () {
         activarAnos();
       });
+
       window.addEventListener("resize", function () {
         const w = window.innerWidth;
         if (w > 768) {
@@ -1680,36 +1570,23 @@
         }
       });
       window.dispatchEvent(new Event("resize"));
+
       const scrollTopBtn = document.getElementById("scrollTopBtn");
       if (scrollTopBtn) {
-        window.addEventListener("scroll", function() {
+        window.addEventListener("scroll", function () {
           if (window.scrollY > 300) {
             scrollTopBtn.classList.add("visible");
           } else {
             scrollTopBtn.classList.remove("visible");
           }
         });
-        scrollTopBtn.addEventListener("click", function(e) {
+        scrollTopBtn.addEventListener("click", function (e) {
           e.preventDefault();
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
       }
-      // Agregar funcionalidad para agregar más tarjetas de control de salud en móvil
-      const cardsContainer = document.querySelector('.health-cards-mobile');
-      if (cardsContainer) {
-        cardsContainer.addEventListener('click', function(e) {
-          if (e.target.classList.contains('add-health-card-btn')) {
-            const firstCard = cardsContainer.querySelector('.health-card');
-            if (firstCard) {
-              const newCard = firstCard.cloneNode(true);
-              newCard.querySelectorAll('input').forEach(input => input.value = '');
-              // Insertar antes del botón
-              cardsContainer.insertBefore(newCard, cardsContainer.querySelector('.add-health-card-btn'));
-            }
-          }
-        });
-      }
     });
   </script>
+
 </body>
 </html>
