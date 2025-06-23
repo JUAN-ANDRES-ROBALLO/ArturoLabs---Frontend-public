@@ -1,7 +1,6 @@
 const API_URL = "http://localhost:8000/api";
 
 import { fetchConToken } from "./auth.js";
-import { updateMainMenu } from './menuhandler.js';
 
 export async function cargarPerfilTutor() {
   try {

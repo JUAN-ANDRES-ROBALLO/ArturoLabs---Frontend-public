@@ -370,7 +370,7 @@
             <th>Apellidos</th>
             <th>Cédula de Identidad</th>
             <th>Fecha de Nacimiento</th>
-            <th style="text-align: center;">Acciones</th>
+            <th style="width: 40%; text-align: center;">Acciones</th>
           </tr>
         </thead>
         <tbody id="tablaHijosBody">
@@ -455,12 +455,12 @@
 
   <script type="module">
     import { cargarHijos, cargarTutor } from './javascript/auth.js';
-    import { updateMainMenu } from './javascript/menuhandler.js'; 
+    
 
     document.addEventListener("DOMContentLoaded", () => {
       cargarHijos();
       cargarTutor();
-      updateMainMenu(); 
+      
     });
 
     import { logout } from './javascript/auth.js';
