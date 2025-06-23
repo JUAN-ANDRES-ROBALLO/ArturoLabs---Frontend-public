@@ -813,7 +813,7 @@
           document.getElementById('verificacion_2fa').style.display = 'block';
         } catch (err) {
           console.error('Detalle del error:', err);
-          alert('Error al registrar al tutor: ' + (err.message || 'Error desconocido. Verifique la consola.'));
+          
         }
       });
 
@@ -843,7 +843,7 @@
             return;
           }
           alert('Cuenta verificada correctamente.');
-          window.location.href = 'inicio_portal_sin_login.html';
+          window.location.href = 'index.html';
         } catch (err) {
           console.error('Error de verificación:', err);
           alert('Error de red al verificar el código. Verifique la consola.');
